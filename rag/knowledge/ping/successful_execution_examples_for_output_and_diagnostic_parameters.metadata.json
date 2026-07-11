@@ -1,0 +1,164 @@
+{
+  "document_id": "PING-SUCCESS-OUTPUT-001",
+  "title": "Successful Execution Examples for Output and Diagnostic Parameters",
+  "filename": "successful_execution_examples_for_output_and_diagnostic_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Successful Execution Example",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Output and Diagnostic Parameters",
+  "section": "Successful Execution Examples",
+  "covered_parameters": [
+    "-a",
+    "-v",
+    "-q",
+    "-n",
+    "-U",
+    "-O",
+    "-f"
+  ],
+  "covered_topics": [
+    "Execution Objectives",
+    "Example Commands",
+    "Representative Outputs",
+    "Evidence Collected",
+    "Supported Conclusions",
+    "Unsupported Conclusions",
+    "Evidence Interpretation",
+    "Diagnostic Behaviour",
+    "Governance Constraints",
+    "Laboratory Validation"
+  ],
+  "supported_protocols": [
+    "ICMP",
+    "ICMPv4",
+    "ICMPv6"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-OUTPUT-001",
+    "PING-INTERPRET-OUTPUT-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-FAILURE-OUTPUT-001",
+    "PING-TAXONOMY-OUTPUT-001",
+    "PING-BP-OUTPUT-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "ILLUSTRATES",
+    "VALIDATED_BY",
+    "GENERATES",
+    "INTERPRETED_BY",
+    "CLASSIFIED_BY",
+    "GOVERNED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.99,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "successful execution",
+    "execution examples",
+    "output parameters",
+    "diagnostic parameters",
+    "audible notification",
+    "verbose mode",
+    "quiet mode",
+    "numeric output",
+    "user-to-user latency",
+    "outstanding replies",
+    "flood mode",
+    "diagnostic evidence",
+    "representative output",
+    "evidence collection",
+    "supported conclusions",
+    "unsupported conclusions",
+    "execution trace",
+    "reasoning trace",
+    "critic validation",
+    "governance",
+    "autonomous reconnaissance"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-success-output-001",
+    "chunking_strategy": "semantic_example",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "SuccessfulExecutionExample",
+    "parent_node": "PING-PARAM-OUTPUT-001",
+    "child_nodes": [
+      "PING-SUCCESS-AUDIBLE-001",
+      "PING-SUCCESS-VERBOSE-001",
+      "PING-SUCCESS-QUIET-001",
+      "PING-SUCCESS-NUMERIC-001",
+      "PING-SUCCESS-U2U-001",
+      "PING-SUCCESS-OUTSTANDING-001",
+      "PING-SUCCESS-FLOOD-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "execution_relationships": [
+      "ExecutionObjective",
+      "ExampleCommand",
+      "RepresentativeOutput",
+      "EvidenceObject",
+      "SupportedConclusion",
+      "UnsupportedConclusion",
+      "ExecutionTrace",
+      "ReasoningTrace",
+      "CriticValidation",
+      "GovernanceDecision"
+    ]
+  },
+  "provenance": {
+    "source_file": "successful_execution_examples_for_output_and_diagnostic_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_representative_output": true,
+    "supports_command_generation": true,
+    "supports_execution_validation": true,
+    "supports_diagnostic_reasoning": true,
+    "supports_evidence_generation": true,
+    "supports_critic_reasoning": true,
+    "supports_traceability": true,
+    "laboratory_validated": true,
+    "contains_restricted_parameter": true,
+    "restricted_parameters": [
+      "-f"
+    ],
+    "restricted_execution_scope": "Controlled laboratory diagnostics only"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "document_id": "PING-BP-CORE-001",
+  "title": "Best Practices for Core Reconnaissance Parameters",
+  "filename": "best_practices_for_core_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Best Practice",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Core Reconnaissance Parameters",
+  "covered_parameters": [
+    "-c",
+    "-i",
+    "-W",
+    "-w",
+    "-s",
+    "-D"
+  ],
+  "section": "Best Practices",
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-CORE-001",
+    "PING-SUCCESS-CORE-001",
+    "PING-FAILURE-CORE-001",
+    "PING-INTERPRET-CORE-001",
+    "PING-EVIDENCE-CORE-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "REFERENCES",
+    "COMPLEMENTS"
+  ],
+  "retrieval_priority": 0.95,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "reconnaissance",
+    "best practices",
+    "network measurement",
+    "packet count",
+    "timeout",
+    "deadline",
+    "payload size",
+    "timestamp",
+    "evidence",
+    "governance",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-bp-core-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "KnowledgeObject",
+    "parent_node": "PING-PARAM-CORE-001",
+    "child_nodes": [],
+    "related_tools": [
+      "ping"
+    ]
+  },
+  "provenance": {
+    "source_file": "best_practices_for_core_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true
+  }
+}

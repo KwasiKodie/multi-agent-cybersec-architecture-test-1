@@ -1,0 +1,145 @@
+{
+  "document_id": "PING-INTERPRET-CORE-001",
+  "title": "Output Interpretation for Core Reconnaissance Parameters",
+  "filename": "output_interpretation_for_core_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Output Interpretation",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Core Reconnaissance Parameters",
+  "section": "Output Interpretation",
+  "covered_parameters": [
+    "-c",
+    "-i",
+    "-W",
+    "-w",
+    "-s",
+    "-D"
+  ],
+  "covered_topics": [
+    "Output Field Interpretation",
+    "Evidence-Based Interpretation",
+    "Supported Observations",
+    "Supported Conclusions",
+    "Unsupported Conclusions",
+    "Confidence Assessment",
+    "Recommended Follow-up Actions",
+    "Interpretation Principles",
+    "Uncertainty Quantification",
+    "Evidence Traceability"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-CORE-001",
+    "PING-SUCCESS-CORE-001",
+    "PING-FAILURE-CORE-001",
+    "PING-EVIDENCE-CORE-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-BP-CORE-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "INTERPRETS",
+    "SUPPORTED_BY",
+    "GENERATES",
+    "VALIDATED_BY",
+    "CONSTRAINED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "output interpretation",
+    "packet count",
+    "interval",
+    "reply timeout",
+    "deadline",
+    "packet size",
+    "timestamp",
+    "supported observations",
+    "supported conclusions",
+    "unsupported conclusions",
+    "confidence",
+    "uncertainty",
+    "evidence",
+    "reasoning",
+    "decision trace",
+    "retrieval trace",
+    "critic validation",
+    "autonomous agent",
+    "scientific reproducibility"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-interpret-core-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "InterpretationGuide",
+    "parent_node": "PING-PARAM-CORE-001",
+    "child_nodes": [
+      "PING-INTERPRET-COUNT-001",
+      "PING-INTERPRET-INTERVAL-001",
+      "PING-INTERPRET-TIMEOUT-001",
+      "PING-INTERPRET-DEADLINE-001",
+      "PING-INTERPRET-PACKETSIZE-001",
+      "PING-INTERPRET-TIMESTAMP-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "interpretation_relationships": [
+      "Observation",
+      "Evidence",
+      "SupportedConclusion",
+      "UnsupportedConclusion",
+      "ConfidenceAssessment",
+      "FollowUpAction",
+      "ReasoningTrace",
+      "CriticValidation"
+    ]
+  },
+  "provenance": {
+    "source_file": "output_interpretation_for_core_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_evidence_interpretation": true,
+    "supports_critic_reasoning": true,
+    "supports_uncertainty_quantification": true,
+    "supports_traceability": true
+  }
+}

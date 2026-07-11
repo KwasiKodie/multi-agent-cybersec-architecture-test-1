@@ -1,0 +1,158 @@
+{
+  "document_id": "PING-PARAM-OUTPUT-001",
+  "title": "Output and Diagnostic Parameters",
+  "filename": "output_and_diagnostic_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Tool Parameter",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Output and Diagnostic Parameters",
+  "section": "Parameters",
+  "covered_parameters": [
+    "-a",
+    "-v",
+    "-q",
+    "-n",
+    "-U",
+    "-O",
+    "-f"
+  ],
+  "covered_topics": [
+    "Syntax",
+    "Purpose",
+    "Accepted Argument Types",
+    "Default Behaviour",
+    "Parameter Rationale",
+    "Protocol Behaviour",
+    "Effect on Reconnaissance",
+    "Evidence Produced",
+    "Output Interpretation",
+    "Governance Considerations",
+    "Common Mistakes",
+    "Summary"
+  ],
+  "supported_protocols": [
+    "ICMP",
+    "ICMPv4",
+    "ICMPv6"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-SYNTAX-001",
+    "PING-GOV-001",
+    "PING-SUCCESS-OUTPUT-001",
+    "PING-FAILURE-OUTPUT-001",
+    "PING-INTERPRET-OUTPUT-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-TAXONOMY-OUTPUT-001",
+    "PING-BP-OUTPUT-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "GENERATES",
+    "INTERPRETED_BY",
+    "CLASSIFIED_BY",
+    "GOVERNED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "output parameters",
+    "diagnostic parameters",
+    "audible notification",
+    "verbose output",
+    "quiet output",
+    "numeric output",
+    "dns lookup",
+    "reverse dns",
+    "user-to-user latency",
+    "outstanding replies",
+    "flood mode",
+    "diagnostics",
+    "automation",
+    "evidence collection",
+    "governance",
+    "parameter semantics",
+    "autonomous agent",
+    "scientific experimentation"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-param-output-001",
+    "chunking_strategy": "semantic_parameter",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "ParameterGroup",
+    "parent_node": "PING-SYNTAX-001",
+    "child_nodes": [
+      "PING-PARAM-AUDIBLE-001",
+      "PING-PARAM-VERBOSE-001",
+      "PING-PARAM-QUIET-001",
+      "PING-PARAM-NUMERIC-001",
+      "PING-PARAM-U2U-001",
+      "PING-PARAM-OUTSTANDING-001",
+      "PING-PARAM-FLOOD-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "diagnostic_features": [
+      "Audible Notification",
+      "Verbose Diagnostics",
+      "Summary Output",
+      "Numeric Output",
+      "User-to-User Latency",
+      "Outstanding Reply Detection",
+      "Flood Diagnostics"
+    ]
+  },
+  "provenance": {
+    "source_file": "output_and_diagnostic_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_command_generation": true,
+    "supports_parameter_validation": true,
+    "supports_diagnostic_reasoning": true,
+    "supports_evidence_collection": true,
+    "contains_restricted_parameter": true,
+    "restricted_parameters": [
+      "-f"
+    ]
+  }
+}

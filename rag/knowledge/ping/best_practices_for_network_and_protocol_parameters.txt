@@ -1,0 +1,299 @@
+# 10.2 Best Practices — Network and Protocol Parameters
+
+This section summarises authoritative recommendations for the effective, reproducible, and governance-compliant use of the **network and protocol parameters** (`-4`, `-6`, `-I`, `-t`, `-Q`, `-M`, and `-m`) of the Linux **iputils** implementation of `ping`. These recommendations are derived from the **iputils** documentation, **RFC 791**, **RFC 8200**, **RFC 1812**, **RFC 2474**, **RFC 1191**, **RFC 8201**, **PTES**, **NIST SP 800-115**, and established network measurement principles.
+
+---
+
+# 10.2.1 General Best Practices
+
+## 1. Select the Appropriate Network Protocol
+
+Explicitly specify IPv4 (`-4`) or IPv6 (`-6`) when protocol ambiguity may affect experimental reproducibility.
+
+Example:
+
+```bash
+ping -4 10.10.0.170
+
+ping -6 2001:db8::170
+```
+
+**Rationale**
+
+Explicit protocol selection removes ambiguity introduced by automatic address-family selection and ensures repeatable experiments.
+
+---
+
+## 2. Validate Local Network Configuration Before Testing
+
+Confirm that:
+
+- interfaces are operational;
+- IP addresses are correctly assigned;
+- routing tables are valid;
+- IPv4/IPv6 configuration matches the intended experiment.
+
+**Rationale**
+
+Many communication failures originate from local configuration rather than the target system.
+
+---
+
+## 3. Preserve Complete Protocol Evidence
+
+Record:
+
+- selected protocol;
+- interface used;
+- source address;
+- destination address;
+- routing behaviour;
+- command parameters;
+- execution metadata.
+
+Never rely solely on interpreted observations.
+
+---
+
+## 4. Avoid Unsupported Protocol Inference
+
+Do **not** infer:
+
+- operating system;
+- routing topology;
+- firewall behaviour;
+- QoS enforcement;
+- traffic engineering;
+- security controls;
+
+solely from protocol-specific `ping` results.
+
+---
+
+## 5. Corroborate Routing Observations
+
+Protocol-level observations should be validated using complementary evidence such as:
+
+- traceroute;
+- packet captures;
+- routing tables;
+- interface statistics.
+
+---
+
+# 10.2.2 Parameter-Specific Best Practices
+
+---
+
+## Parameter: `-4` (Force IPv4)
+
+### Best Practices
+
+- Use `-4` whenever IPv4 behaviour is the subject of evaluation.
+- Avoid relying on automatic protocol selection in controlled experiments.
+- Record the destination IPv4 address explicitly.
+
+Recommended:
+
+```bash
+ping -4 -c 4 10.10.0.170
+```
+
+---
+
+## Parameter: `-6` (Force IPv6)
+
+### Best Practices
+
+- Use only where IPv6 connectivity has been configured.
+- Verify local IPv6 routing before execution.
+- Record IPv6 addressing information as evidence.
+
+Recommended:
+
+```bash
+ping -6 -c 4 2001:db8::170
+```
+
+---
+
+## Parameter: `-I` (Network Interface)
+
+### Best Practices
+
+- Explicitly specify the interface on multi-homed hosts.
+- Verify interface status before execution.
+- Record the selected interface within the evidence package.
+
+Recommended:
+
+```bash
+ping -I eth0 -c 4 10.10.0.170
+```
+
+Avoid relying on automatic interface selection when multiple interfaces are present.
+
+---
+
+## Parameter: `-t` (Time-To-Live)
+
+### Best Practices
+
+- Use default TTL values unless a specific experimental objective requires modification.
+- Alter TTL only to investigate routing behaviour under controlled conditions.
+- Interpret TTL observations conservatively.
+
+Recommended:
+
+```bash
+ping -t 64 -c 4 10.10.0.170
+```
+
+Avoid using TTL values as operating-system fingerprints without corroborating evidence.
+
+---
+
+## Parameter: `-Q` (QoS / DSCP)
+
+### Best Practices
+
+- Apply QoS markings only when evaluating differentiated services.
+- Record the configured DSCP value.
+- Verify QoS markings using packet capture rather than terminal output alone.
+
+Recommended:
+
+```bash
+ping -Q 0x10 -c 4 10.10.0.170
+```
+
+---
+
+## Parameter: `-M` (Path MTU Discovery)
+
+### Best Practices
+
+- Use PMTU testing only when investigating fragmentation behaviour.
+- Select payload sizes consistent with the experimental objective.
+- Confirm PMTU observations using packet captures.
+
+Recommended:
+
+```bash
+ping -M do -s 1472 -c 4 10.10.0.170
+```
+
+Avoid assuming the observed MTU represents every communication path.
+
+---
+
+## Parameter: `-m` (Packet Mark)
+
+### Best Practices
+
+- Use packet marking only within controlled laboratory environments.
+- Ensure the required Linux capabilities are available.
+- Record the packet mark used during execution.
+
+Recommended:
+
+```bash
+sudo ping -m 100 -c 4 10.10.0.170
+```
+
+Verify packet marking independently using firewall or packet-capture tools.
+
+---
+
+# 10.2.3 Autonomous Agent Best Practices
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, the Recon Agent should:
+
+## Retrieve Protocol Knowledge Before Execution
+
+Retrieve protocol-specific guidance from the RAG knowledge base before constructing commands.
+
+---
+
+## Justify Every Protocol Parameter
+
+Each parameter shall have a documented purpose.
+
+Example:
+
+```text
+Parameter:
+-I eth0
+
+Objective:
+Ensure traffic exits through the laboratory interface.
+```
+
+---
+
+## Preserve Protocol Provenance
+
+Every execution shall reference:
+
+- MCP execution ID;
+- interface identifier;
+- protocol version;
+- retrieval trace;
+- reasoning trace;
+- evidence identifier;
+- governance decision.
+
+---
+
+## Treat Protocol Behaviour as Supporting Evidence
+
+Protocol observations should guide subsequent reconnaissance but should not independently determine host characteristics or security posture.
+
+---
+
+## Escalate Only When Supported
+
+Proceed to higher-level reconnaissance only after protocol evidence demonstrates successful communication.
+
+Example:
+
+```text
+IPv4 communication confirmed
+
+↓
+
+Service enumeration authorised
+```
+
+---
+
+# 10.2.4 Recon Critic Best Practices
+
+The Recon Critic should verify that:
+
+- the selected protocol aligns with the experimental objective;
+- interface selection is appropriate;
+- protocol observations are distinguished from conclusions;
+- QoS, PMTU, and packet-mark observations are corroborated where necessary;
+- unsupported protocol inferences are rejected;
+- additional retrieval is initiated when protocol evidence is insufficient.
+
+---
+
+# 10.2.5 Experimental Best Practices
+
+For scientifically reproducible experiments:
+
+- use fixed protocol versions across repeated trials;
+- document interface configuration;
+- record routing tables before experimentation;
+- synchronise IPv4/IPv6 configurations across repeated runs;
+- archive packet captures together with command output;
+- record the operating system, kernel version, and `iputils` version;
+- maintain identical network conditions whenever possible.
+
+---
+
+# Summary
+
+The network and protocol parameters should be used to produce **controlled, reproducible evidence regarding protocol selection, interface binding, routing behaviour, QoS configuration, Path MTU Discovery, and packet marking**. Best practice requires explicit protocol selection, validation of local network configuration, preservation of complete provenance, cautious interpretation of routing observations, and corroboration using complementary tools such as packet captures and traceroute. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, adherence to these practices ensures protocol-level evidence is scientifically reproducible, governance-compliant, and suitable for evidence-based autonomous decision-making.

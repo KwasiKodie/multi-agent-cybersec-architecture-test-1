@@ -1,0 +1,374 @@
+# 7.2 Output Interpretation — Network and Protocol Parameters
+
+This section describes how the output generated when using the **network and protocol parameters** (`-4`, `-6`, `-I`, `-t`, `-Q`, `-M`, and `-m`) should be interpreted within the Governance-Aware Meta-Cognitive Multi-Agent Framework. These parameters primarily influence protocol selection, routing behaviour, packet forwarding, and transmission characteristics rather than host discovery. Consequently, their outputs should be interpreted conservatively and corroborated with additional evidence where appropriate.
+
+---
+
+# 7.2.1 Parameter: `-4` (Force IPv4)
+
+## Example Output
+
+```text
+PING 10.10.0.170 (10.10.0.170) 56(84) bytes of data.
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.59 ms
+
+--- ping statistics ---
+4 packets transmitted
+4 received
+0% packet loss
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| IPv4 destination | Communication used IPv4 | High | High |
+| RTT | IPv4 latency | Medium | High |
+| Packet loss | IPv4 delivery success | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- IPv4 communication succeeded.
+- IPv4 packets reached the destination.
+
+### Supported Conclusions
+
+- IPv4 connectivity existed during testing.
+- Subsequent IPv4 reconnaissance is feasible.
+
+### Unsupported Conclusions
+
+- IPv6 connectivity exists.
+- Dual-stack routing is operational.
+- Firewall configuration has been determined.
+
+---
+
+## Recommended Follow-up Actions
+
+- Retrieve Target Profile knowledge.
+- Compare with IPv6 behaviour if dual-stack operation is expected.
+
+---
+
+# 7.2.2 Parameter: `-6` (Force IPv6)
+
+## Example Output
+
+```text
+PING 2001:db8::170
+
+64 bytes from 2001:db8::170:
+icmp_seq=1 ttl=64 time=0.71 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| IPv6 destination | ICMPv6 communication | High | High |
+| RTT | IPv6 latency | Medium | High |
+| Packet statistics | IPv6 communication success | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- ICMPv6 communication succeeded.
+- IPv6 routing functioned during testing.
+
+### Supported Conclusions
+
+- IPv6 connectivity existed.
+
+### Unsupported Conclusions
+
+- IPv4 behaves identically.
+- Dual-stack configuration is complete.
+
+---
+
+## Recommended Follow-up Actions
+
+- Compare IPv4 and IPv6 latency.
+- Verify IPv6 routing using additional tools if required.
+
+---
+
+# 7.2.3 Parameter: `-I` (Network Interface)
+
+## Example Output
+
+```text
+PING 10.10.0.170 from 10.10.0.20 eth0
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Source interface | Interface used for transmission | High | High |
+| Source address | Local address selected | High | High |
+| RTT | Interface-specific latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Packets originated from the specified interface.
+- The selected interface successfully transmitted ICMP traffic.
+
+### Supported Conclusions
+
+- Communication occurred through the intended network interface.
+
+### Unsupported Conclusions
+
+- Other interfaces are disconnected.
+- Routing policy is fully characterised.
+
+---
+
+## Recommended Follow-up Actions
+
+- Validate interface configuration.
+- Compare behaviour across multiple interfaces where applicable.
+
+---
+
+# 7.2.4 Parameter: `-t` (TTL)
+
+## Example Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| TTL value | Remaining packet lifetime | Medium | Medium |
+| RTT | Network latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- The reply arrived with the reported TTL value.
+
+### Supported Conclusions
+
+- The packet successfully traversed the network.
+
+### Unsupported Conclusions
+
+- Operating system identification.
+- Hop count determination.
+- Network topology inference.
+
+---
+
+## Recommended Follow-up Actions
+
+- Use traceroute for path analysis.
+- Correlate TTL with additional fingerprinting evidence only if authorised.
+
+---
+
+# 7.2.5 Parameter: `-Q` (QoS / DSCP)
+
+## Example Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.62 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Successful reply | Packet delivered | High | High |
+| QoS marking | Requested DSCP value applied locally | Medium | Medium |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- ICMP packets were transmitted using the requested QoS value.
+
+### Supported Conclusions
+
+- The operating system accepted the QoS configuration.
+
+### Unsupported Conclusions
+
+- Intermediate routers honoured the DSCP value.
+- Traffic received preferential treatment.
+
+---
+
+## Recommended Follow-up Actions
+
+- Capture packets using Wireshark or tcpdump.
+- Verify DSCP preservation along the communication path.
+
+---
+
+# 7.2.6 Parameter: `-M` (Path MTU Discovery)
+
+## Example Output
+
+```text
+1480 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.82 ms
+```
+
+or
+
+```text
+Frag needed and DF set
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Successful transmission | Packet traversed without fragmentation | High | High |
+| Fragmentation required | MTU limitation encountered | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- The specified PMTU policy affected packet delivery.
+- Fragmentation behaviour was observed.
+
+### Supported Conclusions
+
+- The current payload size exceeded or satisfied the available path MTU.
+
+### Unsupported Conclusions
+
+- Network misconfiguration exists.
+- End-to-end MTU has been completely characterised.
+
+---
+
+## Recommended Follow-up Actions
+
+- Repeat using multiple payload sizes.
+- Validate findings using packet captures.
+
+---
+
+# 7.2.7 Parameter: `-m` (Packet Mark)
+
+## Example Output
+
+```text
+PING 10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Successful execution | Packet marking accepted locally | Medium | Medium |
+| RTT | Network latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Packets were transmitted using the specified packet mark.
+
+### Supported Conclusions
+
+- The local networking stack accepted the configured packet mark.
+
+### Unsupported Conclusions
+
+- Firewall rules were matched.
+- Policy routing occurred.
+- Remote hosts observed the packet mark.
+
+---
+
+## Recommended Follow-up Actions
+
+- Inspect Linux routing tables.
+- Verify packet marks using firewall or packet capture tools.
+
+---
+
+# Interpretation Principles for Autonomous Agents
+
+The Recon Agent shall interpret network and protocol parameter outputs according to the following principles:
+
+1. **Separate local configuration from remote observations.**
+   - Parameters such as `-I`, `-Q`, and `-m` primarily affect the local networking stack.
+   - Successful execution does not imply that intermediate devices or the destination processed these settings.
+
+2. **Protocol selection is not evidence of protocol availability.**
+   - Successful IPv4 communication does not establish IPv6 connectivity, and vice versa.
+
+3. **Routing-related observations require corroboration.**
+   - TTL, Record Route, Flow Labels, and QoS markings should not be used independently to infer routing behaviour or operating-system characteristics.
+
+4. **Protocol features are optional.**
+   - Modern routers frequently ignore IP options (e.g., Record Route, Timestamp) or QoS markings. Their absence is not evidence of failure or filtering.
+
+5. **Maintain provenance.**
+   - Every interpretation shall reference:
+     - the executed command;
+     - MCP execution record;
+     - retrieved RAG knowledge;
+     - captured command output;
+     - associated Evidence Repository entry.
+
+---
+
+## Summary
+
+The network and protocol parameters primarily generate **configuration and routing evidence** rather than host-discovery evidence. They provide **high-confidence observations about the local execution environment and protocol behaviour**, but only **moderate confidence regarding network characteristics** unless corroborated by independent measurements. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these outputs should therefore be treated as supporting evidence that complements, rather than replaces, observations obtained from subsequent reconnaissance tools.

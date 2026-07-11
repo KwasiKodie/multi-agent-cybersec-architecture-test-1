@@ -1,0 +1,395 @@
+# 8.2 Example Evidence Produced — Network and Protocol Parameters
+
+This section presents representative evidence generated when using the **network and protocol parameters** (`-4`, `-6`, `-I`, `-t`, `-Q`, `-M`, and `-m`) of the Linux **iputils** implementation of `ping`. These examples illustrate the types of evidence that should be collected during authorised reconnaissance activities. They are **illustrative examples**, while the complete evidence schema is defined separately within the framework's Evidence Model.
+
+---
+
+# 8.2.1 Parameter: `-4` (Force IPv4)
+
+## Command
+
+```bash
+ping -4 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Protocol:
+IPv4
+
+Destination:
+10.10.0.170
+
+Packets Transmitted:
+4
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+
+RTT:
+min=0.58 ms
+avg=0.60 ms
+max=0.63 ms
+mdev=0.02 ms
+
+Exit Status:
+0
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00211
+
+Evidence ID:
+EVID-00541
+
+Knowledge Object:
+PING-KO-031
+
+Protocol:
+IPv4
+
+Reasoning Trace:
+TRACE-00511
+```
+
+### Example Evidence Summary
+
+```text
+IPv4 communication completed successfully. Evidence confirms IPv4 reachability only.
+```
+
+---
+
+# 8.2.2 Parameter: `-6` (Force IPv6)
+
+## Command
+
+```bash
+ping -6 -c 4 2001:db8::170
+```
+
+### Example Primary Evidence
+
+```text
+Protocol:
+IPv6
+
+Destination:
+2001:db8::170
+
+Packets:
+4
+
+Replies:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.71 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00216
+
+Evidence ID:
+EVID-00548
+
+Protocol:
+ICMPv6
+
+Retrieval Trace:
+RET-00083
+```
+
+### Example Evidence Summary
+
+```text
+Evidence demonstrates successful IPv6 communication during the observation period.
+```
+
+---
+
+# 8.2.3 Parameter: `-I` (Network Interface)
+
+## Command
+
+```bash
+ping -I eth0 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Interface:
+eth0
+
+Source Address:
+10.10.0.20
+
+Destination:
+10.10.0.170
+
+Replies:
+4
+
+Packet Loss:
+0%
+```
+
+### Example Supporting Evidence
+
+```text
+Interface Identifier:
+eth0
+
+Execution ID:
+EXEC-00227
+
+Target Profile:
+TARGET-001
+```
+
+### Example Evidence Summary
+
+```text
+Packets were transmitted successfully through the specified network interface.
+```
+
+---
+
+# 8.2.4 Parameter: `-t` (TTL)
+
+## Command
+
+```bash
+ping -t 64 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Configured TTL:
+64
+
+Replies:
+4
+
+Observed RTT:
+0.60 ms
+
+Packet Loss:
+0%
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00235
+
+Evidence ID:
+EVID-00561
+
+Reasoning Trace:
+TRACE-00543
+```
+
+### Example Evidence Summary
+
+```text
+Packets were transmitted using the configured TTL value and reached the destination successfully.
+```
+
+---
+
+# 8.2.5 Parameter: `-Q` (QoS / DSCP)
+
+## Command
+
+```bash
+ping -Q 0x10 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+QoS Value:
+0x10
+
+Packets:
+4
+
+Replies:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.61 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00248
+
+Evidence ID:
+EVID-00572
+
+QoS Setting:
+0x10
+```
+
+### Example Evidence Summary
+
+```text
+The operating system successfully applied the requested DSCP value during packet transmission.
+```
+
+---
+
+# 8.2.6 Parameter: `-M` (Path MTU Discovery)
+
+## Command
+
+```bash
+ping -M do -s 1472 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+PMTU Strategy:
+do
+
+Payload Size:
+1472 bytes
+
+Replies:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.82 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00263
+
+Evidence ID:
+EVID-00589
+
+Payload Size:
+1472 bytes
+```
+
+### Example Evidence Summary
+
+```text
+Packets of the specified size were transmitted successfully without observable fragmentation.
+```
+
+---
+
+# 8.2.7 Parameter: `-m` (Packet Mark)
+
+## Command
+
+```bash
+sudo ping -m 100 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Packet Mark:
+100
+
+Packets:
+4
+
+Replies:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.60 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00274
+
+Evidence ID:
+EVID-00602
+
+Privilege Level:
+CAP_NET_ADMIN
+
+Packet Mark:
+100
+```
+
+### Example Evidence Summary
+
+```text
+Packets were transmitted successfully using the configured packet mark.
+```
+
+---
+
+# Common Example Evidence Produced
+
+Every successful execution using the network and protocol parameters typically produces evidence similar to the following.
+
+| Example Evidence | Example Value |
+|------------------|---------------|
+| Command | `ping -4 -c 4 10.10.0.170` |
+| Protocol | IPv4 / IPv6 |
+| Network Interface | eth0 |
+| Source Address | 10.10.0.20 |
+| Destination Address | 10.10.0.170 |
+| TTL | 64 |
+| QoS / DSCP | 0x10 |
+| PMTU Strategy | do |
+| Packet Mark | 100 |
+| Packet Statistics | 4 transmitted, 4 received |
+| Packet Loss | 0% |
+| RTT Statistics | min/avg/max/mdev |
+| Exit Status | 0 |
+| Execution Timestamp | 2026-07-10T15:08:12Z |
+| MCP Execution ID | MCP-REC-00183 |
+| Evidence ID | EVID-00602 |
+| Decision ID | DEC-00034 |
+| Retrieval Trace ID | RET-00083 |
+| Reasoning Trace ID | TRACE-00543 |
+| Critic Validation ID | CRIT-00147 |
+
+---
+
+## Interpretation
+
+These examples illustrate the evidence typically generated when configuring **protocol selection**, **routing behaviour**, or **network transmission characteristics** using `ping`. Such evidence primarily documents **how communication was performed**, rather than **properties of the target system**. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these evidence artefacts should be preserved with complete provenance and correlated with packet captures, MCP execution logs, retrieval traces, and critic assessments to support transparent, reproducible, and evidence-driven autonomous reasoning.

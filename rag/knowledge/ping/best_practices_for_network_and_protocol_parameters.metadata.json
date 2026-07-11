@@ -1,0 +1,110 @@
+{
+  "document_id": "PING-BP-NET-001",
+  "title": "Best Practices for Network and Protocol Parameters",
+  "filename": "best_practices_for_network_and_protocol_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Best Practice",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Network and Protocol Parameters",
+  "covered_parameters": [
+    "-4",
+    "-6",
+    "-I",
+    "-t",
+    "-Q",
+    "-M",
+    "-m"
+  ],
+  "section": "Best Practices",
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-NET-001",
+    "PING-SUCCESS-NET-001",
+    "PING-FAILURE-NET-001",
+    "PING-INTERPRET-NET-001",
+    "PING-EVIDENCE-NET-001",
+    "PING-TAXONOMY-NET-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "REFERENCES",
+    "COMPLEMENTS"
+  ],
+  "retrieval_priority": 0.95,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 791",
+    "RFC 8200",
+    "RFC 1812",
+    "RFC 2474",
+    "RFC 1191",
+    "RFC 8201",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "ipv4",
+    "ipv6",
+    "network interface",
+    "ttl",
+    "qos",
+    "dscp",
+    "path mtu discovery",
+    "packet mark",
+    "routing",
+    "protocol",
+    "reconnaissance",
+    "best practices",
+    "evidence",
+    "governance",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-bp-net-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "KnowledgeObject",
+    "parent_node": "PING-PARAM-NET-001",
+    "child_nodes": [],
+    "related_tools": [
+      "ping"
+    ]
+  },
+  "provenance": {
+    "source_file": "best_practices_for_network_and_protocol_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true
+  }
+}

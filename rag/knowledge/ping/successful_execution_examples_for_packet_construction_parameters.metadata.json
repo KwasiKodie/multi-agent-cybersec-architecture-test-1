@@ -1,0 +1,167 @@
+{
+  "document_id": "PING-SUCCESS-PACKET-001",
+  "title": "Successful Execution Examples for Packet Construction Parameters",
+  "filename": "successful_execution_examples_for_packet_construction_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Successful Execution Example",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Packet Construction Parameters",
+  "section": "Successful Execution Examples",
+  "covered_parameters": [
+    "-p",
+    "-l",
+    "-A",
+    "-B",
+    "-R",
+    "-T",
+    "-F"
+  ],
+  "covered_topics": [
+    "Execution Objectives",
+    "Example Commands",
+    "Representative Outputs",
+    "Evidence Collected",
+    "Supported Conclusions",
+    "Unsupported Conclusions",
+    "Evidence Interpretation",
+    "Advanced Network Diagnostics",
+    "Laboratory Validation",
+    "Governance Constraints"
+  ],
+  "supported_protocols": [
+    "ICMP",
+    "ICMPv4",
+    "ICMPv6",
+    "IPv4",
+    "IPv6"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-PACKET-001",
+    "PING-INTERPRET-PACKET-001",
+    "PING-EVIDENCE-PACKET-001",
+    "PING-FAILURE-PACKET-001",
+    "PING-TAXONOMY-PACKET-001",
+    "PING-BP-PACKET-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "ILLUSTRATES",
+    "VALIDATED_BY",
+    "GENERATES",
+    "INTERPRETED_BY",
+    "CLASSIFIED_BY",
+    "GOVERNED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.99,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 791",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "RFC 8200",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "successful execution",
+    "execution examples",
+    "packet construction",
+    "payload pattern",
+    "preload",
+    "adaptive ping",
+    "preserve source address",
+    "record route",
+    "timestamp option",
+    "ipv6 flow label",
+    "packet diagnostics",
+    "advanced diagnostics",
+    "representative output",
+    "evidence collection",
+    "supported conclusions",
+    "unsupported conclusions",
+    "packet behaviour",
+    "execution trace",
+    "reasoning trace",
+    "critic validation",
+    "governance",
+    "autonomous reconnaissance"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-success-packet-001",
+    "chunking_strategy": "semantic_example",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "SuccessfulExecutionExample",
+    "parent_node": "PING-PARAM-PACKET-001",
+    "child_nodes": [
+      "PING-SUCCESS-PAYLOADPATTERN-001",
+      "PING-SUCCESS-PRELOAD-001",
+      "PING-SUCCESS-ADAPTIVE-001",
+      "PING-SUCCESS-SOURCEADDRESS-001",
+      "PING-SUCCESS-RECORDROUTE-001",
+      "PING-SUCCESS-TIMESTAMP-001",
+      "PING-SUCCESS-FLOWLABEL-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "execution_relationships": [
+      "ExecutionObjective",
+      "ExampleCommand",
+      "RepresentativeOutput",
+      "EvidenceObject",
+      "SupportedConclusion",
+      "UnsupportedConclusion",
+      "ExecutionTrace",
+      "ReasoningTrace",
+      "CriticValidation",
+      "GovernanceDecision"
+    ]
+  },
+  "provenance": {
+    "source_file": "successful_execution_examples_for_packet_construction_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_representative_output": true,
+    "supports_command_generation": true,
+    "supports_execution_validation": true,
+    "supports_packet_diagnostics": true,
+    "supports_evidence_generation": true,
+    "supports_critic_reasoning": true,
+    "supports_traceability": true,
+    "laboratory_validated": true,
+    "requires_objective_justification": true,
+    "requires_governance_approval": true
+  }
+}

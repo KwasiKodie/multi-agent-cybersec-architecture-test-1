@@ -1,0 +1,156 @@
+{
+  "document_id": "PING-FAILURE-OUTPUT-001",
+  "title": "Failure Examples for Output and Diagnostic Parameters",
+  "filename": "failure_examples_for_output_and_diagnostic_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Failure Example",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Output and Diagnostic Parameters",
+  "section": "Failure Examples",
+  "covered_parameters": [
+    "-a",
+    "-v",
+    "-q",
+    "-n",
+    "-U",
+    "-O",
+    "-f"
+  ],
+  "covered_topics": [
+    "Platform Limitations",
+    "Output Behaviour",
+    "Command Construction Errors",
+    "Name Resolution Failures",
+    "Privilege Restrictions",
+    "High-Rate Transmission Failures",
+    "Implementation Differences",
+    "Failure Interpretation",
+    "Supported Conclusions",
+    "Unsupported Conclusions",
+    "Recommended Next Actions"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-OUTPUT-001",
+    "PING-SUCCESS-OUTPUT-001",
+    "PING-INTERPRET-OUTPUT-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-TAXONOMY-OUTPUT-001",
+    "PING-BP-OUTPUT-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "ILLUSTRATES",
+    "CLASSIFIED_BY",
+    "INTERPRETED_BY",
+    "GENERATES",
+    "SUPPORTED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.98,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "failure examples",
+    "output parameters",
+    "diagnostic parameters",
+    "audible notification",
+    "verbose mode",
+    "quiet mode",
+    "numeric output",
+    "user-to-user latency",
+    "outstanding replies",
+    "flood mode",
+    "platform limitation",
+    "implementation difference",
+    "name resolution",
+    "invalid hostname",
+    "invalid address",
+    "permission denied",
+    "packet loss",
+    "high-rate transmission",
+    "supported observations",
+    "unsupported conclusions",
+    "reconnaissance",
+    "evidence",
+    "governance",
+    "critic validation",
+    "reasoning",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-failure-output-001",
+    "chunking_strategy": "semantic_failure",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "FailureExample",
+    "parent_node": "PING-PARAM-OUTPUT-001",
+    "child_nodes": [
+      "PING-FAILURE-AUDIBLE-001",
+      "PING-FAILURE-VERBOSE-001",
+      "PING-FAILURE-QUIET-001",
+      "PING-FAILURE-NUMERIC-001",
+      "PING-FAILURE-USERLATENCY-001",
+      "PING-FAILURE-OUTSTANDING-001",
+      "PING-FAILURE-FLOOD-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "failure_relationships": [
+      "PlatformLimitation",
+      "OutputPresentationBehaviour",
+      "CommandConstructionFailure",
+      "NameResolutionFailure",
+      "PrivilegeRestriction",
+      "HighRateTransmissionBehaviour",
+      "EvidenceObject",
+      "ReasoningTrace",
+      "CriticAssessment"
+    ]
+  },
+  "provenance": {
+    "source_file": "failure_examples_for_output_and_diagnostic_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_failure_analysis": true,
+    "supports_critic_reasoning": true,
+    "supports_evidence_validation": true
+  }
+}

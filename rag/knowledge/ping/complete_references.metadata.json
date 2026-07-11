@@ -1,0 +1,160 @@
+{
+  "document_id": "PING-REF-001",
+  "title": "Complete References",
+  "filename": "complete_references.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Reference",
+  "knowledge_category": "Reference",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "section": "Complete References",
+  "covered_topics": [
+    "Official Tool Documentation",
+    "Internet Standards (RFCs)",
+    "Penetration Testing Methodologies",
+    "Cybersecurity Guidance",
+    "Operating System Documentation",
+    "Supporting Networking References",
+    "Reference Mapping",
+    "Reference Integrity"
+  ],
+  "ptes_phase": [
+    "Pre-engagement Interactions",
+    "Intelligence Gathering",
+    "Threat Modeling",
+    "Vulnerability Analysis",
+    "Exploitation",
+    "Post Exploitation",
+    "Reporting"
+  ],
+  "nist_sp_800_115_phase": [
+    "Planning",
+    "Discovery",
+    "Attack",
+    "Reporting"
+  ],
+  "related_documents": [
+    "PING-OVERVIEW-001",
+    "PING-GOV-001",
+    "PING-SYNTAX-001",
+    "PING-PARAM-CORE-001",
+    "PING-PARAM-NET-001",
+    "PING-PARAM-PACKET-001",
+    "PING-PARAM-OUTPUT-001",
+    "PING-SUCCESS-CORE-001",
+    "PING-SUCCESS-NET-001",
+    "PING-SUCCESS-PACKET-001",
+    "PING-SUCCESS-OUTPUT-001",
+    "PING-FAILURE-CORE-001",
+    "PING-FAILURE-NET-001",
+    "PING-FAILURE-PACKET-001",
+    "PING-FAILURE-OUTPUT-001",
+    "PING-INTERPRET-CORE-001",
+    "PING-INTERPRET-NET-001",
+    "PING-INTERPRET-PACKET-001",
+    "PING-INTERPRET-OUTPUT-001",
+    "PING-EVIDENCE-CORE-001",
+    "PING-EVIDENCE-NET-001",
+    "PING-EVIDENCE-PACKET-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-TAXONOMY-NET-001",
+    "PING-TAXONOMY-PACKET-001",
+    "PING-TAXONOMY-OUTPUT-001",
+    "PING-BP-CORE-001",
+    "PING-BP-NET-001",
+    "PING-BP-PACKET-001",
+    "PING-BP-OUTPUT-001"
+  ],
+  "relationship_types": [
+    "REFERENCES",
+    "SUPPORTS",
+    "VALIDATES",
+    "CITED_BY"
+  ],
+  "retrieval_priority": 0.60,
+  "trust_level": "Authoritative",
+  "authority_type": "Primary and Standards References",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils Project",
+    "Linux man-pages Project",
+    "RFC 791",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "RFC 2474",
+    "RFC 1191",
+    "RFC 8200",
+    "RFC 8201",
+    "PTES",
+    "NIST SP 800-115",
+    "OWASP Web Security Testing Guide",
+    "CISA",
+    "NIST CSRC",
+    "Linux Kernel Documentation"
+  ],
+  "keywords": [
+    "references",
+    "bibliography",
+    "citations",
+    "ping",
+    "icmp",
+    "iputils",
+    "rfc",
+    "internet standards",
+    "ptes",
+    "nist sp 800-115",
+    "owasp",
+    "cisa",
+    "linux",
+    "networking",
+    "reconnaissance",
+    "ground truth",
+    "knowledge provenance",
+    "authoritative sources"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-ref-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "ReferenceCollection",
+    "parent_node": null,
+    "child_nodes": [
+      "Official Tool Documentation",
+      "Internet Standards",
+      "Penetration Testing Methodologies",
+      "Cybersecurity Guidance",
+      "Operating System Documentation",
+      "Supporting Networking References"
+    ],
+    "related_tools": [
+      "ping"
+    ]
+  },
+  "provenance": {
+    "source_file": "complete_references.txt",
+    "source_type": "Ground Truth Bibliography",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_primary_sources": true,
+    "contains_peer_reviewed_sources": false,
+    "contains_standards": true,
+    "supports_provenance": true
+  }
+}

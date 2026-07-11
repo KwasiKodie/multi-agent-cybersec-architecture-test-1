@@ -1,0 +1,496 @@
+# 9.4 Failure Taxonomy — Output and Diagnostic Parameters
+
+This section defines a structured taxonomy of failures associated with the **output and diagnostic parameters** (`-a`, `-v`, `-q`, `-n`, `-U`, `-O`, and `-f`) of the Linux **iputils** implementation of `ping`. These parameters primarily affect output presentation, execution diagnostics, and specialised execution behaviour rather than ICMP protocol semantics. The taxonomy enables the Recon Agent to classify diagnostic failures consistently while allowing the Recon Critic to determine whether additional evidence is required before approving autonomous reasoning.
+
+---
+
+# 9.4.1 Failure Category: Output Presentation Limitation
+
+## Description
+
+The requested output format or presentation feature cannot be produced because it is unsupported or unavailable in the current execution environment.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid option
+```
+
+Missing audible notification.
+
+Missing verbose diagnostics.
+
+---
+
+### Typical Causes
+
+- Unsupported implementation
+- Terminal limitations
+- Operating-system differences
+
+---
+
+### Applicable Parameters
+
+- `-a`
+- `-v`
+
+---
+
+### Evidence Produced
+
+- Command arguments
+- Error message
+- Terminal information
+- Operating-system information
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify implementation support.
+- Use supported output modes.
+- Continue using standard textual output.
+
+---
+
+# 9.4.2 Failure Category: Summary Output Misinterpretation
+
+## Description
+
+Quiet mode suppresses per-packet observations, leading to incomplete evidence if detailed packet-level analysis is required.
+
+---
+
+### Typical Symptoms
+
+Only summary statistics are displayed.
+
+Individual ICMP replies are absent.
+
+---
+
+### Typical Causes
+
+- Quiet mode intentionally enabled
+- Incorrect evidence requirements
+
+---
+
+### Applicable Parameters
+
+- `-q`
+
+---
+
+### Evidence Produced
+
+- Summary statistics
+- Packet totals
+- RTT summary
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Use standard output mode when packet-level evidence is required.
+- Ensure evidence requirements are defined before execution.
+
+---
+
+# 9.4.3 Failure Category: Name Resolution Failure
+
+## Description
+
+The destination hostname cannot be resolved before communication begins.
+
+---
+
+### Typical Symptoms
+
+```text
+Name or service not known
+```
+
+```text
+Temporary failure in name resolution
+```
+
+---
+
+### Typical Causes
+
+- Invalid hostname
+- DNS unavailable
+- Incorrect DNS configuration
+- Typographical error
+
+---
+
+### Applicable Parameters
+
+- `-n`
+
+---
+
+### Evidence Produced
+
+- Hostname
+- Resolver error
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify hostname.
+- Test DNS separately.
+- Retry using a numeric IP address.
+
+---
+
+# 9.4.4 Failure Category: Diagnostic Feature Unsupported
+
+## Description
+
+A diagnostic feature requested by the command is unavailable in the installed implementation.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid option
+```
+
+Unsupported feature.
+
+---
+
+### Typical Causes
+
+- Older iputils version
+- BSD/Linux implementation differences
+- Platform limitations
+
+---
+
+### Applicable Parameters
+
+- `-U`
+- `-O`
+- `-v`
+
+---
+
+### Evidence Produced
+
+- Error message
+- Platform information
+- Command arguments
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify supported options using:
+
+```bash
+ping --help
+```
+
+or
+
+```bash
+man ping
+```
+
+---
+
+# 9.4.5 Failure Category: Outstanding Reply Reporting Failure
+
+## Description
+
+Outstanding reply reporting cannot reliably determine whether delayed packets originate from the network or the destination.
+
+---
+
+### Typical Symptoms
+
+```text
+no answer yet
+```
+
+Delayed replies.
+
+Unexpected packet ordering.
+
+---
+
+### Typical Causes
+
+- Temporary congestion
+- Network latency
+- Scheduling delays
+- Local buffering
+
+---
+
+### Applicable Parameters
+
+- `-O`
+
+---
+
+### Evidence Produced
+
+- Outstanding reply notifications
+- RTT values
+- Packet sequence numbers
+
+---
+
+### Confidence
+
+**Medium**
+
+---
+
+### Recommended Action
+
+- Repeat measurements.
+- Compare multiple executions.
+- Validate using packet captures.
+
+---
+
+# 9.4.6 Failure Category: Latency Measurement Ambiguity
+
+## Description
+
+Measured latency includes local processing overhead and therefore cannot be interpreted as pure network latency.
+
+---
+
+### Typical Symptoms
+
+Unexpectedly large RTT values.
+
+Variation between standard RTT and user-to-user RTT.
+
+---
+
+### Typical Causes
+
+- Local scheduling
+- Operating-system processing
+- Application overhead
+
+---
+
+### Applicable Parameters
+
+- `-U`
+
+---
+
+### Evidence Produced
+
+- RTT values
+- Execution timestamps
+- Local processing measurements
+
+---
+
+### Confidence
+
+**Medium**
+
+---
+
+### Recommended Action
+
+- Compare with standard RTT.
+- Collect packet captures.
+- Measure host resource utilisation.
+
+---
+
+# 9.4.7 Failure Category: High-Rate Transmission Limitation
+
+## Description
+
+Flood mode generates traffic at a rate that exceeds local or network processing capacity.
+
+---
+
+### Typical Symptoms
+
+Packet loss.
+
+Dropped replies.
+
+High CPU utilisation.
+
+Increased RTT.
+
+---
+
+### Typical Causes
+
+- Local CPU saturation
+- Kernel rate limiting
+- Network congestion
+- Receiver overload
+- Interface buffering
+
+---
+
+### Applicable Parameters
+
+- `-f`
+
+---
+
+### Evidence Produced
+
+- Packet statistics
+- Packet-loss percentage
+- RTT distribution
+- CPU utilisation
+- Interface statistics
+
+---
+
+### Confidence
+
+**Medium**
+
+---
+
+### Recommended Action
+
+- Reduce transmission rate.
+- Repeat under controlled conditions.
+- Collect packet captures and resource metrics.
+- Execute only within authorised laboratory environments.
+
+---
+
+# 9.4.8 Failure Category: Local Privilege Restriction
+
+## Description
+
+Execution of diagnostic features requiring elevated privileges is denied.
+
+---
+
+### Typical Symptoms
+
+```text
+Operation not permitted
+```
+
+```text
+Permission denied
+```
+
+---
+
+### Typical Causes
+
+- Missing CAP_NET_RAW capability
+- Missing administrator privileges
+- Governance restriction
+
+---
+
+### Applicable Parameters
+
+- `-f`
+
+---
+
+### Evidence Produced
+
+- Command arguments
+- Privilege level
+- Error message
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify privileges.
+- Confirm governance approval.
+- Re-execute only if authorised.
+
+---
+
+# Failure Classification Matrix
+
+| Failure Category | Applicable Parameters | Confidence | Target-Related | Immediate Action |
+|------------------|----------------------|------------|----------------|------------------|
+| Output Presentation Limitation | `-a`, `-v` | High | No | Verify implementation support |
+| Summary Output Misinterpretation | `-q` | High | No | Use standard output when detailed evidence is required |
+| Name Resolution Failure | `-n` | High | No | Verify hostname or use numeric IP |
+| Diagnostic Feature Unsupported | `-U`, `-O`, `-v` | High | No | Verify supported options |
+| Outstanding Reply Reporting Failure | `-O` | Medium | Uncertain | Repeat measurements and collect packet captures |
+| Latency Measurement Ambiguity | `-U` | Medium | No | Compare with standard RTT and packet captures |
+| High-Rate Transmission Limitation | `-f` | Medium | Uncertain | Reduce transmission rate and collect additional evidence |
+| Local Privilege Restriction | `-f` | High | No | Verify privileges and governance approval |
+
+---
+
+# Failure Interpretation Principles
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework:
+
+1. **Separate presentation failures from communication failures.** Missing audible notifications, verbose output, or summary formatting affect evidence presentation rather than network communication.
+
+2. **Treat diagnostic outputs as supporting evidence.** Diagnostic parameters supplement observations but do not independently establish target behaviour or security posture.
+
+3. **Interpret flood-mode observations conservatively.** Packet loss or increased latency during flood mode may originate from the sender, receiver, intermediate devices, or local resource constraints. Attribution requires corroborating evidence.
+
+4. **Recognise measurement limitations.** User-to-user latency includes local processing overhead and should not be interpreted as pure network latency without additional measurements.
+
+5. **Maintain complete provenance.** Every classified failure shall be linked to the executed command, MCP execution record, retrieved knowledge objects, evidence object, reasoning trace, and critic assessment.
+
+---
+
+## Summary
+
+The failure taxonomy for the output and diagnostic parameters classifies failures affecting **output presentation**, **diagnostic capabilities**, **latency measurement**, **outstanding reply reporting**, and **high-rate execution modes**. Most failures reflect **local execution behaviour**, **implementation differences**, or **measurement limitations** rather than characteristics of the target system. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these classifications promote consistent evidence interpretation, prevent unsupported inferences, and enable the Recon Critic to request additional evidence whenever diagnostic outputs alone are insufficient to support autonomous decisions.

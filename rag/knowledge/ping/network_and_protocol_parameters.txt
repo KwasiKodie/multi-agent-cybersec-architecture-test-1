@@ -1,0 +1,640 @@
+## 4.2 Network and Protocol Parameters
+
+The parameters described in this section influence how ICMP packets are transmitted across the network rather than the amount of evidence collected. They are typically used when the Recon Agent needs to control the network protocol, interface selection, packet lifetime, Quality of Service (QoS), Path MTU Discovery (PMTUD), or packet marking.
+
+These parameters should only be selected when justified by the current reconnaissance objective.
+
+---
+
+# 4.2.1 `-4` — Force IPv4
+
+## Syntax
+
+```text
+ping -4 <destination>
+```
+
+Example
+
+```text
+ping -4 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Forces `ping` to use IPv4.
+
+---
+
+### Accepted Argument Type
+
+None.
+
+---
+
+### Default Behaviour
+
+If omitted, the operating system automatically selects the appropriate protocol based on address resolution.
+
+---
+
+### Why the Parameter Exists
+
+Allows deterministic protocol selection in dual-stack (IPv4/IPv6) environments.
+
+Useful when:
+
+- validating IPv4 connectivity;
+- testing IPv4-only infrastructure;
+- avoiding ambiguity during experimentation.
+
+---
+
+### Protocol Behaviour
+
+Uses:
+
+- IPv4
+- ICMP (RFC 792)
+
+---
+
+### Effect on Reconnaissance
+
+Ensures all collected evidence relates specifically to IPv4 communication.
+
+---
+
+### Evidence Produced
+
+- IPv4 routing behaviour
+- IPv4 latency
+- IPv4 packet loss
+
+---
+
+### Interpretation
+
+A successful IPv4 response demonstrates IPv4 reachability only.
+
+It does **not** imply IPv6 connectivity.
+
+---
+
+### Governance Considerations
+
+Recommended whenever the target profile specifies IPv4.
+
+---
+
+### Common Mistakes
+
+- assuming IPv4 success implies IPv6 success;
+- forgetting that hostname resolution may still return IPv6 addresses if `-4` is omitted.
+
+---
+
+# 4.2.2 `-6` — Force IPv6
+
+## Syntax
+
+```text
+ping -6 <destination>
+```
+
+Example
+
+```text
+ping -6 2001:db8::15
+```
+
+---
+
+### Purpose
+
+Forces IPv6 communication.
+
+---
+
+### Accepted Argument Type
+
+None.
+
+---
+
+### Default Behaviour
+
+Automatic protocol selection.
+
+---
+
+### Why the Parameter Exists
+
+Supports testing of IPv6-enabled environments.
+
+---
+
+### Protocol Behaviour
+
+Uses:
+
+- IPv6
+- ICMPv6 (RFC 4443)
+
+---
+
+### Effect on Reconnaissance
+
+Collects evidence specific to IPv6 communication.
+
+---
+
+### Evidence Produced
+
+- IPv6 reachability
+- IPv6 latency
+- IPv6 packet loss
+
+---
+
+### Interpretation
+
+Successful communication only confirms IPv6 connectivity.
+
+---
+
+### Governance Considerations
+
+Use only when IPv6 is authorised within the target scope.
+
+---
+
+### Common Mistakes
+
+- attempting IPv6 communication against IPv4-only hosts;
+- assuming IPv6 behaviour mirrors IPv4 behaviour.
+
+---
+
+# 4.2.3 `-I` — Network Interface
+
+## Syntax
+
+```text
+ping -I <interface> <destination>
+```
+
+Example
+
+```text
+ping -I eth0 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Selects the outgoing network interface or source address.
+
+---
+
+### Accepted Argument Type
+
+- Interface name
+- Source IP address (implementation dependent)
+
+Examples
+
+```text
+eth0
+wlan0
+tun0
+10.10.0.20
+```
+
+---
+
+### Default Behaviour
+
+The operating system selects the outgoing interface.
+
+---
+
+### Why the Parameter Exists
+
+Allows deterministic routing.
+
+Useful when:
+
+- multiple interfaces exist;
+- VPN interfaces are present;
+- experiments require reproducibility.
+
+---
+
+### Protocol Behaviour
+
+No modification to ICMP.
+
+Only changes packet transmission path.
+
+---
+
+### Effect on Reconnaissance
+
+Ensures evidence is collected from the intended network.
+
+---
+
+### Evidence Produced
+
+- selected interface
+- routing path
+- interface-specific latency
+
+---
+
+### Interpretation
+
+Different interfaces may produce different RTT values.
+
+---
+
+### Governance Considerations
+
+Interface selection should match the approved experimental topology.
+
+---
+
+### Common Mistakes
+
+- selecting a disconnected interface;
+- assuming interface selection bypasses routing restrictions.
+
+---
+
+# 4.2.4 `-t` — Time To Live (TTL)
+
+## Syntax
+
+```text
+ping -t <ttl>
+```
+
+Example
+
+```text
+ping -t 64 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Specifies the IPv4 Time To Live (TTL) value for transmitted packets.
+
+---
+
+### Accepted Argument Type
+
+Positive integer.
+
+---
+
+### Default Behaviour
+
+Operating-system default TTL.
+
+---
+
+### Why the Parameter Exists
+
+Allows controlled investigation of packet lifetime.
+
+Useful for:
+
+- routing experiments;
+- controlled laboratory analysis.
+
+---
+
+### Protocol Behaviour
+
+Modifies the IPv4 TTL field.
+
+---
+
+### Effect on Reconnaissance
+
+May assist with routing analysis when interpreted alongside other evidence.
+
+---
+
+### Evidence Produced
+
+- packet lifetime information
+- routing behaviour
+
+---
+
+### Interpretation
+
+TTL values should **not** be used to infer operating systems without additional corroborating evidence.
+
+---
+
+### Governance Considerations
+
+TTL manipulation should have a documented experimental purpose.
+
+---
+
+### Common Mistakes
+
+- assuming TTL uniquely identifies operating systems;
+- drawing unsupported fingerprinting conclusions.
+
+---
+
+# 4.2.5 `-Q` — Quality of Service (QoS)
+
+## Syntax
+
+```text
+ping -Q <tos>
+```
+
+Example
+
+```text
+ping -Q 0x10 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Sets the IPv4 Type of Service (ToS) / Differentiated Services Code Point (DSCP) field.
+
+---
+
+### Accepted Argument Type
+
+Numeric value.
+
+Examples
+
+```text
+16
+0x10
+```
+
+---
+
+### Default Behaviour
+
+Operating-system default.
+
+---
+
+### Why the Parameter Exists
+
+Supports testing of QoS-aware networks.
+
+---
+
+### Protocol Behaviour
+
+Modifies the IPv4 ToS/DSCP field.
+
+---
+
+### Effect on Reconnaissance
+
+Useful for network diagnostics rather than host discovery.
+
+---
+
+### Evidence Produced
+
+May reveal differentiated routing or traffic handling.
+
+---
+
+### Interpretation
+
+Observed latency differences require corroborating network evidence.
+
+---
+
+### Governance Considerations
+
+Normally unnecessary for routine reconnaissance.
+
+---
+
+### Common Mistakes
+
+- assuming QoS changes host behaviour;
+- confusing QoS with packet priority enforcement.
+
+---
+
+# 4.2.6 `-M` — Path MTU Discovery Strategy
+
+## Syntax
+
+```text
+ping -M <strategy>
+```
+
+Example
+
+```text
+ping -M do -s 1472 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Controls Path MTU Discovery (PMTUD) behaviour.
+
+---
+
+### Accepted Argument Type
+
+Linux `iputils` supports strategies such as:
+
+```text
+do
+want
+probe
+dont
+```
+
+---
+
+### Default Behaviour
+
+Operating-system dependent.
+
+---
+
+### Why the Parameter Exists
+
+Allows controlled investigation of MTU behaviour.
+
+---
+
+### Protocol Behaviour
+
+Controls fragmentation handling.
+
+---
+
+### Effect on Reconnaissance
+
+Useful for:
+
+- MTU troubleshooting;
+- fragmentation analysis.
+
+---
+
+### Evidence Produced
+
+May reveal:
+
+- fragmentation requirements;
+- oversized packets;
+- PMTU restrictions.
+
+---
+
+### Interpretation
+
+Fragmentation alone does **not** indicate misconfiguration.
+
+---
+
+### Governance Considerations
+
+Should only be used when MTU behaviour is relevant to the experiment.
+
+---
+
+### Common Mistakes
+
+- confusing fragmentation with packet loss;
+- assuming PMTU failures imply host failure.
+
+---
+
+# 4.2.7 `-m` — Packet Mark
+
+## Syntax
+
+```text
+ping -m <mark>
+```
+
+Example
+
+```text
+sudo ping -m 100 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Assigns a Linux packet mark for policy routing and firewall processing.
+
+---
+
+### Accepted Argument Type
+
+Integer.
+
+---
+
+### Default Behaviour
+
+No packet mark applied.
+
+---
+
+### Why the Parameter Exists
+
+Supports advanced routing and policy-based networking.
+
+---
+
+### Protocol Behaviour
+
+Does not modify ICMP.
+
+Adds metadata recognised by the Linux networking stack.
+
+---
+
+### Effect on Reconnaissance
+
+Rarely required for standard penetration testing.
+
+Primarily useful for controlled networking experiments.
+
+---
+
+### Evidence Produced
+
+- packet mark used
+- routing policy behaviour
+- firewall processing path
+
+---
+
+### Interpretation
+
+Packet marks affect local packet handling rather than remote host behaviour.
+
+---
+
+### Governance Considerations
+
+Should only be used where policy routing forms part of the approved experimental design.
+
+---
+
+### Common Mistakes
+
+- expecting remote systems to observe packet marks;
+- confusing Linux packet marks with IP header fields.
+
+---
+
+## Summary
+
+| Parameter | Purpose | Typical Reconnaissance Use |
+|-----------|---------|----------------------------|
+| `-4` | Force IPv4 | Deterministic IPv4 testing |
+| `-6` | Force IPv6 | Deterministic IPv6 testing |
+| `-I` | Select interface | Multi-interface or VPN environments |
+| `-t` | Set TTL | Controlled routing experiments |
+| `-Q` | Set QoS/DSCP | QoS-aware network diagnostics |
+| `-M` | Configure PMTUD | MTU and fragmentation analysis |
+| `-m` | Apply Linux packet mark | Policy routing experiments |
+
+---
+
+## References
+
+- Linux **iputils** Project. *ping(8) Manual Page.* https://man7.org/linux/man-pages/man8/ping.8.html
+- Postel, J. (1981). *RFC 792: Internet Control Message Protocol.* IETF.
+- Conta, A., Deering, S., & Gupta, M. (2006). *RFC 4443: Internet Control Message Protocol (ICMPv6) Specification.* IETF.
+- Mogul, J., & Deering, S. (1990). *RFC 1191: Path MTU Discovery.* IETF.
+- National Institute of Standards and Technology. (2008). *Technical Guide to Information Security Testing and Assessment (NIST SP 800-115).* National Institute of Standards and Technology.
+- Penetration Testing Execution Standard (PTES). *Technical Guidelines.* https://www.pentest-standard.org/

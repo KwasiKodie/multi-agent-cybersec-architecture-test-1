@@ -1,0 +1,125 @@
+{
+  "document_id": "PING-SYNTAX-001",
+  "title": "Command Syntax",
+  "filename": "command_syntax.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Command Syntax",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "section": "Command Syntax",
+  "covered_topics": [
+    "General Syntax",
+    "Basic Syntax",
+    "Command Components",
+    "Syntax Rules",
+    "Positional Arguments",
+    "Optional Arguments",
+    "Required Arguments",
+    "Typical Command Forms",
+    "Common Syntax Errors",
+    "Framework Command Validation"
+  ],
+  "covered_parameters": [
+    "-c",
+    "-i",
+    "-s",
+    "-W",
+    "-w",
+    "-t",
+    "-I",
+    "-4",
+    "-6",
+    "-q",
+    "-v",
+    "-f",
+    "-D"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-OVERVIEW-001",
+    "PING-GOV-001",
+    "PING-PARAM-CORE-001",
+    "PING-PARAM-NET-001",
+    "PING-PARAM-PACKET-001",
+    "PING-PARAM-OUTPUT-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "PRECEDES",
+    "REFERENCES",
+    "SUPPORTS"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 4443",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "command syntax",
+    "icmp",
+    "syntax validation",
+    "command construction",
+    "destination",
+    "options",
+    "parameters",
+    "reconnaissance",
+    "framework validation",
+    "governance",
+    "mcp",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-syntax-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "KnowledgeObject",
+    "parent_node": "PING-OVERVIEW-001",
+    "child_nodes": [
+      "PING-PARAM-CORE-001",
+      "PING-PARAM-NET-001",
+      "PING-PARAM-PACKET-001",
+      "PING-PARAM-OUTPUT-001"
+    ],
+    "related_tools": [
+      "ping"
+    ]
+  },
+  "provenance": {
+    "source_file": "command_syntax.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "requires_syntax_validation": true
+  }
+}

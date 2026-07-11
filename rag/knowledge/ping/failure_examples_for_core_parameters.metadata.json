@@ -1,0 +1,140 @@
+{
+  "document_id": "PING-FAILURE-CORE-001",
+  "title": "Failure Examples for Core Reconnaissance Parameters",
+  "filename": "failure_examples_for_core_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Failure Example",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Core Reconnaissance Parameters",
+  "section": "Failure Examples",
+  "covered_parameters": [
+    "-c",
+    "-i",
+    "-W",
+    "-w",
+    "-s",
+    "-D"
+  ],
+  "covered_topics": [
+    "Command Construction Failures",
+    "Local Execution Failures",
+    "Network Communication Failures",
+    "Representative Error Messages",
+    "Failure Interpretation",
+    "Recommended Next Actions",
+    "Supported Conclusions",
+    "Unsupported Conclusions"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-CORE-001",
+    "PING-SUCCESS-CORE-001",
+    "PING-INTERPRET-CORE-001",
+    "PING-EVIDENCE-CORE-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-BP-CORE-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "ILLUSTRATES",
+    "CLASSIFIED_BY",
+    "INTERPRETED_BY",
+    "GENERATES",
+    "SUPPORTED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.98,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "failure examples",
+    "command syntax error",
+    "invalid parameter",
+    "permission error",
+    "timeout",
+    "packet loss",
+    "deadline",
+    "reply timeout",
+    "packet size",
+    "timestamp option",
+    "unsupported conclusions",
+    "supported observations",
+    "reconnaissance",
+    "evidence",
+    "governance",
+    "critic validation",
+    "reasoning",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-failure-core-001",
+    "chunking_strategy": "semantic_failure",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "FailureExample",
+    "parent_node": "PING-PARAM-CORE-001",
+    "child_nodes": [
+      "PING-FAILURE-COUNT-001",
+      "PING-FAILURE-INTERVAL-001",
+      "PING-FAILURE-TIMEOUT-001",
+      "PING-FAILURE-DEADLINE-001",
+      "PING-FAILURE-PACKETSIZE-001",
+      "PING-FAILURE-TIMESTAMP-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "failure_relationships": [
+      "CommandConstructionFailure",
+      "LocalExecutionFailure",
+      "NetworkCommunicationFailure",
+      "EvidenceObject",
+      "ReasoningTrace",
+      "CriticAssessment"
+    ]
+  },
+  "provenance": {
+    "source_file": "failure_examples_for_core_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_failure_analysis": true,
+    "supports_critic_reasoning": true,
+    "supports_evidence_validation": true
+  }
+}

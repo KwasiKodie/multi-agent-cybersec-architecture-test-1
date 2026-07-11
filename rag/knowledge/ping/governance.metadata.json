@@ -1,0 +1,158 @@
+{
+  "document_id": "PING-GOV-001",
+  "title": "Governance",
+  "filename": "governance.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Governance Policy",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "section": "Governance",
+  "governance_sections": [
+    "Governance Objective",
+    "Authorised Use",
+    "Prohibited Use",
+    "Assumptions",
+    "Preconditions",
+    "Evidence Requirements",
+    "Evidence-Based Interpretation",
+    "Laboratory Constraints",
+    "Relationship with MCP",
+    "Relationship with the RAG Knowledge Base",
+    "Recon Critic Responsibilities",
+    "Decision Criteria",
+    "Governance Summary"
+  ],
+  "ptes_phase": [
+    "Pre-engagement Interactions",
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Planning",
+    "Discovery"
+  ],
+  "related_documents": [
+    "PING-OVERVIEW-001",
+    "PING-SYNTAX-001",
+    "PING-PARAM-CORE-001",
+    "PING-PARAM-NET-001",
+    "PING-PARAM-PACKET-001",
+    "PING-PARAM-OUTPUT-001",
+    "PING-EVIDENCE-CORE-001",
+    "PING-EVIDENCE-NET-001",
+    "PING-EVIDENCE-PACKET-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-BP-CORE-001",
+    "PING-BP-NET-001",
+    "PING-BP-PACKET-001",
+    "PING-BP-OUTPUT-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-TAXONOMY-NET-001",
+    "PING-TAXONOMY-PACKET-001",
+    "PING-TAXONOMY-OUTPUT-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "GOVERNS",
+    "CONSTRAINS",
+    "VALIDATES",
+    "AUTHORIZES",
+    "PROHIBITS",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "PTES",
+    "NIST SP 800-115",
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 4443"
+  ],
+  "keywords": [
+    "ping",
+    "governance",
+    "policy",
+    "authorised use",
+    "prohibited use",
+    "preconditions",
+    "evidence requirements",
+    "evidence-based reasoning",
+    "laboratory constraints",
+    "mcp",
+    "rag",
+    "recon critic",
+    "decision criteria",
+    "approve",
+    "revise",
+    "reject",
+    "autonomous agent",
+    "governance policy",
+    "traceability",
+    "scientific reproducibility"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-governance-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "GovernancePolicy",
+    "parent_node": null,
+    "child_nodes": [
+      "PING-GOV-OBJECTIVE-001",
+      "PING-GOV-AUTHORISEDUSE-001",
+      "PING-GOV-PROHIBITEDUSE-001",
+      "PING-GOV-PRECONDITIONS-001",
+      "PING-GOV-EVIDENCE-001",
+      "PING-GOV-INTERPRETATION-001",
+      "PING-GOV-LAB-001",
+      "PING-GOV-MCP-001",
+      "PING-GOV-RAG-001",
+      "PING-GOV-CRITIC-001",
+      "PING-GOV-DECISION-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "governance_relationships": [
+      "AuthorisedUse",
+      "ProhibitedUse",
+      "EvidenceRequirement",
+      "GovernanceConstraint",
+      "DecisionCriterion",
+      "CriticValidation",
+      "ReasoningTrace",
+      "RetrievalTrace",
+      "ExecutionRecord"
+    ]
+  },
+  "provenance": {
+    "source_file": "governance.txt",
+    "source_type": "Ground Truth Governance Policy",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_governance_policy": true,
+    "supports_policy_validation": true,
+    "supports_agent_authorisation": true,
+    "supports_critic_reasoning": true,
+    "supports_adaptive_retrieval": true,
+    "supports_evidence_validation": true,
+    "supports_traceability": true
+  }
+}

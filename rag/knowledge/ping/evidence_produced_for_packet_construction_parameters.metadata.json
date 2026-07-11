@@ -1,0 +1,151 @@
+{
+  "document_id": "PING-EVIDENCE-PACKET-001",
+  "title": "Example Evidence Produced for Packet Construction Parameters",
+  "filename": "evidence_produced_for_packet_construction_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Evidence Model",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Packet Construction Parameters",
+  "section": "Example Evidence Produced",
+  "covered_parameters": [
+    "-p",
+    "-l",
+    "-A",
+    "-B",
+    "-R",
+    "-T",
+    "-F"
+  ],
+  "covered_topics": [
+    "Example Commands",
+    "Primary Evidence",
+    "Supporting Evidence",
+    "Evidence Summary",
+    "Common Evidence",
+    "Evidence Interpretation",
+    "Evidence Provenance",
+    "Packet Construction Behaviour",
+    "Packet Header Options"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-PACKET-001",
+    "PING-SUCCESS-PACKET-001",
+    "PING-FAILURE-PACKET-001",
+    "PING-INTERPRET-PACKET-001",
+    "PING-TAXONOMY-PACKET-001",
+    "PING-BP-PACKET-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "GENERATES",
+    "ILLUSTRATES",
+    "SUPPORTS",
+    "LINKS_TO",
+    "VALIDATED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.97,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 791",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "RFC 8200",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "packet construction",
+    "payload pattern",
+    "preload",
+    "adaptive ping",
+    "source address",
+    "record route",
+    "timestamp option",
+    "ipv6 flow label",
+    "execution evidence",
+    "supporting evidence",
+    "packet statistics",
+    "packet headers",
+    "packet capture",
+    "execution metadata",
+    "reasoning trace",
+    "retrieval trace",
+    "critic validation",
+    "mcp",
+    "governance",
+    "autonomous agent",
+    "scientific reproducibility",
+    "evidence provenance"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-evidence-packet-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "EvidenceModel",
+    "parent_node": "PING-PARAM-PACKET-001",
+    "child_nodes": [
+      "PING-EVIDENCE-PAYLOAD-001",
+      "PING-EVIDENCE-PRELOAD-001",
+      "PING-EVIDENCE-ADAPTIVE-001",
+      "PING-EVIDENCE-SOURCEADDR-001",
+      "PING-EVIDENCE-RECORDROUTE-001",
+      "PING-EVIDENCE-TIMESTAMP-001",
+      "PING-EVIDENCE-FLOWLABEL-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "evidence_relationships": [
+      "ExecutionRecord",
+      "TerminalOutput",
+      "EvidenceObject",
+      "PacketCapture",
+      "DecisionTrace",
+      "RetrievalTrace",
+      "ReasoningTrace",
+      "CriticValidation"
+    ]
+  },
+  "provenance": {
+    "source_file": "evidence_produced_for_packet_construction_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_evidence_validation": true,
+    "supports_provenance_tracking": true,
+    "supports_traceability": true
+  }
+}

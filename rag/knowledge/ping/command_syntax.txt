@@ -1,0 +1,349 @@
+# 3. Command Syntax
+
+## 3.1 Overview
+
+The `ping` utility transmits ICMP Echo Request packets to a specified destination and reports the responses received. The command follows a simple structure consisting of the executable, optional parameters, and a required destination.
+
+General syntax:
+
+```text
+ping [OPTIONS] DESTINATION
+```
+
+Where:
+
+- `ping` invokes the utility.
+- `[OPTIONS]` modify the behaviour of packet generation, transmission, or output.
+- `DESTINATION` specifies the target host.
+
+The destination is the only mandatory argument.
+
+---
+
+## 3.2 Basic Syntax
+
+The simplest invocation is:
+
+```text
+ping 10.10.0.170
+```
+
+or
+
+```text
+ping example.com
+```
+
+Under Linux (iputils), the command continues sending ICMP Echo Requests until interrupted by the user (typically using `Ctrl+C`).
+
+---
+
+## 3.3 Command Components
+
+### Executable
+
+```text
+ping
+```
+
+Invokes the ICMP Echo Request utility.
+
+---
+
+### Optional Arguments
+
+Optional arguments modify command behaviour.
+
+Examples include:
+
+```text
+-c
+-i
+-s
+-W
+-w
+-t
+-I
+-4
+-6
+-q
+-v
+-f
+-D
+```
+
+These options alter execution but are not required for basic operation.
+
+---
+
+### Required Argument
+
+The destination is mandatory.
+
+Accepted destination types include:
+
+| Destination Type | Example | Notes |
+|------------------|----------|------|
+| IPv4 Address | `10.10.0.170` | Most common during laboratory penetration testing |
+| IPv6 Address | `2001:db8::1` | Requires IPv6 routing |
+| Hostname | `server.local` | Requires successful name resolution |
+| Fully Qualified Domain Name | `example.org` | DNS lookup performed before transmission |
+
+If no destination is supplied, execution fails.
+
+Example:
+
+```text
+ping
+```
+
+Typical output:
+
+```text
+ping: usage error: Destination address required
+```
+
+---
+
+## 3.4 Syntax Rules
+
+### Rule 1
+
+The destination must appear after all options.
+
+Correct:
+
+```text
+ping -c 4 10.10.0.170
+```
+
+Incorrect:
+
+```text
+ping 10.10.0.170 -c 4
+```
+
+---
+
+### Rule 2
+
+Most options requiring arguments must be followed immediately by the appropriate value.
+
+Correct:
+
+```text
+ping -c 5 10.10.0.170
+```
+
+Incorrect:
+
+```text
+ping -c ping_target
+```
+
+---
+
+### Rule 3
+
+Numeric parameters require numeric arguments.
+
+Example:
+
+```text
+-c 4
+```
+
+Invalid:
+
+```text
+-c four
+```
+
+---
+
+### Rule 4
+
+Time-based parameters generally accept seconds or fractions of seconds.
+
+Example:
+
+```text
+-i 0.5
+```
+
+---
+
+### Rule 5
+
+Some options require elevated privileges depending on the operating system.
+
+For example:
+
+```text
+-f
+```
+
+(flood mode)
+
+may require root privileges.
+
+---
+
+## 3.5 Positional Arguments
+
+The Linux implementation has one positional argument.
+
+| Position | Description | Required |
+|----------|-------------|----------|
+| 1 | Destination host | Yes |
+
+Example:
+
+```text
+ping example.com
+```
+
+---
+
+## 3.6 Optional Arguments
+
+Optional arguments modify execution behaviour.
+
+Examples include:
+
+- packet count
+- packet interval
+- timeout
+- packet size
+- interface selection
+- IPv4/IPv6 selection
+- timestamp display
+- verbosity
+
+These are explained individually in Section 4.
+
+---
+
+## 3.7 Required Arguments
+
+The only mandatory argument is:
+
+```text
+DESTINATION
+```
+
+Examples:
+
+```text
+10.10.0.170
+```
+
+```text
+192.168.56.101
+```
+
+```text
+example.org
+```
+
+---
+
+## 3.8 Typical Command Forms
+
+### Connectivity Test
+
+```text
+ping 10.10.0.170
+```
+
+Purpose:
+
+Determine whether the destination responds to ICMP Echo Requests.
+
+---
+
+### Fixed Packet Count
+
+```text
+ping -c 4 10.10.0.170
+```
+
+Purpose:
+
+Transmit exactly four packets before terminating automatically.
+
+This form is preferred for automated experimentation because it produces reproducible evidence.
+
+---
+
+### IPv6
+
+```text
+ping -6 2001:db8::10
+```
+
+Purpose:
+
+Force IPv6 communication.
+
+---
+
+### Interface Selection
+
+```text
+ping -I eth0 10.10.0.170
+```
+
+Purpose:
+
+Transmit packets through a specified network interface.
+
+---
+
+### Timestamped Output
+
+```text
+ping -D -c 4 10.10.0.170
+```
+
+Purpose:
+
+Include timestamps to improve evidence traceability.
+
+---
+
+## 3.9 Common Syntax Errors
+
+| Error | Example | Cause |
+|--------|---------|------|
+| Missing destination | `ping -c 4` | No host specified |
+| Invalid option | `ping -z` | Unsupported parameter |
+| Invalid numeric value | `ping -c abc host` | Expected integer |
+| Invalid hostname | `ping invalid_host` | Name resolution failure |
+| Unsupported protocol selection | Invalid IPv6 syntax | Incorrect protocol usage |
+
+These errors do not indicate network problems; they represent command construction errors.
+
+---
+
+## 3.10 Syntax Within the Autonomous Framework
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework:
+
+- The Recon Agent shall construct syntactically valid commands before invoking the MCP server.
+- Parameter selection shall be justified by the reconnaissance objective.
+- The destination shall originate from the authorised target profile.
+- Invalid syntax shall be treated as an execution error rather than evidence regarding the target.
+- The Recon Critic shall verify that the generated command conforms to documented syntax before evaluating the resulting observations.
+
+Consequently, command syntax validation forms the first stage of evidence validation prior to interpreting ICMP responses.
+
+---
+
+# References
+
+- Linux **iputils** Project. *ping(8) Manual Page.* https://man7.org/linux/man-pages/man8/ping.8.html
+- National Institute of Standards and Technology. (2008). *Technical Guide to Information Security Testing and Assessment (NIST SP 800-115).* National Institute of Standards and Technology.
+- Penetration Testing Execution Standard (PTES). *Technical Guidelines.* https://www.pentest-standard.org/
+- Postel, J. (1981). *RFC 792: Internet Control Message Protocol.* IETF.
+- Conta, A., Deering, S., & Gupta, M. (2006). *RFC 4443: Internet Control Message Protocol (ICMPv6) for IPv6 Specification.* IETF.

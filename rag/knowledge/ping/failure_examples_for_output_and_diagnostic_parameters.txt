@@ -1,0 +1,474 @@
+# 6.4 Failure Examples — Output and Diagnostic Parameters
+
+This section documents representative failure scenarios for the **output and diagnostic parameters** (`-a`, `-v`, `-q`, `-n`, `-U`, `-O`, and `-f`) using the Linux **iputils** implementation of `ping`. Unlike previous parameter groups, these options primarily influence output presentation, execution diagnostics, or transmission behaviour. Consequently, many failures arise from implementation limitations, privilege restrictions, or incorrect assumptions rather than faults in the target host. Within the autonomous framework, the Recon Agent should distinguish execution artefacts from target observations, while the Recon Critic should reject unsupported causal inferences.
+
+---
+
+# 6.4.1 Parameter: `-a` (Audible Notification)
+
+## Failure Example 1 — Terminal Does Not Support Audible Bell
+
+### Objective
+
+Produce an audible notification when replies are received.
+
+### Command
+
+```bash
+ping -a -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170)
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.61 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.60 ms
+```
+
+(No audible notification.)
+
+### Cause
+
+The terminal emulator suppresses the BEL character.
+
+### Interpretation
+
+Supported observations:
+
+- ICMP replies were successfully received.
+- Audible notification was unavailable.
+
+Unsupported conclusions:
+
+- Ping failed.
+- The destination is unreachable.
+
+### Recommended Next Action
+
+Continue using the textual output.
+
+---
+
+## Failure Example 2 — Unsupported Implementation
+
+### Command
+
+```bash
+ping -a 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid option -- a
+```
+
+### Cause
+
+The installed implementation does not support audible notification.
+
+### Interpretation
+
+Platform limitation.
+
+No packets were transmitted.
+
+---
+
+# 6.4.2 Parameter: `-v` (Verbose Output)
+
+## Failure Example 1 — Unsupported Verbose Option
+
+### Command
+
+```bash
+ping -v 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid option -- v
+```
+
+### Cause
+
+The local implementation does not support verbose diagnostics.
+
+### Interpretation
+
+Execution terminated before packet transmission.
+
+---
+
+## Failure Example 2 — Diagnostic Information Unavailable
+
+### Command
+
+```bash
+ping -v -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+(Expected verbose details absent.)
+
+### Cause
+
+The operating system provides limited diagnostic information.
+
+### Interpretation
+
+Supported observations:
+
+- Connectivity succeeded.
+
+Unsupported conclusions:
+
+- Diagnostic subsystems malfunctioned.
+
+---
+
+# 6.4.3 Parameter: `-q` (Quiet Output)
+
+## Failure Example 1 — Expecting Per-Packet Output
+
+### Command
+
+```bash
+ping -q -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+--- ping statistics ---
+4 packets transmitted
+4 received
+0% packet loss
+```
+
+### Cause
+
+Quiet mode intentionally suppresses individual replies.
+
+### Interpretation
+
+Supported observations:
+
+- Summary statistics were produced.
+
+Unsupported conclusions:
+
+- Individual packets were not transmitted.
+
+---
+
+## Failure Example 2 — Invalid Option
+
+### Command
+
+```bash
+ping --quietly 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: unrecognized option '--quietly'
+```
+
+### Cause
+
+Unsupported option.
+
+### Interpretation
+
+Command-construction failure.
+
+---
+
+# 6.4.4 Parameter: `-n` (Numeric Output)
+
+## Failure Example 1 — Invalid Hostname
+
+### Command
+
+```bash
+ping -n unknown.lab.local
+```
+
+### Representative Output
+
+```text
+ping: unknown.lab.local:
+Name or service not known
+```
+
+### Cause
+
+Hostname resolution failed before packet transmission.
+
+### Interpretation
+
+Supported observations:
+
+- The hostname could not be resolved.
+
+Unsupported conclusions:
+
+- The host does not exist.
+- DNS infrastructure has failed.
+
+---
+
+## Failure Example 2 — Invalid IP Address
+
+### Command
+
+```bash
+ping -n 999.999.999.999
+```
+
+### Representative Output
+
+```text
+ping: 999.999.999.999:
+Name or service not known
+```
+
+or
+
+```text
+ping: invalid address
+```
+
+### Cause
+
+The supplied address is syntactically invalid.
+
+### Interpretation
+
+No ICMP packets were generated.
+
+---
+
+# 6.4.5 Parameter: `-U` (User-to-User Latency)
+
+## Failure Example 1 — Unsupported Feature
+
+### Command
+
+```bash
+ping -U 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid option -- U
+```
+
+### Cause
+
+User-to-user latency measurement is unavailable in the local implementation.
+
+### Interpretation
+
+Platform limitation.
+
+---
+
+## Failure Example 2 — Misinterpreting Measurements
+
+### Command
+
+```bash
+ping -U -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.78 ms
+```
+
+### Cause
+
+The command executes successfully, but the measurements include local processing overhead.
+
+### Interpretation
+
+Supported observations:
+
+- User-to-user latency was measured.
+
+Unsupported conclusions:
+
+- Network RTT equals the reported value.
+
+---
+
+# 6.4.6 Parameter: `-O` (Outstanding Replies)
+
+## Failure Example 1 — Feature Unsupported
+
+### Command
+
+```bash
+ping -O 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid option -- O
+```
+
+### Cause
+
+Outstanding reply reporting is unavailable.
+
+### Interpretation
+
+Platform limitation.
+
+---
+
+## Failure Example 2 — Delayed Replies
+
+### Command
+
+```bash
+ping -O -c 6 10.10.0.170
+```
+
+### Representative Output
+
+```text
+no answer yet for icmp_seq=4
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=210 ms
+```
+
+### Cause
+
+A reply arrived later than expected.
+
+### Interpretation
+
+Supported observations:
+
+- One packet experienced delayed delivery.
+
+Unsupported conclusions:
+
+- The destination is overloaded.
+- The network is unstable.
+
+---
+
+# 6.4.7 Parameter: `-f` (Flood Mode)
+
+## Failure Example 1 — Insufficient Privileges
+
+### Command
+
+```bash
+ping -f 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: cannot flood; Operation not permitted
+```
+
+### Cause
+
+Flood mode generally requires elevated privileges.
+
+### Interpretation
+
+No flood traffic was transmitted.
+
+### Recommended Next Action
+
+Only execute under authorised conditions:
+
+```bash
+sudo ping -f 10.10.0.170
+```
+
+---
+
+## Failure Example 2 — Local Rate Limiting
+
+### Command
+
+```bash
+sudo ping -f -c 10000 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+........................................................................
+
+--- ping statistics ---
+10000 packets transmitted
+9472 received
+5.3% packet loss
+```
+
+### Cause
+
+High transmission rates exceeded local processing or network buffering capacity.
+
+### Interpretation
+
+Supported observations:
+
+- Packet loss occurred during high-rate transmission.
+
+Unsupported conclusions:
+
+- The destination is vulnerable to denial-of-service attacks.
+- The destination cannot sustain normal network traffic.
+- The observed packet loss originated at the destination.
+
+Additional packet captures and infrastructure monitoring are required.
+
+---
+
+# Summary
+
+Failures involving the output and diagnostic parameters primarily reflect **implementation limitations**, **user-interface behaviour**, **command construction errors**, or **operating-system restrictions** rather than properties of the target system.
+
+| Failure Category | Representative Examples | Evidence Value |
+|------------------|-------------------------|----------------|
+| Platform limitations | Unsupported `-a`, `-v`, `-U`, `-O` | Indicates implementation differences only |
+| Output behaviour | Quiet mode suppressing replies | Affects presentation, not packet transmission |
+| Name/address resolution | Invalid hostname or IP | Prevents packet generation; no target evidence collected |
+| Privilege restrictions | Flood mode without elevated privileges | Local permission issue |
+| High-rate diagnostics | Packet loss during flood mode | Indicates behaviour under stress; requires corroborating evidence before attributing cause |
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these failures should **never be interpreted as evidence of target vulnerabilities or security weaknesses in isolation**. The Recon Agent should explicitly separate **command behaviour**, **local execution behaviour**, and **network observations**, while the Recon Critic should reject any unsupported reasoning that extends beyond the evidence directly produced by the command output.

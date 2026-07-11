@@ -1,0 +1,409 @@
+# 7.4 Output Interpretation — Output and Diagnostic Parameters
+
+This section describes how outputs generated using the **output and diagnostic parameters** (`-a`, `-v`, `-q`, `-n`, `-U`, `-O`, and `-f`) should be interpreted within the Governance-Aware Meta-Cognitive Multi-Agent Framework. Unlike previous parameter groups, these options primarily influence **how evidence is presented**, **diagnostic visibility**, or **execution behaviour**, rather than changing the underlying ICMP protocol. Consequently, they should be interpreted as evidence-enhancement mechanisms rather than indicators of host characteristics or security posture.
+
+---
+
+# 7.4.1 Parameter: `-a` (Audible Notification)
+
+## Example Output
+
+```text
+␇
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| BEL character | Audible notification generated locally | Low | High |
+| ICMP reply | Echo Reply received | High | High |
+| RTT | Response latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- An ICMP Echo Reply was received.
+- The local terminal generated an audible notification (if supported).
+
+### Supported Conclusions
+
+- Connectivity was successfully established.
+
+### Unsupported Conclusions
+
+- Audible notification improves evidence quality.
+- The destination generated the audible signal.
+- Network reliability increased.
+
+---
+
+## Recommended Follow-up Actions
+
+- Ignore the audible notification during autonomous execution.
+- Preserve only the textual output as evidence.
+
+---
+
+# 7.4.2 Parameter: `-v` (Verbose Output)
+
+## Example Output
+
+```text
+ping: sock4.fd: 3 (SOCK_DGRAM)
+
+PING 10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.61 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Socket information | Local execution diagnostics | Medium | High |
+| ICMP reply | Successful communication | High | High |
+| RTT | Measured latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Additional execution diagnostics were generated.
+- Communication succeeded.
+
+### Supported Conclusions
+
+- The command executed normally with verbose diagnostics enabled.
+
+### Unsupported Conclusions
+
+- Verbose mode discovers additional hosts.
+- Verbose mode increases reconnaissance coverage.
+- Additional services have been identified.
+
+---
+
+## Recommended Follow-up Actions
+
+- Retain verbose output when diagnosing execution failures.
+- Link verbose diagnostics to execution logs.
+
+---
+
+# 7.4.3 Parameter: `-q` (Quiet Output)
+
+## Example Output
+
+```text
+--- ping statistics ---
+10 packets transmitted
+10 received
+0% packet loss
+
+round-trip
+min/avg/max/mdev =
+0.58/0.60/0.63/0.02 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Transmission summary | Aggregate communication statistics | High | High |
+| RTT summary | Aggregate latency | Medium | High |
+| Packet loss | Overall delivery success | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Aggregate communication statistics were collected.
+- Connectivity remained successful.
+
+### Supported Conclusions
+
+- Summary statistics adequately describe communication during the observation period.
+
+### Unsupported Conclusions
+
+- Individual packet behaviour is known.
+- Every packet experienced identical latency.
+
+---
+
+## Recommended Follow-up Actions
+
+- Use quiet mode only when summary statistics satisfy evidence requirements.
+- Use normal mode if per-packet evidence is required.
+
+---
+
+# 7.4.4 Parameter: `-n` (Numeric Output)
+
+## Example Output
+
+```text
+PING 93.184.216.34
+
+64 bytes from 93.184.216.34:
+icmp_seq=1 ttl=57 time=18.3 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Numeric address | Reverse DNS disabled | High | High |
+| RTT | Network latency | Medium | High |
+| ICMP reply | Communication succeeded | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Communication occurred with the displayed IP address.
+- Reverse DNS lookups were not performed.
+
+### Supported Conclusions
+
+- Numeric output reduced dependence on DNS during execution.
+
+### Unsupported Conclusions
+
+- DNS infrastructure is unavailable.
+- The IP address uniquely identifies the host.
+
+---
+
+## Recommended Follow-up Actions
+
+- Preserve numeric addresses in experimental logs.
+- Resolve hostnames separately if attribution is required.
+
+---
+
+# 7.4.5 Parameter: `-U` (User-to-User Latency)
+
+## Example Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.76 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| User-to-user latency | Includes local processing overhead | Medium | Medium |
+| RTT | End-to-end observed latency | Medium | Medium |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Latency measurements include local processing time.
+
+### Supported Conclusions
+
+- Measured values represent application-observed latency rather than pure network RTT.
+
+### Unsupported Conclusions
+
+- Network latency equals the reported values.
+- Local processing overhead is negligible.
+
+---
+
+## Recommended Follow-up Actions
+
+- Compare with standard RTT measurements.
+- Use packet captures for network-only latency estimation.
+
+---
+
+# 7.4.6 Parameter: `-O` (Outstanding Replies)
+
+## Example Output
+
+```text
+no answer yet for icmp_seq=4
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=210 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Outstanding reply | Reply delayed beyond expected interval | Medium | Medium |
+| Delayed RTT | Late packet arrival | Medium | Medium |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- One reply arrived later than expected.
+- Packet ordering was preserved.
+
+### Supported Conclusions
+
+- Temporary communication delay occurred.
+
+### Unsupported Conclusions
+
+- Network congestion exists.
+- The destination is overloaded.
+- Packet loss occurred.
+
+---
+
+## Recommended Follow-up Actions
+
+- Repeat measurements.
+- Compare RTT distributions.
+- Correlate with packet captures and interface statistics.
+
+---
+
+# 7.4.7 Parameter: `-f` (Flood Mode)
+
+## Example Output
+
+```text
+....................................................................
+
+--- ping statistics ---
+10000 packets transmitted
+9978 received
+0.22% packet loss
+
+round-trip
+min/avg/max =
+0.42/0.58/1.01 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Transmission count | High-rate ICMP generation | High | High |
+| Packet loss | Delivery success under load | Medium | Medium |
+| RTT distribution | Communication latency during stress | Medium | Medium |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- High-rate ICMP traffic was transmitted.
+- Some packet loss occurred during the observation period.
+
+### Supported Conclusions
+
+- Communication behaviour changed under increased transmission rates.
+
+### Unsupported Conclusions
+
+- The destination is vulnerable to denial-of-service attacks.
+- The destination caused the observed packet loss.
+- Network capacity has been fully characterised.
+- Infrastructure resilience has been established.
+
+---
+
+## Recommended Follow-up Actions
+
+- Repeat experiments under controlled conditions.
+- Correlate with interface counters, CPU utilisation, and packet captures.
+- Use flood mode only where explicitly authorised by governance policy.
+
+---
+
+# Interpretation Principles for Autonomous Agents
+
+The Recon Agent shall interpret output and diagnostic parameters according to the following principles.
+
+### 1. Distinguish presentation from evidence.
+
+Parameters such as `-a`, `-v`, and `-q` modify how information is presented rather than altering network communication. Changes in presentation do not constitute new evidence.
+
+---
+
+### 2. Separate local execution from network behaviour.
+
+Features such as `-U` and `-O` include local processing or reporting behaviour. These should not be interpreted as intrinsic properties of the destination host.
+
+---
+
+### 3. Interpret flood-mode results conservatively.
+
+Packet loss observed during flood mode may originate from the sender, receiver, intermediate devices, or network congestion. Attribution requires independent corroborating evidence.
+
+---
+
+### 4. Avoid unsupported operational conclusions.
+
+Diagnostic parameters shall not be used independently to infer:
+
+- operating-system identity;
+- firewall configuration;
+- service availability;
+- network capacity;
+- denial-of-service resilience;
+- security posture.
+
+Such conclusions require corroboration from additional reconnaissance tools and evidence sources.
+
+---
+
+### 5. Preserve provenance.
+
+Every interpretation shall reference:
+
+- executed command;
+- MCP execution identifier;
+- retrieved RAG knowledge object(s);
+- complete command output;
+- Evidence Repository identifier;
+- reasoning trace;
+- governance decision record.
+
+---
+
+# Summary
+
+The output and diagnostic parameters primarily enhance **observability**, **traceability**, and **execution diagnostics** rather than expanding reconnaissance capability. They provide **high-confidence evidence regarding command execution and output presentation**, but only **moderate confidence regarding communication behaviour**, particularly under specialised modes such as `-U`, `-O`, and `-f`. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these parameters should therefore be treated as **diagnostic aids** that improve evidence quality and reproducibility while requiring corroboration before influencing autonomous reasoning or operational decisions.

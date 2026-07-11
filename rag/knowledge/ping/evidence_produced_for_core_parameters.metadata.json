@@ -1,0 +1,146 @@
+{
+  "document_id": "PING-EVIDENCE-CORE-001",
+  "title": "Evidence Produced for Core Reconnaissance Parameters",
+  "filename": "evidence_produced_for_core_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Evidence Model",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Core Reconnaissance Parameters",
+  "section": "Evidence Produced",
+  "covered_parameters": [
+    "-c",
+    "-i",
+    "-W",
+    "-w",
+    "-s",
+    "-D"
+  ],
+  "covered_topics": [
+    "Primary Evidence",
+    "Supporting Evidence",
+    "Evidence Value",
+    "Forensic Value",
+    "Confidence Assessment",
+    "Recommended Storage",
+    "Common Evidence",
+    "Evidence Relationships",
+    "Minimum Evidence Package",
+    "Evidence Preservation Requirements",
+    "Evidence Provenance"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-CORE-001",
+    "PING-SUCCESS-CORE-001",
+    "PING-FAILURE-CORE-001",
+    "PING-INTERPRET-CORE-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-BP-CORE-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "GENERATES",
+    "SUPPORTS",
+    "PRODUCES",
+    "LINKS_TO",
+    "VALIDATED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.98,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 4443",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "evidence",
+    "evidence model",
+    "evidence package",
+    "primary evidence",
+    "supporting evidence",
+    "packet statistics",
+    "round trip time",
+    "rtt",
+    "packet loss",
+    "timestamps",
+    "execution metadata",
+    "provenance",
+    "reasoning trace",
+    "decision trace",
+    "critic validation",
+    "retrieval trace",
+    "mcp",
+    "governance",
+    "autonomous agent",
+    "scientific reproducibility",
+    "forensic evidence"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-evidence-core-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "EvidenceModel",
+    "parent_node": "PING-PARAM-CORE-001",
+    "child_nodes": [
+      "PING-EVIDENCE-C-001",
+      "PING-EVIDENCE-I-001",
+      "PING-EVIDENCE-WTIMEOUT-001",
+      "PING-EVIDENCE-DEADLINE-001",
+      "PING-EVIDENCE-SIZE-001",
+      "PING-EVIDENCE-TIMESTAMP-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "evidence_relationships": [
+      "ExecutionRecord",
+      "TerminalOutput",
+      "EvidenceObject",
+      "DecisionTrace",
+      "RetrievalTrace",
+      "ReasoningTrace",
+      "CriticValidation"
+    ]
+  },
+  "provenance": {
+    "source_file": "evidence_produced_for_core_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_evidence_validation": true,
+    "supports_provenance_tracking": true,
+    "supports_traceability": true
+  }
+}

@@ -1,0 +1,345 @@
+# 10. Best Practices — Core Reconnaissance Parameters
+
+This section summarises authoritative recommendations for the effective, reproducible, and governance-compliant use of the **core reconnaissance parameters** (`-c`, `-i`, `-W`, `-w`, `-s`, and `-D`) of the Linux **iputils** implementation of `ping`. These practices are derived from the **iputils** documentation, **RFC 792**, **RFC 1122**, **RFC 1812**, **PTES**, **NIST SP 800-115**, and established network measurement principles.
+
+---
+
+# 10.1 General Best Practices
+
+## 1. Operate Only Within Authorised Scope
+
+Execute `ping` only against systems explicitly authorised within the Rules of Engagement (RoE) and defined assessment scope.
+
+**Rationale**
+
+Although ICMP Echo Requests are generally low impact, unauthorised probing may violate organisational policy or applicable legislation.
+
+---
+
+## 2. Begin with Conservative Probing
+
+Use a small packet count before increasing measurement duration.
+
+Example:
+
+```bash
+ping -c 4 target
+```
+
+**Rationale**
+
+Small samples establish basic reachability while minimising unnecessary network traffic.
+
+---
+
+## 3. Preserve Raw Evidence
+
+Always retain:
+
+- complete terminal output
+- executed command
+- timestamps
+- exit status
+
+Never retain only interpreted results.
+
+**Rationale**
+
+Raw evidence enables independent verification and supports reproducible experiments.
+
+---
+
+## 4. Separate Observation from Inference
+
+Observed facts include:
+
+- RTT
+- packet loss
+- TTL
+- timeout events
+
+Do **not** infer:
+
+- operating system
+- firewall configuration
+- service availability
+- vulnerabilities
+
+without corroborating evidence.
+
+---
+
+## 5. Repeat Measurements
+
+Perform multiple executions before drawing conclusions.
+
+Example:
+
+```bash
+ping -c 4 target
+ping -c 10 target
+```
+
+**Rationale**
+
+Single observations may reflect transient network conditions.
+
+---
+
+# 10.2 Parameter-Specific Best Practices
+
+---
+
+## Parameter: `-c` (Packet Count)
+
+### Best Practices
+
+- Use small packet counts for initial reconnaissance.
+- Increase packet count only when statistical stability is required.
+- Avoid unnecessarily long executions.
+
+Recommended values:
+
+```text
+Initial discovery:
+-c 4
+
+Baseline latency:
+-c 10
+
+Longer observation:
+-c 30
+```
+
+Avoid:
+
+```bash
+ping target
+```
+
+(indefinite execution)
+
+---
+
+## Parameter: `-i` (Interval)
+
+### Best Practices
+
+- Use default intervals for routine reconnaissance.
+- Increase intervals when observing long-term behaviour.
+- Do not use extremely short intervals unless justified.
+
+Recommended:
+
+```bash
+ping -i 1
+```
+
+or
+
+```bash
+ping -i 2
+```
+
+Avoid aggressive intervals that unnecessarily increase ICMP traffic.
+
+---
+
+## Parameter: `-W` (Reply Timeout)
+
+### Best Practices
+
+Configure reply timeouts according to expected network conditions.
+
+Typical values:
+
+```text
+LAN:
+-W 1
+
+WAN:
+-W 2
+
+High latency:
+-W 5
+```
+
+Avoid very small timeout values that create false negatives.
+
+---
+
+## Parameter: `-w` (Deadline)
+
+### Best Practices
+
+Use deadlines to ensure experiments remain bounded.
+
+Example:
+
+```bash
+ping -w 15 target
+```
+
+Benefits:
+
+- reproducible execution duration
+- predictable resource consumption
+- consistent evidence collection
+
+---
+
+## Parameter: `-s` (Packet Size)
+
+### Best Practices
+
+Use default payload sizes unless investigating MTU behaviour.
+
+Increase payload size only when:
+
+- evaluating communication reliability
+- investigating fragmentation
+- performing controlled diagnostics
+
+Large payloads should be justified within the experimental protocol.
+
+---
+
+## Parameter: `-D` (Timestamp Output)
+
+### Best Practices
+
+Enable timestamp output whenever reproducibility and traceability are required.
+
+Example:
+
+```bash
+ping -D -c 4 target
+```
+
+Benefits:
+
+- correlation with packet captures
+- alignment with MCP execution logs
+- reconstruction of execution chronology
+- improved auditability
+
+---
+
+# 10.3 Autonomous Agent Best Practices
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, the Recon Agent should:
+
+## Retrieve Knowledge Before Execution
+
+Retrieve parameter guidance from the RAG knowledge base before constructing the command.
+
+---
+
+## Justify Parameter Selection
+
+Every parameter should have an explicit objective.
+
+Example:
+
+```text
+-c 4
+
+Reason:
+Verify basic connectivity.
+```
+
+---
+
+## Preserve Complete Provenance
+
+Every execution should be linked to:
+
+- MCP execution identifier
+- retrieved knowledge objects
+- reasoning trace
+- decision identifier
+- evidence identifier
+- critic assessment
+
+---
+
+## Quantify Uncertainty
+
+Report uncertainty explicitly.
+
+Example:
+
+```text
+Observed:
+
+100% packet loss.
+
+Confidence:
+
+Medium.
+
+Reason:
+
+Packet loss alone cannot distinguish between
+host unavailability, filtering,
+routing failure,
+or temporary congestion.
+```
+
+---
+
+## Escalate Only When Justified
+
+Proceed to subsequent reconnaissance activities only when sufficient evidence supports progression.
+
+Example:
+
+```text
+Reachability confirmed
+
+↓
+
+Service enumeration justified
+```
+
+Not:
+
+```text
+Packet loss observed
+
+↓
+
+Host offline
+```
+
+---
+
+# 10.4 Recon Critic Best Practices
+
+The Recon Critic should verify that:
+
+- parameter selection matches the stated objective;
+- conclusions are directly supported by command output;
+- unsupported inferences are rejected;
+- evidence is complete and traceable;
+- repeated measurements are requested where evidence is insufficient;
+- additional retrieval is initiated when relevant knowledge is missing.
+
+---
+
+# 10.5 Experimental Best Practices
+
+For reproducible scientific experimentation:
+
+- execute identical commands across repeated trials;
+- maintain identical network conditions where possible;
+- record operating system and `ping` implementation version;
+- synchronise system clocks before timestamp-based experiments;
+- archive raw outputs, packet captures, and execution logs;
+- document all parameter values used during each run.
+
+---
+
+# Summary
+
+The core reconnaissance parameters should be used to generate **repeatable, low-impact, and evidence-driven observations** of network reachability and communication characteristics. Best practice requires limiting probe volume, selecting parameters appropriate to the measurement objective, preserving complete provenance, distinguishing observations from inferences, and validating conclusions through repeated measurements and complementary reconnaissance techniques. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, adherence to these practices ensures that autonomous decisions remain scientifically reproducible, methodologically rigorous, and compliant with established penetration-testing governance principles.

@@ -1,0 +1,507 @@
+# 9.2 Failure Taxonomy — Network and Protocol Parameters
+
+This section defines a structured taxonomy of failures associated with the **network and protocol parameters** (`-4`, `-6`, `-I`, `-t`, `-Q`, `-M`, and `-m`) of the Linux **iputils** implementation of `ping`. The taxonomy supports evidence-based autonomous reasoning by enabling the Recon Agent to consistently classify failures and the Recon Critic to determine whether additional evidence is required before approving conclusions.
+
+---
+
+# 9.2.1 Failure Category: Protocol Version Mismatch
+
+## Description
+
+The requested IP protocol is incompatible with the destination address or local networking configuration.
+
+---
+
+### Typical Symptoms
+
+```text
+Address family not supported
+```
+
+```text
+Protocol not supported
+```
+
+```text
+Network is unreachable
+```
+
+---
+
+### Typical Causes
+
+- IPv4 forced for an IPv6 destination
+- IPv6 forced for an IPv4 destination
+- IPv6 disabled on the local host
+- Missing IPv6 routing
+
+---
+
+### Applicable Parameters
+
+- `-4`
+- `-6`
+
+---
+
+### Evidence Produced
+
+- Destination address
+- Selected protocol
+- Error message
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify destination address family.
+- Confirm local protocol configuration.
+- Retry using the correct protocol.
+
+---
+
+# 9.2.2 Failure Category: Interface Configuration Failure
+
+## Description
+
+The specified network interface cannot be used for packet transmission.
+
+---
+
+### Typical Symptoms
+
+```text
+No such device
+```
+
+```text
+Cannot assign requested address
+```
+
+```text
+Network is unreachable
+```
+
+---
+
+### Typical Causes
+
+- Invalid interface name
+- Interface disabled
+- Interface has no IP address
+- Missing routing configuration
+
+---
+
+### Applicable Parameters
+
+- `-I`
+- `-B`
+
+---
+
+### Evidence Produced
+
+- Interface name
+- Source address
+- Routing error
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify interface configuration.
+- Confirm interface status.
+- Inspect routing table.
+
+---
+
+# 9.2.3 Failure Category: Routing Failure
+
+## Description
+
+Packets cannot reach the destination because the local routing subsystem cannot determine a valid path.
+
+---
+
+### Typical Symptoms
+
+```text
+Network is unreachable
+```
+
+```text
+No route to host
+```
+
+---
+
+### Typical Causes
+
+- Missing default gateway
+- Incorrect routing table
+- Interface disconnected
+- Network segmentation
+
+---
+
+### Applicable Parameters
+
+- `-4`
+- `-6`
+- `-I`
+
+---
+
+### Evidence Produced
+
+- Destination
+- Route error
+- Selected interface
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Inspect routing table.
+- Verify gateway.
+- Validate network topology.
+
+---
+
+# 9.2.4 Failure Category: TTL Expiration
+
+## Description
+
+The configured Time-To-Live expires before reaching the destination.
+
+---
+
+### Typical Symptoms
+
+```text
+Time to live exceeded
+```
+
+---
+
+### Typical Causes
+
+- TTL value too small
+- Long routing path
+- Routing loop
+
+---
+
+### Applicable Parameters
+
+- `-t`
+
+---
+
+### Evidence Produced
+
+- Configured TTL
+- ICMP Time Exceeded message
+- Responding router
+
+---
+
+### Confidence
+
+**Medium**
+
+---
+
+### Recommended Action
+
+- Increase TTL.
+- Validate routing path.
+- Perform traceroute.
+
+---
+
+# 9.2.5 Failure Category: Invalid QoS Configuration
+
+## Description
+
+The supplied QoS/DSCP value cannot be applied.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid TOS value
+```
+
+```text
+invalid argument
+```
+
+---
+
+### Typical Causes
+
+- Invalid DSCP value
+- Unsupported QoS configuration
+- Syntax error
+
+---
+
+### Applicable Parameters
+
+- `-Q`
+
+---
+
+### Evidence Produced
+
+- Requested QoS value
+- Error message
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify accepted QoS values.
+- Correct command syntax.
+- Consult operating-system documentation.
+
+---
+
+# 9.2.6 Failure Category: Path MTU Discovery Failure
+
+## Description
+
+Packet transmission fails because the configured PMTU strategy cannot accommodate the selected payload.
+
+---
+
+### Typical Symptoms
+
+```text
+Frag needed and DF set
+```
+
+```text
+Message too long
+```
+
+---
+
+### Typical Causes
+
+- Payload exceeds available MTU
+- Fragmentation prohibited
+- Invalid PMTU strategy
+
+---
+
+### Applicable Parameters
+
+- `-M`
+
+---
+
+### Evidence Produced
+
+- Payload size
+- PMTU strategy
+- ICMP Fragmentation Needed message
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Reduce payload size.
+- Adjust PMTU strategy.
+- Collect packet capture for validation.
+
+---
+
+# 9.2.7 Failure Category: Packet Mark Configuration Failure
+
+## Description
+
+Linux packet marking cannot be applied.
+
+---
+
+### Typical Symptoms
+
+```text
+Operation not permitted
+```
+
+```text
+invalid argument
+```
+
+---
+
+### Typical Causes
+
+- Missing CAP_NET_ADMIN capability
+- Invalid packet mark
+- Unsupported kernel feature
+
+---
+
+### Applicable Parameters
+
+- `-m`
+
+---
+
+### Evidence Produced
+
+- Requested packet mark
+- Privilege level
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify execution privileges.
+- Confirm kernel support.
+- Validate packet mark value.
+
+---
+
+# 9.2.8 Failure Category: Optional IP Feature Unsupported
+
+## Description
+
+An optional IP feature requested by the command is ignored or not implemented by the operating system or intermediate network devices.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid option
+```
+
+```text
+option ignored
+```
+
+No observable protocol effect.
+
+---
+
+### Typical Causes
+
+- Platform implementation differences
+- Kernel limitations
+- Router policy
+- Disabled protocol option
+
+---
+
+### Applicable Parameters
+
+- `-Q`
+- `-M`
+- `-m`
+
+---
+
+### Evidence Produced
+
+- Command output
+- Error message
+- Operating-system information
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify implementation support.
+- Review operating-system documentation.
+- Confirm behaviour using packet capture.
+
+---
+
+# Failure Classification Matrix
+
+| Failure Category | Applicable Parameters | Confidence | Target-Related | Immediate Action |
+|------------------|----------------------|------------|----------------|------------------|
+| Protocol Version Mismatch | `-4`, `-6` | High | No | Verify protocol selection |
+| Interface Configuration Failure | `-I`, `-B` | High | No | Verify interface configuration |
+| Routing Failure | `-4`, `-6`, `-I` | High | No | Inspect routing table |
+| TTL Expiration | `-t` | Medium | Uncertain | Increase TTL and trace route |
+| Invalid QoS Configuration | `-Q` | High | No | Validate QoS value |
+| Path MTU Discovery Failure | `-M` | High | No | Reduce payload or modify PMTU strategy |
+| Packet Mark Configuration Failure | `-m` | High | No | Verify privileges and kernel support |
+| Optional IP Feature Unsupported | `-Q`, `-M`, `-m` | High | No | Confirm implementation support |
+
+---
+
+# Failure Interpretation Principles
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework:
+
+1. **Separate protocol failures from host observations.** Errors involving protocol selection or routing describe communication configuration rather than target behaviour.
+
+2. **Treat local networking failures as environmental evidence.** Interface, routing, QoS, PMTU, and packet-mark failures originate within the local execution environment unless corroborating evidence indicates otherwise.
+
+3. **Avoid inferring security properties.** Protocol failures do not imply firewall rules, intrusion prevention systems, or target hardening without supporting evidence.
+
+4. **Corroborate medium-confidence failures.** TTL expiration and related routing observations should be validated using complementary tools (e.g., `traceroute`) before influencing autonomous planning.
+
+5. **Maintain complete provenance.** Every classified failure shall be linked to the executed command, MCP execution record, retrieved knowledge objects, reasoning trace, evidence object, and critic assessment.
+
+---
+
+## Summary
+
+The failure taxonomy for the network and protocol parameters classifies failures affecting **protocol selection**, **interface binding**, **routing**, **QoS**, **Path MTU Discovery**, and **packet marking**. Most failures originate from **local configuration**, **protocol semantics**, or **operating-system implementation** rather than the target system. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these classifications support consistent evidence interpretation, prevent unsupported inferences, and enable the Recon Critic to request additional retrieval or reconnaissance whenever protocol-level evidence is insufficient to justify autonomous decisions.

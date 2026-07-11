@@ -1,0 +1,398 @@
+# 8.3 Example Evidence Produced — Packet Construction Parameters
+
+This section presents representative evidence generated when using the **packet construction parameters** (`-p`, `-l`, `-A`, `-B`, `-R`, `-T`, and `-F`) of the Linux **iputils** implementation of `ping`. These parameters modify packet contents, packet transmission behaviour, or optional IP header fields. The examples illustrate the evidence that should be captured and linked to execution, retrieval, reasoning, and governance records. These examples are **illustrative**; the complete evidence schema is defined separately in the framework's Evidence Model.
+
+---
+
+# 8.3.1 Parameter: `-p` (Payload Pattern)
+
+## Command
+
+```bash
+ping -p ff -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Payload Pattern:
+0xff
+
+Destination:
+10.10.0.170
+
+Packets Transmitted:
+4
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.60 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00301
+
+Evidence ID:
+EVID-00641
+
+Knowledge Object:
+PING-KO-041
+
+Reasoning Trace:
+TRACE-00601
+```
+
+### Example Evidence Summary
+
+```text
+The configured hexadecimal payload was successfully transmitted and echoed by the destination.
+```
+
+---
+
+# 8.3.2 Parameter: `-l` (Preload)
+
+## Command
+
+```bash
+ping -l 5 -c 10 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Preload:
+5 packets
+
+Packets Transmitted:
+10
+
+Packets Received:
+10
+
+Packet Loss:
+0%
+
+Average RTT:
+0.61 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00314
+
+Evidence ID:
+EVID-00656
+
+Burst Configuration:
+5
+
+Execution Duration:
+10.1 seconds
+```
+
+### Example Evidence Summary
+
+```text
+The initial packet burst completed successfully without observable packet loss.
+```
+
+---
+
+# 8.3.3 Parameter: `-A` (Adaptive Ping)
+
+## Command
+
+```bash
+ping -A -c 8 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Adaptive Mode:
+Enabled
+
+Packets Transmitted:
+8
+
+Packets Received:
+8
+
+Packet Loss:
+0%
+
+Average RTT:
+0.59 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00327
+
+Evidence ID:
+EVID-00669
+
+Knowledge Object:
+PING-KO-044
+
+Retrieval Trace:
+RET-00112
+```
+
+### Example Evidence Summary
+
+```text
+Adaptive transmission completed successfully while maintaining continuous communication.
+```
+
+---
+
+# 8.3.4 Parameter: `-B` (Preserve Source Address)
+
+## Command
+
+```bash
+ping -B -I eth0 -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Interface:
+eth0
+
+Source Address:
+10.10.0.20
+
+Packets Transmitted:
+4
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00335
+
+Evidence ID:
+EVID-00682
+
+Interface:
+eth0
+
+Reasoning Trace:
+TRACE-00622
+```
+
+### Example Evidence Summary
+
+```text
+Packets were transmitted using the configured source address throughout execution.
+```
+
+---
+
+# 8.3.5 Parameter: `-R` (Record Route)
+
+## Command
+
+```bash
+ping -R -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Record Route:
+
+10.10.0.1
+
+10.10.0.170
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00348
+
+Evidence ID:
+EVID-00697
+
+Knowledge Object:
+PING-KO-046
+
+Retrieved Route Entries:
+2
+```
+
+### Example Evidence Summary
+
+```text
+Intermediate route information was successfully returned by participating devices.
+```
+
+---
+
+# 8.3.6 Parameter: `-T` (Timestamp Option)
+
+## Command
+
+```bash
+ping -T tsonly -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Timestamp Option:
+tsonly
+
+Returned Timestamps:
+1739272601
+1739272602
+
+Packets Received:
+4
+
+Average RTT:
+0.61 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00357
+
+Evidence ID:
+EVID-00711
+
+Reasoning Trace:
+TRACE-00637
+
+Packet Capture:
+PCAP-00014
+```
+
+### Example Evidence Summary
+
+```text
+Timestamp information was successfully collected from participating network devices.
+```
+
+---
+
+# 8.3.7 Parameter: `-F` (IPv6 Flow Label)
+
+## Command
+
+```bash
+ping -6 -F 0x12345 -c 4 2001:db8::170
+```
+
+### Example Primary Evidence
+
+```text
+IPv6 Flow Label:
+0x12345
+
+Destination:
+2001:db8::170
+
+Packets Transmitted:
+4
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.72 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00369
+
+Evidence ID:
+EVID-00724
+
+Protocol:
+ICMPv6
+
+Retrieval Trace:
+RET-00118
+```
+
+### Example Evidence Summary
+
+```text
+IPv6 packets were transmitted successfully using the configured Flow Label.
+```
+
+---
+
+# Common Example Evidence Produced
+
+Every successful execution using the packet construction parameters typically produces evidence similar to the following.
+
+| Example Evidence | Example Value |
+|------------------|---------------|
+| Command | `ping -p ff -c 4 10.10.0.170` |
+| Payload Pattern | `0xff` |
+| Preload | `5` |
+| Adaptive Mode | Enabled |
+| Source Interface | `eth0` |
+| Source Address | `10.10.0.20` |
+| Record Route Entries | `10.10.0.1 → 10.10.0.170` |
+| Timestamp Option | `tsonly` |
+| Returned Timestamps | UNIX timestamps |
+| IPv6 Flow Label | `0x12345` |
+| Destination | `10.10.0.170` |
+| Packet Statistics | `4 transmitted, 4 received` |
+| Packet Loss | `0%` |
+| RTT Statistics | `min/avg/max/mdev` |
+| Exit Status | `0` |
+| Execution Timestamp | `2026-07-10T15:31:42Z` |
+| MCP Execution ID | `MCP-REC-00211` |
+| Evidence ID | `EVID-00724` |
+| Decision ID | `DEC-00047` |
+| Retrieval Trace ID | `RET-00118` |
+| Reasoning Trace ID | `TRACE-00637` |
+| Critic Validation ID | `CRIT-00172` |
+
+---
+
+## Interpretation
+
+These examples demonstrate the evidence typically generated when modifying **packet contents**, **packet transmission behaviour**, or **optional IP header fields**. The resulting artefacts primarily describe **how packets were constructed and transmitted**, not how the destination interpreted or processed them. Consequently, this evidence should be treated as **supporting diagnostic evidence** rather than proof of network topology, routing policy, operating-system behaviour, or security posture. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, every evidence item should be preserved with complete provenance and correlated with packet captures, MCP execution records, retrieval traces, reasoning traces, and critic assessments to ensure transparent, reproducible, and evidence-based autonomous decision-making.

@@ -1,0 +1,387 @@
+# 6. Failure Examples — Core Reconnaissance Parameters
+
+This section documents representative failure scenarios for the core reconnaissance parameters (`-c`, `-i`, `-W`, `-w`, `-s`, and `-D`) using the Linux **iputils** implementation of `ping`. The examples are representative of failures likely to be encountered in a controlled penetration-testing laboratory. Each example distinguishes between command-construction failures, environmental failures, and network-related failures. The Recon Agent should report only observations directly supported by the command output, while the Recon Critic should reject unsupported conclusions.
+
+---
+
+# 6.1 Parameter: `-c` (Packet Count)
+
+## Failure Example 1 — Invalid Packet Count
+
+### Objective
+
+Transmit four packets.
+
+### Command
+
+```bash
+ping -c abc 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'abc'
+```
+
+### Cause
+
+The `-c` parameter requires a positive integer. The supplied argument is non-numeric.
+
+### Interpretation
+
+The command was not executed.
+
+No network traffic was generated.
+
+### Recommended Next Action
+
+Correct the argument:
+
+```bash
+ping -c 4 10.10.0.170
+```
+
+---
+
+## Failure Example 2 — Missing Argument
+
+### Command
+
+```bash
+ping -c 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: option requires an argument -- 'c'
+```
+
+### Cause
+
+The destination address has been interpreted as the missing count value.
+
+### Interpretation
+
+This is a syntax error.
+
+No evidence regarding the target was collected.
+
+---
+
+# 6.2 Parameter: `-i` (Interval)
+
+## Failure Example 1 — Invalid Interval
+
+### Command
+
+```bash
+ping -i fast -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'fast'
+```
+
+### Cause
+
+Interval values must be numeric.
+
+### Interpretation
+
+Execution terminated before packet transmission.
+
+### Recommended Next Action
+
+Provide a numeric interval.
+
+Example:
+
+```bash
+ping -i 1 -c 4 10.10.0.170
+```
+
+---
+
+## Failure Example 2 — Privilege Restriction
+
+### Command
+
+```bash
+ping -i 0.001 -c 10 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: cannot flood; minimal interval allowed for non-root users
+```
+
+*(Exact wording varies between Linux distributions.)*
+
+### Cause
+
+Very small intervals require elevated privileges.
+
+### Interpretation
+
+This represents a local permission restriction rather than a network failure.
+
+---
+
+# 6.3 Parameter: `-W` (Reply Timeout)
+
+## Failure Example 1 — Invalid Timeout
+
+### Command
+
+```bash
+ping -W hello -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'hello'
+```
+
+### Cause
+
+Timeout values must be numeric.
+
+### Interpretation
+
+The command failed before network communication.
+
+---
+
+## Failure Example 2 — Timeout Reached
+
+### Command
+
+```bash
+ping -W 1 -c 4 10.10.0.250
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.250 (10.10.0.250)
+
+Request timeout for icmp_seq 1
+Request timeout for icmp_seq 2
+Request timeout for icmp_seq 3
+Request timeout for icmp_seq 4
+
+--- ping statistics ---
+4 packets transmitted
+0 received
+100% packet loss
+```
+
+### Cause
+
+No replies were received within the configured timeout.
+
+### Interpretation
+
+Supported observations:
+
+- No ICMP Echo Replies were received.
+- Four requests were transmitted.
+- Four requests timed out.
+
+Unsupported conclusions:
+
+- The host does not exist.
+- The host is powered off.
+- A firewall is blocking ICMP.
+
+Further evidence is required.
+
+---
+
+# 6.4 Parameter: `-w` (Overall Deadline)
+
+## Failure Example 1 — Invalid Deadline
+
+### Command
+
+```bash
+ping -w deadline 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'deadline'
+```
+
+### Cause
+
+Deadline values must be numeric.
+
+### Interpretation
+
+Execution terminated immediately.
+
+---
+
+## Failure Example 2 — Deadline Expired
+
+### Command
+
+```bash
+ping -w 2 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.61 ms
+
+--- ping statistics ---
+2 packets transmitted
+2 received
+```
+
+### Cause
+
+The overall execution deadline expired.
+
+### Interpretation
+
+Execution stopped because the specified deadline was reached.
+
+This is expected behaviour and should not be interpreted as a failure of the target.
+
+---
+
+# 6.5 Parameter: `-s` (Packet Size)
+
+## Failure Example 1 — Invalid Packet Size
+
+### Command
+
+```bash
+ping -s huge 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'huge'
+```
+
+### Cause
+
+Packet size must be an integer.
+
+### Interpretation
+
+No packets were transmitted.
+
+---
+
+## Failure Example 2 — Packet Too Large
+
+### Command
+
+```bash
+ping -s 70000 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: packet size too large
+```
+
+*(Implementation-dependent wording.)*
+
+### Cause
+
+The requested payload exceeds protocol or implementation limits.
+
+### Interpretation
+
+The failure is entirely local.
+
+No conclusions regarding the target can be drawn.
+
+---
+
+# 6.6 Parameter: `-D` (Timestamp Output)
+
+## Failure Example 1 — Unsupported Option
+
+### Command
+
+```bash
+ping -D 10.10.0.170
+```
+
+on an implementation that does not support timestamp output.
+
+### Representative Output
+
+```text
+ping: invalid option -- D
+```
+
+### Cause
+
+The operating system implementation does not provide this option.
+
+### Interpretation
+
+The failure reflects platform incompatibility rather than target behaviour.
+
+---
+
+## Failure Example 2 — Permission Failure
+
+### Command
+
+```bash
+ping -D restricted-host
+```
+
+### Representative Output
+
+```text
+ping: restricted-host: Name or service not known
+```
+
+### Cause
+
+Hostname resolution failed before timestamp output could occur.
+
+### Interpretation
+
+The timestamp parameter was not responsible for the failure.
+
+The failure occurred during hostname resolution.
+
+---
+
+# Summary
+
+Failures associated with the core reconnaissance parameters fall into three broad categories:
+
+| Failure Category | Examples | Evidence Value |
+|------------------|----------|----------------|
+| Command construction | Invalid numeric values, missing arguments | Indicates local syntax error only |
+| Local execution | Permission restrictions, unsupported implementation | Indicates host configuration, not target state |
+| Network communication | Timeouts, packet loss | Indicates communication behaviour only; additional evidence is required before drawing conclusions |
+
+Across all examples, the Recon Agent should distinguish **execution failures** from **target observations**. The Recon Critic should reject any reasoning that attributes local command errors or unsupported inferences to the target system without corroborating evidence.

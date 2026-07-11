@@ -1,0 +1,161 @@
+{
+  "document_id": "PING-TAXONOMY-OUTPUT-001",
+  "title": "Failure Taxonomy for Output and Diagnostic Parameters",
+  "filename": "failure_taxonomy_for_output_and_diagnostic_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Failure Taxonomy",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Output and Diagnostic Parameters",
+  "section": "Failure Taxonomy",
+  "covered_parameters": [
+    "-a",
+    "-v",
+    "-q",
+    "-n",
+    "-U",
+    "-O",
+    "-f"
+  ],
+  "covered_failure_categories": [
+    "Output Presentation Limitation",
+    "Summary Output Misinterpretation",
+    "Name Resolution Failure",
+    "Diagnostic Feature Unsupported",
+    "Outstanding Reply Reporting Failure",
+    "Latency Measurement Ambiguity",
+    "High-Rate Transmission Limitation",
+    "Local Privilege Restriction"
+  ],
+  "covered_topics": [
+    "Failure Classification",
+    "Observable Symptoms",
+    "Typical Causes",
+    "Applicable Parameters",
+    "Evidence Produced",
+    "Confidence Assessment",
+    "Recommended Actions",
+    "Failure Classification Matrix",
+    "Failure Interpretation Principles",
+    "Diagnostic Reasoning",
+    "Evidence-Based Decision Making",
+    "Critic Validation"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-OUTPUT-001",
+    "PING-FAILURE-OUTPUT-001",
+    "PING-INTERPRET-OUTPUT-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-BP-OUTPUT-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "CLASSIFIES",
+    "INTERPRETS",
+    "SUPPORTS",
+    "VALIDATES",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.99,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "failure taxonomy",
+    "output presentation",
+    "verbose mode",
+    "quiet mode",
+    "numeric output",
+    "diagnostic feature",
+    "user-to-user latency",
+    "outstanding replies",
+    "flood mode",
+    "latency ambiguity",
+    "measurement uncertainty",
+    "privilege restriction",
+    "name resolution",
+    "confidence assessment",
+    "evidence",
+    "critic reasoning",
+    "adaptive retrieval",
+    "governance",
+    "knowledge graph",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-taxonomy-output-001",
+    "chunking_strategy": "semantic_failure_category",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "FailureTaxonomy",
+    "parent_node": "PING-PARAM-OUTPUT-001",
+    "child_nodes": [
+      "PING-TAXONOMY-OUTPUTPRESENTATION-001",
+      "PING-TAXONOMY-SUMMARYOUTPUT-001",
+      "PING-TAXONOMY-NAMERESOLUTION-001",
+      "PING-TAXONOMY-DIAGNOSTICFEATURE-001",
+      "PING-TAXONOMY-OUTSTANDINGREPLY-001",
+      "PING-TAXONOMY-LATENCYAMBIGUITY-001",
+      "PING-TAXONOMY-HIGHRATE-001",
+      "PING-TAXONOMY-PRIVILEGE-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "failure_relationships": [
+      "FailureCategory",
+      "ObservableSymptom",
+      "ApplicableParameter",
+      "ProbableCause",
+      "EvidenceObject",
+      "ConfidenceLevel",
+      "RecommendedAction",
+      "ReasoningTrace",
+      "CriticAssessment"
+    ]
+  },
+  "provenance": {
+    "source_file": "failure_taxonomy_for_output_and_diagnostic_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_failure_taxonomy": true,
+    "supports_failure_classification": true,
+    "supports_critic_reasoning": true,
+    "supports_adaptive_retrieval": true,
+    "supports_evidence_validation": true,
+    "supports_traceability": true
+  }
+}

@@ -1,0 +1,563 @@
+# 9. Failure Taxonomy — Core Reconnaissance Parameters
+
+This section defines a structured taxonomy of failures associated with the **core reconnaissance parameters** (`-c`, `-i`, `-W`, `-w`, `-s`, and `-D`) of the Linux **iputils** implementation of `ping`. The taxonomy is intended to support autonomous reasoning by enabling the Recon Agent to classify failures consistently and the Recon Critic to determine whether sufficient evidence exists to justify subsequent decisions. Each failure category distinguishes **observable symptoms** from **probable causes** and specifies an appropriate confidence level and recommended action.
+
+---
+
+# 9.1 Failure Category: Invalid Parameter
+
+## Description
+
+A parameter value is syntactically incorrect, missing, malformed, or outside the accepted range.
+
+---
+
+### Typical Symptoms
+
+- `invalid argument`
+- `option requires an argument`
+- `invalid option`
+- Command terminates immediately
+- No packets transmitted
+
+---
+
+### Typical Causes
+
+- Non-numeric values supplied for numeric parameters
+- Missing required arguments
+- Unsupported parameter syntax
+- Typographical errors
+
+---
+
+### Example
+
+```bash
+ping -c abc 10.10.0.170
+```
+
+---
+
+### Evidence Produced
+
+- Command line
+- Error message
+- Exit status
+- No network traffic
+
+---
+
+### Confidence
+
+**High**
+
+The failure originates entirely from local command construction.
+
+---
+
+### Recommended Action
+
+- Validate command syntax.
+- Correct the parameter value.
+- Re-execute the command.
+
+---
+
+# 9.2 Failure Category: Local Permission Restriction
+
+## Description
+
+Execution fails because the requested operation requires elevated privileges.
+
+---
+
+### Typical Symptoms
+
+- `Operation not permitted`
+- `Permission denied`
+- Flood mode unavailable
+- Packet marking denied
+
+---
+
+### Typical Causes
+
+- Missing CAP_NET_RAW capability
+- Missing CAP_NET_ADMIN capability
+- Non-root execution
+
+---
+
+### Example
+
+```bash
+ping -f 10.10.0.170
+```
+
+---
+
+### Evidence Produced
+
+- Command
+- Permission error
+- User identity
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+Failure is local and unrelated to the target.
+
+---
+
+### Recommended Action
+
+- Verify execution privileges.
+- Execute only if authorised by governance policy.
+
+---
+
+# 9.3 Failure Category: Timeout
+
+## Description
+
+Replies are not received within the configured timeout period.
+
+---
+
+### Typical Symptoms
+
+```text
+Request timeout
+```
+
+or
+
+```text
+100% packet loss
+```
+
+---
+
+### Typical Causes
+
+- Slow network
+- ICMP filtering
+- Routing problems
+- Host unavailable
+- Temporary congestion
+
+---
+
+### Evidence Produced
+
+- Timeout events
+- Packet-loss statistics
+- RTT observations (if any)
+
+---
+
+### Confidence
+
+**Medium**
+
+Multiple explanations remain plausible.
+
+---
+
+### Recommended Action
+
+- Increase timeout.
+- Repeat measurement.
+- Corroborate using additional reconnaissance tools.
+
+---
+
+# 9.4 Failure Category: Deadline Expired
+
+## Description
+
+Execution terminates because the configured deadline has been reached.
+
+---
+
+### Typical Symptoms
+
+- Execution stops after configured duration
+- Partial packet statistics
+
+---
+
+### Typical Causes
+
+- Expected behaviour of `-w`
+- User-configured execution limit
+
+---
+
+### Evidence Produced
+
+- Execution duration
+- Packet statistics
+- Deadline value
+
+---
+
+### Confidence
+
+**High**
+
+This is expected command behaviour.
+
+---
+
+### Recommended Action
+
+No corrective action unless additional observations are required.
+
+---
+
+# 9.5 Failure Category: Packet Size Constraint
+
+## Description
+
+The configured payload exceeds implementation or protocol limits.
+
+---
+
+### Typical Symptoms
+
+```text
+packet size too large
+```
+
+---
+
+### Typical Causes
+
+- Oversized payload
+- Invalid packet size
+- Protocol limitation
+
+---
+
+### Evidence Produced
+
+- Requested payload size
+- Error message
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+Failure occurs before transmission.
+
+---
+
+### Recommended Action
+
+Reduce payload size.
+
+---
+
+# 9.6 Failure Category: Unsupported Feature
+
+## Description
+
+The installed `ping` implementation does not support the requested parameter.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid option
+```
+
+---
+
+### Typical Causes
+
+- Different operating-system implementation
+- Older iputils version
+- BSD vs Linux differences
+
+---
+
+### Evidence Produced
+
+- Command
+- Error message
+- Platform information
+
+---
+
+### Confidence
+
+**High**
+
+Failure reflects implementation differences.
+
+---
+
+### Recommended Action
+
+Verify supported options using:
+
+```bash
+ping --help
+```
+
+or
+
+```bash
+man ping
+```
+
+---
+
+# 9.7 Failure Category: Name Resolution Failure
+
+## Description
+
+The destination hostname cannot be resolved before communication begins.
+
+---
+
+### Typical Symptoms
+
+```text
+Name or service not known
+```
+
+---
+
+### Typical Causes
+
+- Invalid hostname
+- DNS unavailable
+- Typographical error
+
+---
+
+### Evidence Produced
+
+- Hostname
+- Resolver error
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+Failure occurs before packet transmission.
+
+---
+
+### Recommended Action
+
+- Verify hostname.
+- Test DNS resolution.
+- Retry using an IP address.
+
+---
+
+# 9.8 Failure Category: Network Unreachable
+
+## Description
+
+The local host has no route to the destination network.
+
+---
+
+### Typical Symptoms
+
+```text
+Network is unreachable
+```
+
+---
+
+### Typical Causes
+
+- Missing route
+- Interface disconnected
+- Incorrect gateway
+- Local configuration error
+
+---
+
+### Evidence Produced
+
+- Destination
+- Routing error
+- Interface information
+
+---
+
+### Confidence
+
+**High**
+
+Indicates a local routing problem rather than target state.
+
+---
+
+### Recommended Action
+
+- Verify routing table.
+- Verify interface status.
+- Confirm network configuration.
+
+---
+
+# 9.9 Failure Category: Packet Loss
+
+## Description
+
+Some or all transmitted packets fail to generate replies.
+
+---
+
+### Typical Symptoms
+
+```text
+25% packet loss
+```
+
+or
+
+```text
+100% packet loss
+```
+
+---
+
+### Typical Causes
+
+- Congestion
+- ICMP filtering
+- Host overload
+- Routing instability
+- Temporary network interruption
+
+---
+
+### Evidence Produced
+
+- Packet-loss percentage
+- RTT summary
+- Sequence numbers
+
+---
+
+### Confidence
+
+**Medium**
+
+Packet loss alone does not identify the underlying cause.
+
+---
+
+### Recommended Action
+
+- Repeat observations.
+- Compare multiple runs.
+- Corroborate with packet captures and additional tools.
+
+---
+
+# 9.10 Failure Category: Timestamp Correlation Failure
+
+## Description
+
+Timestamp-based event correlation cannot be completed.
+
+---
+
+### Typical Symptoms
+
+- Missing timestamps
+- Inconsistent chronology
+- Incomplete execution logs
+
+---
+
+### Typical Causes
+
+- Timestamp option unsupported
+- Logging failure
+- Clock synchronisation issues
+- Missing MCP execution records
+
+---
+
+### Evidence Produced
+
+- Available timestamps
+- Log records
+- Event identifiers
+
+---
+
+### Confidence
+
+**Medium**
+
+Additional evidence is required to determine the root cause.
+
+---
+
+### Recommended Action
+
+- Verify system time.
+- Validate MCP logs.
+- Compare with packet captures and framework event records.
+
+---
+
+# Failure Classification Matrix
+
+| Failure Category | Observable Symptoms | Confidence | Target-Related | Immediate Action |
+|------------------|---------------------|------------|----------------|------------------|
+| Invalid Parameter | Invalid argument, syntax errors | High | No | Correct command |
+| Local Permission Restriction | Permission denied | High | No | Verify privileges |
+| Timeout | Request timeout | Medium | Uncertain | Repeat and corroborate |
+| Deadline Expired | Execution stops at deadline | High | No | Extend deadline if needed |
+| Packet Size Constraint | Packet size too large | High | No | Reduce payload size |
+| Unsupported Feature | Invalid option | High | No | Verify implementation |
+| Name Resolution Failure | Name or service not known | High | No | Verify hostname/DNS |
+| Network Unreachable | Network is unreachable | High | No | Check routing/interface |
+| Packet Loss | Partial or complete packet loss | Medium | Uncertain | Repeat and collect additional evidence |
+| Timestamp Correlation Failure | Missing or inconsistent timestamps | Medium | No | Validate logs and time sources |
+
+---
+
+# Failure Interpretation Principles
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework:
+
+1. **Classify before reasoning.** Every execution failure shall be assigned a taxonomy category before any inference is made.
+
+2. **Separate local from remote failures.** Command errors, permission issues, routing problems, and implementation limitations shall not be attributed to the target.
+
+3. **Treat ambiguous failures conservatively.** Timeouts and packet loss indicate uncertainty, not definitive host or network conditions.
+
+4. **Require corroboration for medium-confidence failures.** The Recon Critic should request additional retrieval or tool execution before approving conclusions based on ambiguous evidence.
+
+5. **Maintain traceability.** Every classified failure shall be linked to the originating command, execution record, evidence object, reasoning trace, and critic assessment.
+
+---
+
+## Summary
+
+This taxonomy provides a structured, evidence-based classification of failures associated with the core reconnaissance parameters of `ping`. It enables consistent failure interpretation, supports autonomous decision-making, and prevents unsupported inferences by distinguishing **local execution errors**, **environmental conditions**, and **genuine network observations**. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these classifications form the basis for critic-guided evidence validation and adaptive retrieval when observed evidence is insufficient to justify autonomous decisions.

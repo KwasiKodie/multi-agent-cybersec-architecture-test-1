@@ -1,0 +1,359 @@
+# 5.4 Successful Execution Examples — Output and Diagnostic Parameters
+
+This section documents representative successful executions of the **output and diagnostic parameters** (`-a`, `-v`, `-q`, `-n`, `-U`, `-O`, and `-f`) using the Linux **iputils** implementation of `ping`. Unlike previous parameter groups, these options primarily influence how diagnostic information is presented or how execution behaviour is monitored. They contribute to evidence collection, troubleshooting, and reproducibility rather than expanding reconnaissance capability.
+
+---
+
+# 5.4.1 Parameter: `-a` (Audible Notification)
+
+## Example 1 — Audible Response Notification
+
+### Objective
+
+Notify an operator whenever an ICMP Echo Reply is received during interactive monitoring.
+
+### Command
+
+```bash
+ping -a -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170) 56(84) bytes of data.
+␇
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.61 ms
+
+␇
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.59 ms
+
+␇
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.60 ms
+
+␇
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.58 ms
+
+--- ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss
+```
+
+### Evidence Collected
+
+- Standard RTT measurements
+- Packet-loss statistics
+- Audible notification of successful replies
+
+### Supported Conclusions
+
+- Echo Replies were received.
+
+### Unsupported Conclusions
+
+- Audible alerts improve evidence quality.
+- Audible alerts indicate network health.
+
+---
+
+# 5.4.2 Parameter: `-v` (Verbose Output)
+
+## Example 1 — Diagnostic Execution
+
+### Objective
+
+Collect additional diagnostic information during execution.
+
+### Command
+
+```bash
+ping -v -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: sock4.fd: 3 (socktype: SOCK_DGRAM)
+PING 10.10.0.170 (10.10.0.170) 56(84) bytes of data.
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+...
+
+--- ping statistics ---
+4 transmitted, 4 received
+0% packet loss
+```
+
+### Evidence Collected
+
+- Socket information
+- Diagnostic execution details
+- Standard RTT measurements
+
+### Supported Conclusions
+
+- Execution completed successfully.
+- Additional diagnostic information is available.
+
+### Unsupported Conclusions
+
+- Verbose mode increases reconnaissance depth.
+- Additional services have been identified.
+
+---
+
+# 5.4.3 Parameter: `-q` (Quiet Output)
+
+## Example 1 — Summary Statistics
+
+### Objective
+
+Collect only summary statistics for automated experiments.
+
+### Command
+
+```bash
+ping -q -c 10 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170)
+
+--- ping statistics ---
+10 packets transmitted
+10 received
+0% packet loss
+
+round-trip
+min/avg/max/mdev =
+0.58/0.60/0.64/0.02 ms
+```
+
+### Evidence Collected
+
+- Packet-loss statistics
+- RTT summary
+- Transmission totals
+
+### Supported Conclusions
+
+- Connectivity remained stable during testing.
+
+### Unsupported Conclusions
+
+- Individual packet behaviour is known.
+
+---
+
+# 5.4.4 Parameter: `-n` (Numeric Output)
+
+## Example 1 — Disable Reverse DNS
+
+### Objective
+
+Avoid DNS lookups to produce deterministic output.
+
+### Command
+
+```bash
+ping -n -c 4 example.com
+```
+
+### Representative Output
+
+```text
+PING 93.184.216.34 (93.184.216.34)
+
+64 bytes from 93.184.216.34:
+icmp_seq=1 ttl=57 time=18.3 ms
+
+64 bytes from 93.184.216.34:
+icmp_seq=2 ttl=57 time=18.2 ms
+
+64 bytes from 93.184.216.34:
+icmp_seq=3 ttl=57 time=18.4 ms
+
+64 bytes from 93.184.216.34:
+icmp_seq=4 ttl=57 time=18.3 ms
+```
+
+### Evidence Collected
+
+- Numeric IP address
+- RTT values
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- Communication occurred with the resolved IP address.
+
+### Unsupported Conclusions
+
+- Reverse DNS is unavailable.
+- DNS infrastructure is misconfigured.
+
+---
+
+# 5.4.5 Parameter: `-U` (User-to-User Latency)
+
+## Example 1 — Application-Level Latency
+
+### Objective
+
+Measure latency including local processing overhead.
+
+### Command
+
+```bash
+ping -U -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.75 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.76 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.74 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.75 ms
+```
+
+### Evidence Collected
+
+- User-to-user latency
+- RTT measurements
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- End-to-end latency including local processing was measured.
+
+### Unsupported Conclusions
+
+- Network latency alone equals the reported values.
+
+---
+
+# 5.4.6 Parameter: `-O` (Outstanding Replies)
+
+## Example 1 — Outstanding Packet Reporting
+
+### Objective
+
+Identify delayed responses during execution.
+
+### Command
+
+```bash
+ping -O -c 6 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+no answer yet for icmp_seq=3
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=185 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.63 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=5 ttl=64 time=0.61 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=6 ttl=64 time=0.60 ms
+```
+
+### Evidence Collected
+
+- Delayed replies
+- RTT variation
+- Packet ordering
+
+### Supported Conclusions
+
+- One ICMP reply was delayed during the observation period.
+
+### Unsupported Conclusions
+
+- The network is unstable.
+- The host is overloaded.
+
+---
+
+# 5.4.7 Parameter: `-f` (Flood Mode)
+
+## Example 1 — Controlled Laboratory Diagnostic
+
+### Objective
+
+Evaluate communication behaviour under rapid ICMP transmission within an authorised laboratory environment.
+
+### Command
+
+```bash
+sudo ping -f -c 500 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+.......................................................................
+
+--- ping statistics ---
+500 packets transmitted
+500 received
+0% packet loss
+
+round-trip
+min/avg/max =
+0.42/0.58/1.04 ms
+```
+
+### Evidence Collected
+
+- High-rate packet transmission
+- Packet-loss statistics
+- RTT distribution
+- Response stability under load
+
+### Supported Conclusions
+
+- The destination successfully processed the transmitted ICMP Echo Requests during the observation period.
+
+### Unsupported Conclusions
+
+- The target is resilient to denial-of-service attacks.
+- Production infrastructure can safely tolerate similar traffic.
+- Network capacity has been fully characterised.
+
+### Governance Note
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, **`-f` shall only be executed when explicitly authorised for controlled laboratory diagnostics.** It is **not** an approved parameter for routine reconnaissance because it substantially increases network traffic and may influence system availability.
+
+---
+
+## Summary
+
+The output and diagnostic parameters primarily improve **observability**, **traceability**, and **diagnostic interpretation** rather than expanding reconnaissance capability. They allow the Recon Agent to collect richer execution evidence while enabling the Recon Critic to verify that observations remain grounded in the command output. These parameters should therefore be viewed as evidence-enhancement mechanisms rather than host-discovery techniques.

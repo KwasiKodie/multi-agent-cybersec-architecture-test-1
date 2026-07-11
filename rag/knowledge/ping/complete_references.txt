@@ -1,0 +1,245 @@
+# 11. Complete References
+
+The following references constitute the authoritative sources used throughout this ground-truth documentation. They cover the design, implementation, operation, governance, and interpretation of the Linux **iputils** implementation of `ping`, Internet Control Message Protocol (ICMP), IPv4, IPv6, Path MTU Discovery, Quality of Service (QoS), penetration testing methodology, and network security assessment.
+
+Only published, authoritative, and citable sources are included.
+
+---
+
+# 11.1 Official Tool Documentation
+
+**iputils Project.** (2024). *iputils: ping, ping6, arping and tracepath utilities.* GitHub Repository. https://github.com/iputils/iputils
+
+> Primary implementation reference for Linux `ping`, including supported command-line options, implementation behaviour, privilege requirements, and diagnostic functionality.
+
+---
+
+**Linux man-pages Project.** (2024). *ping(8) — Linux manual page.* Linux Manual Pages.
+
+> Primary reference for command syntax, parameters, operational behaviour, output interpretation, implementation notes, and privilege requirements.
+
+---
+
+# 11.2 Internet Standards (RFCs)
+
+**Postel, J.** (1981). *RFC 791: Internet Protocol.* Internet Engineering Task Force.
+
+https://doi.org/10.17487/RFC0791
+
+> Defines IPv4 packet format, Time-To-Live (TTL), IP options (including Record Route and Timestamp), fragmentation, and routing behaviour.
+
+---
+
+**Postel, J.** (1981). *RFC 792: Internet Control Message Protocol.*
+
+https://doi.org/10.17487/RFC0792
+
+> Defines ICMP Echo Request, Echo Reply, Time Exceeded, Destination Unreachable, Redirect, Timestamp, and related message formats used by `ping`.
+
+---
+
+**Braden, R.** (Ed.). (1989). *RFC 1122: Requirements for Internet Hosts—Communication Layers.*
+
+https://doi.org/10.17487/RFC1122
+
+> Specifies host requirements for IP and ICMP implementations, including processing rules relevant to Echo Request and Echo Reply.
+
+---
+
+**Baker, F.** (Ed.). (1995). *RFC 1812: Requirements for IP Version 4 Routers.*
+
+https://doi.org/10.17487/RFC1812
+
+> Defines router behaviour for TTL processing, ICMP generation, packet forwarding, and IP options.
+
+---
+
+**Nichols, K., Blake, S., Baker, F., & Black, D.** (1998). *RFC 2474: Definition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers.*
+
+https://doi.org/10.17487/RFC2474
+
+> Defines the Differentiated Services Code Point (DSCP) used with the `-Q` parameter.
+
+---
+
+**Mogul, J., & Deering, S.** (1990). *RFC 1191: Path MTU Discovery.*
+
+https://doi.org/10.17487/RFC1191
+
+> Defines IPv4 Path MTU Discovery and the principles implemented by the `-M` option.
+
+---
+
+**McCann, J., Deering, S., & Mogul, J.** (1996). *RFC 1981: Path MTU Discovery for IPv6.*
+
+https://doi.org/10.17487/RFC1981
+
+> Original specification of IPv6 Path MTU Discovery.
+
+**Note:** Obsoleted by RFC 8201.
+
+---
+
+**McCann, J., Deering, S., Hinden, R., & others.** (2017). *RFC 8201: Path MTU Discovery for IPv6.*
+
+https://doi.org/10.17487/RFC8201
+
+> Current IPv6 PMTU specification relevant to `ping -M` and IPv6 testing.
+
+---
+
+**Deering, S., & Hinden, R.** (2017). *RFC 8200: Internet Protocol, Version 6 (IPv6) Specification.*
+
+https://doi.org/10.17487/RFC8200
+
+> Defines IPv6 architecture, Flow Labels (`-F`), addressing, and packet forwarding.
+
+---
+
+# 11.3 Penetration Testing Methodologies
+
+**Penetration Testing Execution Standard (PTES).** (2014).
+
+https://www.pentest-standard.org/
+
+> Provides the methodological framework for reconnaissance activities, evidence collection, validation, and progression through penetration testing phases.
+
+---
+
+**Scarfone, K., Souppaya, M., Cody, A., & Orebaugh, A.** (2008).
+
+*NIST Special Publication 800-115: Technical Guide to Information Security Testing and Assessment.*
+
+National Institute of Standards and Technology.
+
+https://doi.org/10.6028/NIST.SP.800-115
+
+> Authoritative guidance on technical security assessments, reconnaissance, validation, evidence collection, and reporting.
+
+---
+
+**OWASP Foundation.** (2021).
+
+*OWASP Web Security Testing Guide (WSTG), Version 4.2.*
+
+https://owasp.org/www-project-web-security-testing-guide/
+
+> Guidance on reconnaissance and information gathering during authorised web application assessments.
+
+---
+
+# 11.4 Cybersecurity Guidance
+
+**Cybersecurity and Infrastructure Security Agency (CISA).**
+
+*CISA Cybersecurity Resources.*
+
+https://www.cisa.gov/
+
+> Guidance on authorised security testing, defensive operations, and cybersecurity best practices.
+
+---
+
+**National Institute of Standards and Technology (NIST).**
+
+*NIST Computer Security Resource Center (CSRC).*
+
+https://csrc.nist.gov/
+
+> Repository of NIST cybersecurity publications, frameworks, and technical guidance referenced throughout this document.
+
+---
+
+# 11.5 Operating System Documentation
+
+**The Linux Kernel Organization.**
+
+*Linux Kernel Documentation.*
+
+https://docs.kernel.org/
+
+> Reference for Linux networking behaviour, capabilities, packet marking, routing, and network stack implementation.
+
+---
+
+**The Linux man-pages Project.**
+
+*capabilities(7).*
+
+> Defines Linux capabilities such as:
+
+- CAP_NET_RAW
+- CAP_NET_ADMIN
+
+required for several `ping` options (e.g., `-f`, `-m`).
+
+---
+
+# 11.6 Supporting Networking References
+
+**Comer, D. E.** (2018).
+
+*Internetworking with TCP/IP: Principles, Protocols, and Architecture* (7th ed.).
+
+Pearson.
+
+ISBN: 978-0134618813
+
+> Comprehensive reference for TCP/IP architecture, IP routing, ICMP, and Internet protocols.
+
+---
+
+**Stevens, W. R., Fenner, B., & Rudoff, A. M.** (2003).
+
+*UNIX Network Programming, Volume 1: The Sockets Networking API* (3rd ed.).
+
+Addison-Wesley.
+
+ISBN: 978-0131411554
+
+> Reference for socket APIs, ICMP communication, and network programming concepts relevant to `ping`.
+
+---
+
+**Stevens, W. R.** (1994).
+
+*TCP/IP Illustrated, Volume 1: The Protocols.*
+
+Addison-Wesley.
+
+ISBN: 978-0201633466
+
+> Classic protocol reference describing IP, ICMP, packet construction, routing, fragmentation, and diagnostic behaviour.
+
+---
+
+# 11.7 References Used by This Ground-Truth Document
+
+The following references directly support sections within this document:
+
+| Section | Primary References |
+|----------|--------------------|
+| Tool Overview | iputils, ping(8), RFC 792, RFC 791 |
+| Governance | PTES, NIST SP 800-115, CISA |
+| Command Syntax | ping(8), iputils |
+| Parameters | ping(8), RFC 791, RFC 792, RFC 2474, RFC 1191, RFC 8200, RFC 8201 |
+| Successful Examples | ping(8), RFC 792 |
+| Failure Examples | ping(8), Linux Kernel Documentation |
+| Output Interpretation | RFC 792, RFC 791, RFC 1812, ping(8) |
+| Example Evidence Produced | PTES, NIST SP 800-115 |
+| Failure Taxonomy | PTES, NIST SP 800-115, RFC 792 |
+| Best Practices | PTES, NIST SP 800-115, CISA, ping(8), RFC series |
+
+---
+
+## Reference Integrity Statement
+
+This ground-truth document is based exclusively on **published, authoritative, and citable sources**. Priority was given to:
+
+1. Official `iputils` implementation and Linux manual pages.
+2. Internet Engineering Task Force (IETF) RFCs governing IP, ICMP, IPv4, IPv6, QoS, and Path MTU Discovery.
+3. Recognised penetration testing standards (PTES, NIST SP 800-115, OWASP WSTG).
+4. Official cybersecurity guidance from NIST and CISA.
+5. Established networking textbooks where additional protocol context was beneficial.
+
+No content was derived from blogs, vendor tutorials, unofficial cheat sheets, AI-generated documentation, Stack Overflow, or non-peer-reviewed preprints.

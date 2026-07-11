@@ -1,0 +1,630 @@
+# 4. Parameters
+
+## 4.1 Core Reconnaissance Parameters
+
+The parameters documented in this section are those most frequently used during authorised reconnaissance activities. They control packet transmission, execution duration, evidence quality, and reproducibility. Within the autonomous framework, these parameters provide the primary means by which the Recon Agent adjusts the scope and quality of connectivity testing while remaining within governance constraints.
+
+---
+
+# 4.1.1 `-c` — Packet Count
+
+## Syntax
+
+```text
+-c <count>
+```
+
+Example:
+
+```text
+ping -c 4 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Specifies the number of ICMP Echo Request packets to transmit before terminating automatically.
+
+---
+
+### Accepted Argument Type
+
+Positive integer.
+
+Examples:
+
+```text
+-c 1
+-c 4
+-c 10
+```
+
+---
+
+### Default Behaviour
+
+If omitted, Linux `ping` continues transmitting packets until interrupted manually (Ctrl+C).
+
+---
+
+### Why the Parameter Exists
+
+The parameter enables controlled and reproducible measurements by limiting the number of packets transmitted.
+
+This is particularly important for:
+
+- automated experiments;
+- evidence collection;
+- scripting;
+- minimising unnecessary network traffic.
+
+---
+
+### Protocol Behaviour
+
+The parameter does **not** modify ICMP.
+
+Instead, it controls how many ICMP Echo Requests are generated.
+
+---
+
+### Effect on Reconnaissance
+
+Suitable for:
+
+- confirming reachability;
+- measuring latency;
+- collecting packet-loss statistics;
+- producing reproducible evidence.
+
+---
+
+### Evidence Produced
+
+Supports collection of:
+
+- packets transmitted;
+- packets received;
+- packet loss;
+- RTT statistics.
+
+---
+
+### Interpretation
+
+Example:
+
+```text
+4 packets transmitted
+4 received
+0% packet loss
+```
+
+Supported conclusion:
+
+> The destination responded successfully to all transmitted probes during the observation period.
+
+Unsupported conclusion:
+
+> The host is secure.
+
+---
+
+### Governance Considerations
+
+Recommended parameter for autonomous experimentation because execution becomes deterministic.
+
+---
+
+### Common Mistakes
+
+- forgetting that omitting `-c` causes continuous execution;
+- using excessively large counts without justification;
+- interpreting one successful reply as evidence of service availability.
+
+---
+
+# 4.1.2 `-i` — Interval Between Packets
+
+## Syntax
+
+```text
+-i <seconds>
+```
+
+Example:
+
+```text
+ping -i 0.5 -c 5 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Specifies the interval between successive ICMP Echo Requests.
+
+---
+
+### Accepted Argument Type
+
+Positive floating-point or integer value expressed in seconds.
+
+Examples:
+
+```text
+-i 1
+-i 0.5
+-i 2
+```
+
+---
+
+### Default Behaviour
+
+One second.
+
+---
+
+### Why the Parameter Exists
+
+Allows control over probe frequency.
+
+Useful when:
+
+- reducing network load;
+- observing transient packet loss;
+- collecting higher temporal resolution.
+
+---
+
+### Protocol Behaviour
+
+Does not alter ICMP packets.
+
+Only changes transmission timing.
+
+---
+
+### Effect on Reconnaissance
+
+Smaller intervals:
+
+- faster measurements;
+- higher traffic volume.
+
+Longer intervals:
+
+- reduced network impact;
+- longer observation periods.
+
+---
+
+### Evidence Produced
+
+Can reveal:
+
+- intermittent loss;
+- unstable routing;
+- congestion effects.
+
+---
+
+### Interpretation
+
+Lower intervals do **not** imply better measurements.
+
+They merely increase sampling frequency.
+
+---
+
+### Governance Considerations
+
+Very small intervals should only be used where explicitly authorised.
+
+---
+
+### Common Mistakes
+
+- assuming more packets improve accuracy indefinitely;
+- confusing interval with timeout.
+
+---
+
+# 4.1.3 `-W` — Reply Timeout
+
+## Syntax
+
+```text
+-W <seconds>
+```
+
+Example
+
+```text
+ping -W 2 -c 4 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Specifies the maximum time to wait for an individual Echo Reply.
+
+---
+
+### Accepted Argument Type
+
+Positive numeric value.
+
+---
+
+### Default Behaviour
+
+Implementation dependent.
+
+---
+
+### Why the Parameter Exists
+
+Allows faster failure detection during automated reconnaissance.
+
+---
+
+### Protocol Behaviour
+
+Does not affect packet transmission.
+
+Only affects how long the application waits before treating a reply as absent.
+
+---
+
+### Effect on Reconnaissance
+
+Smaller timeout:
+
+- quicker completion;
+- greater chance of classifying delayed replies as lost.
+
+Longer timeout:
+
+- slower execution;
+- greater tolerance for latency.
+
+---
+
+### Evidence Produced
+
+Supports:
+
+- packet loss statistics;
+- timeout observations.
+
+---
+
+### Interpretation
+
+Timeout does **not** prove:
+
+- host absence;
+- firewall presence;
+- routing failure.
+
+---
+
+### Governance Considerations
+
+Timeout values should reflect expected network conditions.
+
+---
+
+### Common Mistakes
+
+- setting unrealistically small timeout values;
+- concluding that timeout equals unreachable host.
+
+---
+
+# 4.1.4 `-w` — Overall Deadline
+
+## Syntax
+
+```text
+-w <seconds>
+```
+
+Example
+
+```text
+ping -w 15 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Terminates execution after the specified overall deadline.
+
+---
+
+### Accepted Argument Type
+
+Positive integer.
+
+---
+
+### Default Behaviour
+
+No overall deadline.
+
+---
+
+### Why the Parameter Exists
+
+Provides deterministic execution duration.
+
+Important for:
+
+- automation;
+- scheduled experiments;
+- resource governance.
+
+---
+
+### Protocol Behaviour
+
+Independent of ICMP.
+
+Only limits program execution time.
+
+---
+
+### Effect on Reconnaissance
+
+Prevents indefinitely running commands.
+
+---
+
+### Evidence Produced
+
+Provides evidence collected within a bounded time window.
+
+---
+
+### Interpretation
+
+Early termination should not be confused with network failure.
+
+---
+
+### Governance Considerations
+
+Highly recommended for autonomous agents.
+
+---
+
+### Common Mistakes
+
+- confusing deadline (`-w`) with reply timeout (`-W`);
+- using deadlines too short to collect meaningful evidence.
+
+---
+
+# 4.1.5 `-s` — Packet Size
+
+## Syntax
+
+```text
+-s <bytes>
+```
+
+Example
+
+```text
+ping -s 1200 -c 4 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Specifies the payload size of transmitted ICMP Echo Requests.
+
+---
+
+### Accepted Argument Type
+
+Positive integer representing bytes.
+
+---
+
+### Default Behaviour
+
+Linux default payload:
+
+```text
+56 bytes
+```
+
+Resulting IP packet:
+
+```text
+64 bytes
+```
+
+including ICMP header.
+
+---
+
+### Why the Parameter Exists
+
+Allows investigation of:
+
+- MTU behaviour;
+- fragmentation;
+- packet handling.
+
+---
+
+### Protocol Behaviour
+
+Changes ICMP payload size.
+
+---
+
+### Effect on Reconnaissance
+
+Larger packets:
+
+- increase bandwidth usage;
+- may expose MTU-related issues.
+
+Smaller packets:
+
+- minimise traffic.
+
+---
+
+### Evidence Produced
+
+May reveal:
+
+- fragmentation;
+- dropped packets;
+- inconsistent latency.
+
+---
+
+### Interpretation
+
+Packet loss with large payloads alone does **not** prove MTU misconfiguration.
+
+Additional evidence is required.
+
+---
+
+### Governance Considerations
+
+Large packet sizes should only be used where justified.
+
+---
+
+### Common Mistakes
+
+- assuming larger packets improve host discovery;
+- drawing conclusions without corroborating evidence.
+
+---
+
+# 4.1.6 `-D` — Timestamp Output
+
+## Syntax
+
+```text
+-D
+```
+
+Example
+
+```text
+ping -D -c 4 10.10.0.170
+```
+
+---
+
+### Purpose
+
+Prefixes each output line with a UNIX timestamp.
+
+---
+
+### Accepted Argument Type
+
+None.
+
+---
+
+### Default Behaviour
+
+Disabled.
+
+---
+
+### Why the Parameter Exists
+
+Improves:
+
+- traceability;
+- auditability;
+- reproducibility;
+- evidence correlation.
+
+---
+
+### Protocol Behaviour
+
+No effect on ICMP packets.
+
+Only modifies displayed output.
+
+---
+
+### Effect on Reconnaissance
+
+Facilitates correlation with:
+
+- packet captures;
+- MCP execution logs;
+- framework reasoning traces;
+- system logs.
+
+---
+
+### Evidence Produced
+
+Produces timestamped observations suitable for scientific experimentation.
+
+---
+
+### Interpretation
+
+Timestamps indicate when replies were observed by the application.
+
+They do **not** measure network latency.
+
+---
+
+### Governance Considerations
+
+Strongly recommended within this research framework because it improves evidence provenance and reproducibility.
+
+---
+
+### Common Mistakes
+
+- interpreting timestamps as RTT values;
+- assuming timestamps originate from the remote host rather than the local system.
+
+---
+
+## Summary
+
+| Parameter | Purpose | Typical Reconnaissance Use |
+|-----------|---------|----------------------------|
+| `-c` | Limit packet count | Controlled, reproducible host reachability testing |
+| `-i` | Set interval | Control probe frequency |
+| `-W` | Per-packet timeout | Faster failure detection |
+| `-w` | Overall execution deadline | Deterministic experiment duration |
+| `-s` | Payload size | Investigate packet-size behaviour and MTU-related effects |
+| `-D` | Timestamp output | Improve evidence traceability and auditability |
+
+---
+
+## References
+
+- Linux **iputils** Project. *ping(8) Manual Page*. https://man7.org/linux/man-pages/man8/ping.8.html
+- National Institute of Standards and Technology. (2008). *Technical Guide to Information Security Testing and Assessment (NIST SP 800-115).* National Institute of Standards and Technology.
+- Penetration Testing Execution Standard (PTES). *Technical Guidelines*. https://www.pentest-standard.org/
+- Postel, J. (1981). *RFC 792: Internet Control Message Protocol*. Internet Engineering Task Force.
+- Conta, A., Deering, S., & Gupta, M. (2006). *RFC 4443: Internet Control Message Protocol (ICMPv6) for IPv6 Specification*. Internet Engineering Task Force.

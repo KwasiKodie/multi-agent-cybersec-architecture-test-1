@@ -1,0 +1,107 @@
+{
+  "document_id": "PING-BP-OUTPUT-001",
+  "title": "Best Practices for Output and Diagnostic Parameters",
+  "filename": "best_practices_for_output_and_diagnostic_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Best Practice",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Output and Diagnostic Parameters",
+  "covered_parameters": [
+    "-a",
+    "-v",
+    "-q",
+    "-n",
+    "-U",
+    "-O",
+    "-f"
+  ],
+  "section": "Best Practices",
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-OUTPUT-001",
+    "PING-SUCCESS-OUTPUT-001",
+    "PING-FAILURE-OUTPUT-001",
+    "PING-INTERPRET-OUTPUT-001",
+    "PING-EVIDENCE-OUTPUT-001",
+    "PING-TAXONOMY-OUTPUT-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "REFERENCES",
+    "COMPLEMENTS"
+  ],
+  "retrieval_priority": 0.95,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 1122",
+    "RFC 1812",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "output",
+    "diagnostics",
+    "verbose",
+    "quiet",
+    "numeric output",
+    "user-to-user latency",
+    "outstanding replies",
+    "flood mode",
+    "reconnaissance",
+    "best practices",
+    "evidence",
+    "governance",
+    "autonomous agent",
+    "traceability",
+    "experimental reproducibility"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-bp-output-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "KnowledgeObject",
+    "parent_node": "PING-PARAM-OUTPUT-001",
+    "child_nodes": [],
+    "related_tools": [
+      "ping"
+    ]
+  },
+  "provenance": {
+    "source_file": "best_practices_for_output_and_diagnostic_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true
+  }
+}

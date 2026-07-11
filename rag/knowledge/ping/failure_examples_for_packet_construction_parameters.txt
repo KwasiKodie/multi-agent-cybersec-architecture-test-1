@@ -1,0 +1,425 @@
+# 6.3 Failure Examples — Packet Construction Parameters
+
+This section documents representative failure scenarios for the **packet construction parameters** (`-p`, `-l`, `-A`, `-B`, `-R`, `-T`, and `-F`) using the Linux **iputils** implementation of `ping`. These examples illustrate failures arising from invalid command construction, unsupported protocol features, privilege restrictions, implementation limitations, and network behaviour. The examples are intended to support evidence-based reasoning by the Recon Agent and independent validation by the Recon Critic.
+
+---
+
+# 6.3.1 Parameter: `-p` (Payload Pattern)
+
+## Failure Example 1 — Invalid Hexadecimal Pattern
+
+### Objective
+
+Transmit ICMP Echo Requests with a custom payload.
+
+### Command
+
+```bash
+ping -p xyz123 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: patterns must be specified as hexadecimal digits
+```
+
+### Cause
+
+The payload pattern contains non-hexadecimal characters.
+
+### Interpretation
+
+The command failed during parameter validation.
+
+No ICMP packets were transmitted.
+
+### Recommended Next Action
+
+Specify a valid hexadecimal pattern.
+
+Example:
+
+```bash
+ping -p deadbeef -c 4 10.10.0.170
+```
+
+---
+
+## Failure Example 2 — Excessively Large Pattern
+
+### Command
+
+```bash
+ping -p 0123456789abcdef0123456789abcdef0123456789abcdef -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid pattern length
+```
+
+*(Implementation dependent.)*
+
+### Cause
+
+The supplied pattern exceeds the maximum supported length.
+
+### Interpretation
+
+The failure occurred before transmission.
+
+---
+
+# 6.3.2 Parameter: `-l` (Preload)
+
+## Failure Example 1 — Excessive Preload Without Privileges
+
+### Command
+
+```bash
+ping -l 5000 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: preload value too large
+```
+
+or
+
+```text
+ping: Operation not permitted
+```
+
+*(Implementation dependent.)*
+
+### Cause
+
+Large preload values may exceed implementation limits or require elevated privileges.
+
+### Interpretation
+
+No conclusions regarding the destination can be drawn.
+
+---
+
+## Failure Example 2 — Invalid Preload Value
+
+### Command
+
+```bash
+ping -l preload 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'preload'
+```
+
+### Cause
+
+The preload value must be numeric.
+
+### Interpretation
+
+Execution terminated before packet generation.
+
+---
+
+# 6.3.3 Parameter: `-A` (Adaptive Ping)
+
+## Failure Example 1 — Unsupported Platform
+
+### Command
+
+```bash
+ping -A 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid option -- A
+```
+
+### Cause
+
+The operating system implementation does not support adaptive mode.
+
+### Interpretation
+
+This is an implementation limitation rather than a network failure.
+
+---
+
+## Failure Example 2 — Incompatible Option Combination
+
+### Command
+
+```bash
+ping -A -f 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: adaptive mode cannot be combined with flood mode
+```
+
+*(Representative behaviour; exact wording varies by implementation.)*
+
+### Cause
+
+The selected options are incompatible.
+
+### Interpretation
+
+The command failed locally before execution.
+
+---
+
+# 6.3.4 Parameter: `-B` (Preserve Source Address)
+
+## Failure Example 1 — No Source Address Available
+
+### Command
+
+```bash
+ping -B -I eth0 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: bind: Cannot assign requested address
+```
+
+### Cause
+
+The specified interface has no configured source address.
+
+### Interpretation
+
+No packets were transmitted.
+
+The failure reflects local interface configuration.
+
+---
+
+## Failure Example 2 — Invalid Interface
+
+### Command
+
+```bash
+ping -B -I fake0 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: SO_BINDTODEVICE fake0: No such device
+```
+
+### Cause
+
+The specified interface does not exist.
+
+### Interpretation
+
+Execution terminated before transmission.
+
+---
+
+# 6.3.5 Parameter: `-R` (Record Route)
+
+## Failure Example 1 — Record Route Unsupported
+
+### Command
+
+```bash
+ping -R -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+WARNING: record route option ignored
+```
+
+or
+
+```text
+RR:
+```
+
+(no recorded routers)
+
+### Cause
+
+Modern routers frequently ignore or disable the IPv4 Record Route option.
+
+### Interpretation
+
+Supported observations:
+
+- Route recording information was unavailable.
+
+Unsupported conclusions:
+
+- Routing failed.
+- Security devices blocked the traffic.
+
+---
+
+## Failure Example 2 — Invalid Combination
+
+### Command
+
+```bash
+ping -R -6 2001:db8::170
+```
+
+### Representative Output
+
+```text
+ping: record route is supported only for IPv4
+```
+
+### Cause
+
+The IPv4 Record Route option cannot be used with IPv6.
+
+### Interpretation
+
+No packets were transmitted.
+
+---
+
+# 6.3.6 Parameter: `-T` (Timestamp Option)
+
+## Failure Example 1 — Invalid Timestamp Mode
+
+### Command
+
+```bash
+ping -T invalid 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid timestamp option
+```
+
+### Cause
+
+An unsupported timestamp mode was specified.
+
+### Interpretation
+
+Execution terminated before transmission.
+
+---
+
+## Failure Example 2 — Timestamp Option Ignored
+
+### Command
+
+```bash
+ping -T tsonly 10.10.0.170
+```
+
+### Representative Output
+
+```text
+TS:
+(no timestamp information)
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.61 ms
+```
+
+### Cause
+
+Intermediate routers ignored the IPv4 Timestamp option.
+
+### Interpretation
+
+Supported observations:
+
+- No timestamp information was returned.
+
+Unsupported conclusions:
+
+- Routers malfunctioned.
+- The target rejected the option.
+
+---
+
+# 6.3.7 Parameter: `-F` (IPv6 Flow Label)
+
+## Failure Example 1 — Invalid Flow Label
+
+### Command
+
+```bash
+ping -6 -F invalid 2001:db8::170
+```
+
+### Representative Output
+
+```text
+ping: invalid flow label
+```
+
+### Cause
+
+The Flow Label must be a valid numeric value.
+
+### Interpretation
+
+Execution failed during argument validation.
+
+---
+
+## Failure Example 2 — IPv4 Destination
+
+### Command
+
+```bash
+ping -F 0x12345 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: flow labels are supported only for IPv6
+```
+
+### Cause
+
+Flow Labels are defined only for IPv6.
+
+### Interpretation
+
+The command failed before network communication.
+
+---
+
+# Summary
+
+Failures involving the packet construction parameters generally fall into five categories.
+
+| Failure Category | Representative Examples | Evidence Value |
+|------------------|-------------------------|----------------|
+| Invalid payload construction | Invalid hexadecimal payload, invalid Flow Label | Local parameter validation failure |
+| Unsupported implementation | Adaptive mode unavailable, Record Route unsupported | Platform limitation |
+| Protocol incompatibility | Record Route with IPv6, Flow Label with IPv4 | Incorrect protocol usage |
+| Local configuration | Missing source address, invalid interface | Local networking issue |
+| Router behaviour | Record Route ignored, Timestamp ignored | Indicates optional protocol features were not honoured; does **not** imply routing failure |
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these failures should be interpreted conservatively. Most reflect **local configuration, protocol semantics, or implementation limitations** rather than characteristics of the target host. The Recon Agent should report only observable evidence, and the Recon Critic should reject any unsupported inference regarding target availability, security posture, or network topology without corroborating evidence from additional reconnaissance activities.

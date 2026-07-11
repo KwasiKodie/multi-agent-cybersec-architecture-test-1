@@ -1,0 +1,398 @@
+# 8.4 Example Evidence Produced — Output and Diagnostic Parameters
+
+This section presents representative evidence generated when using the **output and diagnostic parameters** (`-a`, `-v`, `-q`, `-n`, `-U`, `-O`, and `-f`) of the Linux **iputils** implementation of `ping`. These parameters primarily affect **output presentation**, **diagnostic information**, or **execution behaviour** rather than modifying ICMP protocol semantics. The examples illustrate the evidence that should be collected and preserved. They are **representative examples**; the complete evidence schema is defined separately within the framework's Evidence Model.
+
+---
+
+# 8.4.1 Parameter: `-a` (Audible Notification)
+
+## Command
+
+```bash
+ping -a -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Audible Notification:
+Enabled
+
+Destination:
+10.10.0.170
+
+Packets Transmitted:
+4
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.60 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00401
+
+Evidence ID:
+EVID-00781
+
+Terminal:
+GNOME Terminal
+
+Reasoning Trace:
+TRACE-00701
+```
+
+### Example Evidence Summary
+
+```text
+Echo Replies were successfully received. Audible notification was generated locally by the terminal.
+```
+
+---
+
+# 8.4.2 Parameter: `-v` (Verbose Output)
+
+## Command
+
+```bash
+ping -v -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Socket Type:
+SOCK_DGRAM
+
+Destination:
+10.10.0.170
+
+Packets Received:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+0.61 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00414
+
+Evidence ID:
+EVID-00795
+
+Knowledge Object:
+PING-KO-053
+
+Execution Log:
+LOG-00037
+```
+
+### Example Evidence Summary
+
+```text
+Verbose execution produced additional diagnostic information while confirming successful communication.
+```
+
+---
+
+# 8.4.3 Parameter: `-q` (Quiet Output)
+
+## Command
+
+```bash
+ping -q -c 10 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Packets Transmitted:
+10
+
+Packets Received:
+10
+
+Packet Loss:
+0%
+
+RTT:
+min=0.58 ms
+avg=0.60 ms
+max=0.63 ms
+mdev=0.02 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00426
+
+Evidence ID:
+EVID-00811
+
+Summary Mode:
+Enabled
+
+Reasoning Trace:
+TRACE-00718
+```
+
+### Example Evidence Summary
+
+```text
+Summary statistics provide aggregate evidence of successful communication without individual packet records.
+```
+
+---
+
+# 8.4.4 Parameter: `-n` (Numeric Output)
+
+## Command
+
+```bash
+ping -n -c 4 example.com
+```
+
+### Example Primary Evidence
+
+```text
+Resolved Address:
+93.184.216.34
+
+Packets:
+4
+
+Replies:
+4
+
+Packet Loss:
+0%
+
+Average RTT:
+18.3 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00439
+
+Evidence ID:
+EVID-00827
+
+Reverse DNS:
+Disabled
+
+Knowledge Object:
+PING-KO-055
+```
+
+### Example Evidence Summary
+
+```text
+Communication evidence references the numeric IP address only, ensuring deterministic output independent of reverse DNS.
+```
+
+---
+
+# 8.4.5 Parameter: `-U` (User-to-User Latency)
+
+## Command
+
+```bash
+ping -U -c 4 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Measurement Mode:
+User-to-User
+
+Packets:
+4
+
+Replies:
+4
+
+Observed Latency:
+0.76 ms
+
+Packet Loss:
+0%
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00452
+
+Evidence ID:
+EVID-00843
+
+Knowledge Object:
+PING-KO-057
+
+Retrieval Trace:
+RET-00146
+```
+
+### Example Evidence Summary
+
+```text
+Latency measurements include local processing overhead in addition to network transmission time.
+```
+
+---
+
+# 8.4.6 Parameter: `-O` (Outstanding Replies)
+
+## Command
+
+```bash
+ping -O -c 6 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Outstanding Reply:
+icmp_seq=4
+
+Delayed Reply:
+210 ms
+
+Packets Received:
+6
+
+Packet Loss:
+0%
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00466
+
+Evidence ID:
+EVID-00859
+
+Reasoning Trace:
+TRACE-00752
+
+Packet Capture:
+PCAP-00019
+```
+
+### Example Evidence Summary
+
+```text
+One delayed reply was observed while all transmitted packets were ultimately received.
+```
+
+---
+
+# 8.4.7 Parameter: `-f` (Flood Mode)
+
+## Command
+
+```bash
+sudo ping -f -c 10000 10.10.0.170
+```
+
+### Example Primary Evidence
+
+```text
+Flood Mode:
+Enabled
+
+Packets Transmitted:
+10000
+
+Packets Received:
+9978
+
+Packet Loss:
+0.22%
+
+RTT:
+min=0.42 ms
+avg=0.58 ms
+max=1.01 ms
+```
+
+### Example Supporting Evidence
+
+```text
+Execution ID:
+EXEC-00481
+
+Evidence ID:
+EVID-00874
+
+Privilege:
+CAP_NET_RAW
+
+CPU Utilisation:
+Recorded
+
+Packet Capture:
+PCAP-00022
+```
+
+### Example Evidence Summary
+
+```text
+High-rate ICMP transmission completed successfully with minor packet loss observed during the execution period.
+```
+
+---
+
+# Common Example Evidence Produced
+
+Every successful execution using the output and diagnostic parameters typically produces evidence similar to the following.
+
+| Example Evidence | Example Value |
+|------------------|---------------|
+| Command | `ping -v -c 4 10.10.0.170` |
+| Output Mode | Verbose / Quiet / Numeric |
+| Audible Notification | Enabled |
+| User-to-User Latency | Enabled |
+| Outstanding Reply Report | Present |
+| Flood Mode | Enabled |
+| Destination | `10.10.0.170` |
+| Packet Statistics | `4 transmitted, 4 received` |
+| Packet Loss | `0%` |
+| RTT Statistics | `min/avg/max/mdev` |
+| Exit Status | `0` |
+| Execution Timestamp | `2026-07-10T16:02:18Z` |
+| MCP Execution ID | `MCP-REC-00258` |
+| Evidence ID | `EVID-00874` |
+| Decision ID | `DEC-00058` |
+| Retrieval Trace ID | `RET-00146` |
+| Reasoning Trace ID | `TRACE-00752` |
+| Critic Validation ID | `CRIT-00194` |
+
+---
+
+## Interpretation
+
+These examples demonstrate the evidence typically generated when using **output and diagnostic parameters**. The resulting artefacts primarily document **how execution results were presented**, **which diagnostic information was collected**, and **how communication behaved under specialised execution modes**. They do **not** independently establish host identity, service availability, routing policy, security posture, or network resilience. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these evidence artefacts should be preserved with complete provenance and correlated with MCP execution records, packet captures, retrieved knowledge objects, reasoning traces, and critic assessments to support transparent, reproducible, and evidence-based autonomous decision-making.

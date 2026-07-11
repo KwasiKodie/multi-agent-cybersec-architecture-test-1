@@ -1,0 +1,348 @@
+# 5. Successful Execution Examples
+
+This section documents representative successful executions of the **core reconnaissance parameters** (`-c`, `-i`, `-W`, `-w`, `-s`, and `-D`) using the Linux **iputils** implementation of `ping`. The examples are designed for a controlled laboratory environment and illustrate how evidence should be interpreted by the Recon Agent and validated by the Recon Critic. Unless otherwise stated, the target is assumed to be a reachable host within the authorised experimental network.
+
+---
+
+# 5.1 Parameter: `-c` (Packet Count)
+
+## Example 1 — Basic Connectivity Verification
+
+### Objective
+
+Verify whether the target responds to ICMP Echo Requests using a fixed number of probes.
+
+### Command
+
+```bash
+ping -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170) 56(84) bytes of data.
+64 bytes from 10.10.0.170: icmp_seq=1 ttl=64 time=0.61 ms
+64 bytes from 10.10.0.170: icmp_seq=2 ttl=64 time=0.59 ms
+64 bytes from 10.10.0.170: icmp_seq=3 ttl=64 time=0.63 ms
+64 bytes from 10.10.0.170: icmp_seq=4 ttl=64 time=0.58 ms
+
+--- 10.10.0.170 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss
+round-trip min/avg/max/mdev = 0.58/0.60/0.63/0.02 ms
+```
+
+### Evidence Collected
+
+- Target IP address
+- Packet count
+- ICMP sequence numbers
+- TTL values
+- Round-trip times
+- Packet-loss statistics
+- RTT summary
+
+### Supported Conclusions
+
+- The target responded to all four ICMP Echo Requests during the observation period.
+- Network connectivity existed at the time of testing.
+- Subsequent reconnaissance activities (e.g., `curl`, `nmap`) are technically feasible.
+
+### Unsupported Conclusions
+
+- The host is secure.
+- The operating system is Linux.
+- Specific network services are available.
+- The firewall configuration is known.
+- The host contains exploitable vulnerabilities.
+
+---
+
+## Example 2 — Baseline Connectivity Measurement
+
+### Command
+
+```bash
+ping -c 10 10.10.0.170
+```
+
+### Representative Output (Summary)
+
+```text
+10 packets transmitted, 10 received, 0% packet loss
+round-trip min/avg/max/mdev =
+0.57/0.61/0.69/0.03 ms
+```
+
+### Evidence Collected
+
+Provides a larger sample of RTT values suitable for establishing a baseline latency profile.
+
+### Interpretation
+
+A larger packet count improves confidence in latency measurements by reducing the influence of transient fluctuations. However, it still does not provide evidence of application-layer behaviour or service availability.
+
+---
+
+# 5.2 Parameter: `-i` (Interval)
+
+## Example 1 — Reduced Probe Frequency
+
+### Objective
+
+Collect latency measurements while minimising network traffic.
+
+### Command
+
+```bash
+ping -i 2 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.58 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.61 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.59 ms
+```
+
+Each packet is transmitted approximately two seconds apart.
+
+### Evidence Collected
+
+- Response times
+- Packet spacing
+- RTT stability
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- The host remained reachable throughout the observation period.
+- Connectivity remained stable over the extended interval.
+
+### Unsupported Conclusions
+
+- Longer intervals improve network performance.
+- Network congestion has been eliminated.
+
+---
+
+## Example 2 — Higher Sampling Frequency
+
+### Command
+
+```bash
+ping -i 0.5 -c 8 10.10.0.170
+```
+
+### Interpretation
+
+Higher sampling frequency provides finer temporal resolution for detecting intermittent packet loss but increases network traffic.
+
+---
+
+# 5.3 Parameter: `-W` (Reply Timeout)
+
+## Example 1 — Explicit Reply Timeout
+
+### Objective
+
+Terminate waiting for delayed replies after two seconds.
+
+### Command
+
+```bash
+ping -W 2 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.58 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.59 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.61 ms
+```
+
+### Evidence Collected
+
+- RTT measurements
+- Timeout configuration
+- Packet-loss statistics
+
+### Supported Conclusions
+
+The target responded within the configured timeout window.
+
+### Unsupported Conclusions
+
+A response within two seconds does not imply network reliability under all conditions.
+
+---
+
+# 5.4 Parameter: `-w` (Overall Deadline)
+
+## Example 1 — Time-Bounded Experiment
+
+### Objective
+
+Restrict execution to fifteen seconds.
+
+### Command
+
+```bash
+ping -w 15 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170...
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+...
+
+--- ping statistics ---
+15 packets transmitted
+15 received
+0% packet loss
+```
+
+### Evidence Collected
+
+- Total execution duration
+- Packet statistics
+- RTT summary
+
+### Supported Conclusions
+
+Connectivity remained available throughout the observation period.
+
+### Unsupported Conclusions
+
+A successful fifteen-second observation does not guarantee future availability.
+
+---
+
+# 5.5 Parameter: `-s` (Packet Size)
+
+## Example 1 — Larger Payload
+
+### Objective
+
+Evaluate connectivity using larger ICMP payloads.
+
+### Command
+
+```bash
+ping -s 1200 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+1208 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.71 ms
+
+1208 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.73 ms
+
+1208 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.70 ms
+
+1208 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.72 ms
+```
+
+### Evidence Collected
+
+- Payload size
+- RTT values
+- Packet-loss statistics
+- Successful transmission of larger packets
+
+### Supported Conclusions
+
+The network successfully delivered larger ICMP payloads during the observation period.
+
+### Unsupported Conclusions
+
+- The MTU is known.
+- Fragmentation did not occur elsewhere in the path.
+
+---
+
+# 5.6 Parameter: `-D` (Timestamp Output)
+
+## Example 1 — Timestamped Evidence Collection
+
+### Objective
+
+Improve traceability and correlate observations with MCP logs and framework events.
+
+### Command
+
+```bash
+ping -D -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+[1739271501.284921]
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+[1739271502.286017]
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.59 ms
+
+[1739271503.287141]
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.61 ms
+
+[1739271504.288229]
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.58 ms
+```
+
+### Evidence Collected
+
+- UNIX timestamps
+- RTT values
+- Packet ordering
+- Timing correlation with external evidence
+- Execution chronology
+
+### Supported Conclusions
+
+- Packet responses can be correlated with framework logs, packet captures, and MCP execution records.
+- Timestamped observations improve reproducibility and auditability.
+
+### Unsupported Conclusions
+
+- Timestamps measure network latency.
+- Remote system clocks are synchronised with the local host.
+
+---
+
+## Summary
+
+Across these examples, the core reconnaissance parameters demonstrate that `ping` is an evidence-generation tool rather than a vulnerability assessment tool. Each successful execution supports limited, well-defined conclusions regarding network reachability and communication characteristics. Autonomous agents should avoid extending these observations into unsupported claims about operating systems, services, security posture, or vulnerabilities without additional corroborating evidence from subsequent reconnaissance activities.

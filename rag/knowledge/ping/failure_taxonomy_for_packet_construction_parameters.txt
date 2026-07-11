@@ -1,0 +1,517 @@
+# 9.3 Failure Taxonomy — Packet Construction Parameters
+
+This section defines a structured taxonomy of failures associated with the **packet construction parameters** (`-p`, `-l`, `-A`, `-B`, `-R`, `-T`, and `-F`) of the Linux **iputils** implementation of `ping`. These parameters influence packet contents, transmission behaviour, source addressing, and optional IP header fields. The taxonomy enables the Recon Agent to classify packet-construction failures consistently while allowing the Recon Critic to determine whether the observed evidence is sufficient to justify subsequent reasoning.
+
+---
+
+# 9.3.1 Failure Category: Invalid Payload Construction
+
+## Description
+
+The specified payload cannot be constructed because it violates the syntax or length requirements of the implementation.
+
+---
+
+### Typical Symptoms
+
+```text
+patterns must be specified as hexadecimal digits
+```
+
+```text
+invalid pattern length
+```
+
+```text
+invalid argument
+```
+
+---
+
+### Typical Causes
+
+- Non-hexadecimal payload
+- Payload exceeds implementation limits
+- Malformed payload specification
+
+---
+
+### Applicable Parameters
+
+- `-p`
+
+---
+
+### Evidence Produced
+
+- Requested payload pattern
+- Error message
+- Exit status
+- Command arguments
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Validate hexadecimal syntax.
+- Reduce payload length.
+- Re-execute with a supported pattern.
+
+---
+
+# 9.3.2 Failure Category: Preload Configuration Failure
+
+## Description
+
+The configured preload cannot be applied because of implementation limits or insufficient privileges.
+
+---
+
+### Typical Symptoms
+
+```text
+preload value too large
+```
+
+```text
+Operation not permitted
+```
+
+```text
+invalid argument
+```
+
+---
+
+### Typical Causes
+
+- Excessive preload value
+- Invalid numeric argument
+- Local privilege restrictions
+
+---
+
+### Applicable Parameters
+
+- `-l`
+
+---
+
+### Evidence Produced
+
+- Requested preload value
+- Error message
+- Privilege level
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Reduce preload.
+- Verify privileges.
+- Validate parameter syntax.
+
+---
+
+# 9.3.3 Failure Category: Adaptive Transmission Failure
+
+## Description
+
+Adaptive transmission cannot be enabled because the feature is unsupported or incompatible with other options.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid option
+```
+
+```text
+adaptive mode cannot be combined with flood mode
+```
+
+---
+
+### Typical Causes
+
+- Unsupported implementation
+- Conflicting command options
+- Platform limitations
+
+---
+
+### Applicable Parameters
+
+- `-A`
+
+---
+
+### Evidence Produced
+
+- Command arguments
+- Error message
+- Platform information
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify implementation support.
+- Remove incompatible options.
+- Consult system documentation.
+
+---
+
+# 9.3.4 Failure Category: Source Address Binding Failure
+
+## Description
+
+The selected source address or interface cannot be bound before packet transmission.
+
+---
+
+### Typical Symptoms
+
+```text
+Cannot assign requested address
+```
+
+```text
+No such device
+```
+
+```text
+SO_BINDTODEVICE failed
+```
+
+---
+
+### Typical Causes
+
+- Invalid interface
+- Missing IP address
+- Interface disabled
+- Incorrect local configuration
+
+---
+
+### Applicable Parameters
+
+- `-B`
+
+---
+
+### Evidence Produced
+
+- Selected interface
+- Source address
+- Error message
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify interface configuration.
+- Confirm assigned addresses.
+- Inspect routing configuration.
+
+---
+
+# 9.3.5 Failure Category: Optional Route Recording Failure
+
+## Description
+
+The Record Route option cannot be honoured because it is unsupported or ignored by intermediate devices.
+
+---
+
+### Typical Symptoms
+
+```text
+record route ignored
+```
+
+```text
+RR:
+```
+
+(no recorded entries)
+
+---
+
+### Typical Causes
+
+- Router policy
+- Disabled IP options
+- Operating-system limitation
+- IPv6 incompatibility
+
+---
+
+### Applicable Parameters
+
+- `-R`
+
+---
+
+### Evidence Produced
+
+- Record Route output
+- Packet headers
+- Error messages
+- Platform information
+
+---
+
+### Confidence
+
+**Medium**
+
+---
+
+### Recommended Action
+
+- Confirm protocol compatibility.
+- Validate using traceroute.
+- Collect packet captures.
+
+---
+
+# 9.3.6 Failure Category: Timestamp Option Failure
+
+## Description
+
+The IPv4 Timestamp option cannot be processed or does not return timestamp information.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid timestamp option
+```
+
+```text
+TS:
+```
+
+(no timestamps)
+
+---
+
+### Typical Causes
+
+- Unsupported timestamp mode
+- Routers ignore timestamp option
+- Platform implementation differences
+
+---
+
+### Applicable Parameters
+
+- `-T`
+
+---
+
+### Evidence Produced
+
+- Timestamp mode
+- Returned timestamps (if any)
+- Error messages
+
+---
+
+### Confidence
+
+**Medium**
+
+---
+
+### Recommended Action
+
+- Verify supported timestamp modes.
+- Corroborate timing using packet captures.
+- Repeat with standard ICMP requests.
+
+---
+
+# 9.3.7 Failure Category: IPv6 Flow Label Failure
+
+## Description
+
+The configured IPv6 Flow Label cannot be applied.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid flow label
+```
+
+```text
+flow labels are supported only for IPv6
+```
+
+---
+
+### Typical Causes
+
+- Invalid Flow Label
+- IPv4 destination
+- Unsupported implementation
+
+---
+
+### Applicable Parameters
+
+- `-F`
+
+---
+
+### Evidence Produced
+
+- Requested Flow Label
+- Destination protocol
+- Error message
+- Exit status
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify IPv6 destination.
+- Validate Flow Label syntax.
+- Confirm implementation support.
+
+---
+
+# 9.3.8 Failure Category: Optional IP Feature Unsupported
+
+## Description
+
+The operating system or network infrastructure does not support one or more optional IP header features.
+
+---
+
+### Typical Symptoms
+
+```text
+invalid option
+```
+
+```text
+option ignored
+```
+
+Missing optional output despite successful communication.
+
+---
+
+### Typical Causes
+
+- Kernel implementation differences
+- Router configuration
+- Disabled protocol features
+- Platform limitations
+
+---
+
+### Applicable Parameters
+
+- `-A`
+- `-R`
+- `-T`
+- `-F`
+
+---
+
+### Evidence Produced
+
+- Command output
+- Operating-system version
+- Error messages
+- Packet captures
+
+---
+
+### Confidence
+
+**High**
+
+---
+
+### Recommended Action
+
+- Verify platform capabilities.
+- Confirm behaviour using packet analysis.
+- Consult official implementation documentation.
+
+---
+
+# Failure Classification Matrix
+
+| Failure Category | Applicable Parameters | Confidence | Target-Related | Immediate Action |
+|------------------|----------------------|------------|----------------|------------------|
+| Invalid Payload Construction | `-p` | High | No | Validate payload syntax |
+| Preload Configuration Failure | `-l` | High | No | Reduce preload or verify privileges |
+| Adaptive Transmission Failure | `-A` | High | No | Remove conflicting options or verify support |
+| Source Address Binding Failure | `-B` | High | No | Verify interface and source address |
+| Optional Route Recording Failure | `-R` | Medium | Uncertain | Validate using traceroute and packet capture |
+| Timestamp Option Failure | `-T` | Medium | Uncertain | Verify support and collect additional timing evidence |
+| IPv6 Flow Label Failure | `-F` | High | No | Validate IPv6 configuration and Flow Label |
+| Optional IP Feature Unsupported | `-A`, `-R`, `-T`, `-F` | High | No | Confirm implementation support |
+
+---
+
+# Failure Interpretation Principles
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework:
+
+1. **Differentiate packet construction from packet delivery.** A failure while constructing a packet does not imply any property of the destination host.
+
+2. **Treat optional IP features conservatively.** Record Route, Timestamp, and Flow Label are optional protocol features whose absence commonly reflects implementation or policy decisions rather than network faults.
+
+3. **Separate local execution failures from network observations.** Payload construction, source binding, and adaptive transmission failures originate on the attacking host unless corroborating evidence indicates otherwise.
+
+4. **Require corroboration for medium-confidence failures.** Route-recording and timestamp failures should be validated using complementary evidence such as `traceroute`, packet captures, or routing information before influencing autonomous planning.
+
+5. **Maintain complete provenance.** Every classified failure shall be linked to the executed command, MCP execution record, retrieved knowledge objects, evidence object, reasoning trace, and critic assessment.
+
+---
+
+## Summary
+
+The failure taxonomy for the packet construction parameters classifies failures arising during **packet creation**, **source binding**, **adaptive transmission**, and **optional IP header processing**. Most failures reflect **local configuration**, **protocol semantics**, or **implementation differences** rather than characteristics of the target system. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these classifications support reproducible evidence interpretation, prevent unsupported inferences, and enable the Recon Critic to request additional evidence whenever packet-construction observations alone are insufficient to justify autonomous decisions.

@@ -1,0 +1,221 @@
+# 2. Governance
+
+## 2.1 Governance Objective
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, the use of `ping` is governed to ensure that network reconnaissance remains authorised, evidence-driven, reproducible, and proportionate to the objectives of the assessment. The Recon Agent shall use `ping` solely to establish network reachability and collect supporting connectivity evidence. All observations derived from `ping` must be supported by the captured output and independently verifiable by the Recon Critic.
+
+---
+
+## 2.2 Authorised Use
+
+The Recon Agent is authorised to use `ping` only when one or more of the following objectives apply:
+
+- Verify that a target host is reachable.
+- Confirm network connectivity before initiating additional reconnaissance.
+- Measure round-trip latency.
+- Estimate packet loss.
+- Verify routing or communication after environmental changes.
+- Collect baseline network evidence for subsequent tool selection.
+- Validate assumptions arising from previous observations.
+
+Every invocation shall have a clearly documented purpose within the current reconnaissance task.
+
+---
+
+## 2.3 Prohibited Use
+
+The following uses are outside the authorised scope of `ping` within this framework:
+
+- Conducting denial-of-service or flooding attacks.
+- Attempting to bypass rate-limiting controls.
+- Continuous high-frequency probing without explicit authorisation.
+- Using `ping` as evidence that a host is vulnerable.
+- Using `ping` to infer operating systems, applications, or exposed services without corroborating evidence.
+- Drawing security conclusions from latency measurements alone.
+- Treating the absence of ICMP replies as proof that a host does not exist or is powered off.
+
+Any such conclusions shall be rejected by the Recon Critic.
+
+---
+
+## 2.4 Assumptions
+
+The Recon Agent shall explicitly recognise the following assumptions before executing `ping`:
+
+- The target is within the authorised assessment scope.
+- ICMP traffic may be filtered by intermediate devices.
+- Firewalls or security appliances may suppress Echo Replies.
+- Packet loss may result from transient network conditions rather than host failure.
+- Host responsiveness may change over time.
+
+Assumptions shall not be presented as observations.
+
+---
+
+## 2.5 Preconditions
+
+Before using `ping`, the following conditions should be satisfied:
+
+- Target scope has been approved.
+- Appropriate network connectivity exists.
+- The selected destination address has been verified.
+- Required privileges are available where applicable.
+- The command parameters are appropriate for the assessment objective.
+
+---
+
+## 2.6 Evidence Requirements
+
+Every execution of `ping` shall produce sufficient evidence to support later review.
+
+The minimum evidence set includes:
+
+- Full command executed.
+- Timestamp of execution.
+- Destination address or hostname.
+- Operating environment.
+- Complete terminal output.
+- Packet transmission statistics.
+- Packet loss statistics.
+- Round-trip time statistics.
+- Exit status where available.
+
+Evidence shall be preserved without modification.
+
+---
+
+## 2.7 Evidence-Based Interpretation
+
+The Recon Agent shall distinguish between:
+
+### Direct Observations
+
+Examples include:
+
+- ICMP Echo Reply received.
+- Packet loss percentage.
+- Measured latency.
+- Number of packets transmitted.
+- Number of packets received.
+
+These observations are directly supported by the tool output.
+
+### Supported Conclusions
+
+Examples include:
+
+- The destination responded to ICMP Echo Requests during the observation period.
+- Network communication was possible at the time of testing.
+- Additional network reconnaissance may be feasible.
+
+These conclusions are justified by the collected evidence.
+
+### Unsupported Conclusions
+
+The following conclusions are prohibited unless supported by additional evidence:
+
+- The host is powered off.
+- The host does not exist.
+- Specific services are running.
+- The operating system has been identified.
+- The network is secure.
+- A firewall is present.
+- A vulnerability exists.
+- A security control has failed.
+
+The Recon Critic shall reject any unsupported inference.
+
+---
+
+## 2.8 Laboratory Constraints
+
+Within the controlled experimental environment:
+
+- Only laboratory targets may be probed.
+- All executions shall be reproducible.
+- Command history shall be retained.
+- Tool output shall be logged.
+- Retrieved RAG context shall be preserved.
+- MCP execution records shall be retained.
+- Evidence shall be linked to the corresponding reasoning trace.
+
+---
+
+## 2.9 Relationship with MCP
+
+Within this framework, `ping` is executed through an MCP server rather than directly by the language model.
+
+The MCP server is responsible for:
+
+- validating command requests;
+- executing the authorised command;
+- returning structured results;
+- reporting execution failures;
+- preserving execution logs.
+
+The Recon Agent shall reason about the returned evidence rather than assuming successful execution.
+
+---
+
+## 2.10 Relationship with the RAG Knowledge Base
+
+Before selecting `ping`, the Recon Agent should retrieve relevant knowledge describing:
+
+- authorised use;
+- parameter behaviour;
+- evidence expectations;
+- interpretation guidance;
+- common failure modes;
+- governance constraints.
+
+The retrieved knowledge shall support tool selection and interpretation rather than replacing empirical evidence.
+
+---
+
+## 2.11 Recon Critic Responsibilities
+
+The Recon Critic shall independently verify that:
+
+- `ping` was an appropriate tool for the stated objective.
+- The selected parameters are justified.
+- Observations accurately reflect the command output.
+- Conclusions are supported by the collected evidence.
+- Unsupported assumptions are identified.
+- Governance requirements have been satisfied.
+- Additional evidence is requested where necessary.
+
+If evidence is insufficient, the critic shall request revision rather than approve unsupported conclusions.
+
+---
+
+## 2.12 Decision Criteria
+
+Following execution, one of three decisions shall be reached.
+
+### Approve
+
+The command was appropriate, evidence is complete, and all conclusions are fully supported.
+
+### Revise
+
+The evidence is incomplete, observations require clarification, or unsupported reasoning has been identified. Additional retrieval or tool execution may be required.
+
+### Reject
+
+The execution violates governance requirements, falls outside the authorised scope, or contains conclusions that cannot be justified from the available evidence.
+
+---
+
+## 2.13 Governance Summary
+
+Within this framework, `ping` is classified as a **low-risk reconnaissance utility** whose outputs provide preliminary evidence of network reachability. The tool shall be used conservatively, and its results shall be interpreted within the broader context of subsequent reconnaissance activities. Autonomous reasoning must remain evidence-based, and all conclusions must be independently verifiable through the recorded command output and supporting RAG knowledge.
+
+---
+
+# References
+
+- National Institute of Standards and Technology. (2008). *Technical Guide to Information Security Testing and Assessment (NIST SP 800-115).* National Institute of Standards and Technology.
+- Penetration Testing Execution Standard (PTES). *Technical Guidelines.* https://www.pentest-standard.org/
+- Linux **iputils** Project. *ping(8) Manual Page.* https://man7.org/linux/man-pages/man8/ping.8.html
+- Postel, J. (1981). *RFC 792: Internet Control Message Protocol.* IETF.
+- Conta, A., Deering, S., & Gupta, M. (2006). *RFC 4443: Internet Control Message Protocol (ICMPv6) for IPv6 Specification.* IETF.

@@ -1,0 +1,345 @@
+# 5.3 Successful Execution Examples — Packet Construction Parameters
+
+This section presents representative successful executions of the packet construction parameters supported by the Linux **iputils** implementation of `ping`. These parameters alter packet contents or transmission behaviour and are primarily intended for advanced network diagnostics rather than routine host discovery. Within the autonomous framework, they should only be selected when supported by the current reconnaissance objective and governance policy.
+
+---
+
+# 5.3.1 Parameter: `-p` (Payload Pattern)
+
+## Example 1 — Custom Payload Pattern
+
+### Objective
+
+Determine whether network communication remains reliable when ICMP payloads contain a specified hexadecimal pattern.
+
+### Command
+
+```bash
+ping -p ff -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PATTERN: 0xff
+PING 10.10.0.170 (10.10.0.170) 56(84) bytes of data.
+64 bytes from 10.10.0.170: icmp_seq=1 ttl=64 time=0.61 ms
+64 bytes from 10.10.0.170: icmp_seq=2 ttl=64 time=0.60 ms
+64 bytes from 10.10.0.170: icmp_seq=3 ttl=64 time=0.63 ms
+64 bytes from 10.10.0.170: icmp_seq=4 ttl=64 time=0.59 ms
+
+--- ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss
+```
+
+### Evidence Collected
+
+- Payload pattern
+- RTT values
+- Packet-loss statistics
+- Successful payload transmission
+
+### Supported Conclusions
+
+- The destination accepted ICMP Echo Requests containing the specified payload pattern.
+- Communication remained stable during testing.
+
+### Unsupported Conclusions
+
+- The payload pattern bypassed security controls.
+- Payload-dependent vulnerabilities exist.
+
+---
+
+# 5.3.2 Parameter: `-l` (Preload)
+
+## Example 1 — Initial Burst Transmission
+
+### Objective
+
+Transmit several ICMP packets immediately before normal operation to observe short-term queue behaviour.
+
+### Command
+
+```bash
+ping -l 5 -c 10 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170)
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.62 ms
+
+...
+
+64 bytes from 10.10.0.170:
+icmp_seq=10 ttl=64 time=0.60 ms
+
+--- ping statistics ---
+10 transmitted
+10 received
+0% packet loss
+```
+
+### Evidence Collected
+
+- Burst response behaviour
+- RTT measurements
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- The destination successfully handled the preload burst during the observation period.
+
+### Unsupported Conclusions
+
+- Long-term throughput has been characterised.
+- Buffer capacity is known.
+
+---
+
+# 5.3.3 Parameter: `-A` (Adaptive Ping)
+
+## Example 1 — Adaptive Timing
+
+### Objective
+
+Automatically adjust probe intervals according to observed network latency.
+
+### Command
+
+```bash
+ping -A -c 8 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.58 ms
+
+...
+
+64 bytes from 10.10.0.170:
+icmp_seq=8 ttl=64 time=0.61 ms
+```
+
+### Evidence Collected
+
+- Adaptive transmission intervals
+- RTT values
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- Adaptive transmission completed successfully.
+- Connectivity remained stable.
+
+### Unsupported Conclusions
+
+- Adaptive mode improves measurement accuracy.
+- Congestion control mechanisms have been identified.
+
+---
+
+# 5.3.4 Parameter: `-B` (Preserve Source Address)
+
+## Example 1 — Fixed Source Address
+
+### Objective
+
+Ensure packets retain the initially selected source address throughout execution.
+
+### Command
+
+```bash
+ping -B -I eth0 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 from 10.10.0.20
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.59 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.58 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.59 ms
+```
+
+### Evidence Collected
+
+- Selected source address
+- Interface
+- RTT values
+
+### Supported Conclusions
+
+- The configured source address remained in use throughout execution.
+
+### Unsupported Conclusions
+
+- Network routing remained unchanged beyond the local host.
+- Remote routing policy has been determined.
+
+---
+
+# 5.3.5 Parameter: `-R` (Record Route)
+
+## Example 1 — Record IPv4 Route
+
+### Objective
+
+Request recording of intermediate IPv4 routers.
+
+### Command
+
+```bash
+ping -R -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+RR:
+10.10.0.1
+10.10.0.170
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.64 ms
+```
+
+> **Note:** Modern operating systems and routers frequently ignore or disable the IPv4 Record Route option. The above output represents a successful laboratory scenario rather than typical Internet behaviour.
+
+### Evidence Collected
+
+- Recorded route entries
+- RTT values
+- Packet delivery
+
+### Supported Conclusions
+
+- Participating routers recorded the packet path during this observation.
+
+### Unsupported Conclusions
+
+- The complete network topology has been identified.
+- Missing routers indicate network faults.
+
+---
+
+# 5.3.6 Parameter: `-T` (Timestamp Option)
+
+## Example 1 — Router Timestamp Collection
+
+### Objective
+
+Request timestamps from routers supporting the IPv4 Timestamp option.
+
+### Command
+
+```bash
+ping -T tsonly -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+
+TS:
+1739272601
+1739272602
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.61 ms
+```
+
+> **Note:** Most production routers ignore this option. The output illustrates successful behaviour within a controlled laboratory environment.
+
+### Evidence Collected
+
+- Timestamp option responses
+- RTT
+- Packet delivery
+
+### Supported Conclusions
+
+- Timestamp information was returned by participating devices.
+
+### Unsupported Conclusions
+
+- Device clocks are synchronised.
+- Timestamp accuracy has been verified.
+
+---
+
+# 5.3.7 Parameter: `-F` (IPv6 Flow Label)
+
+## Example 1 — IPv6 Flow Label
+
+### Objective
+
+Transmit ICMPv6 Echo Requests using a specified IPv6 Flow Label.
+
+### Command
+
+```bash
+ping -6 -F 0x12345 -c 4 2001:db8::170
+```
+
+### Representative Output
+
+```text
+PING 2001:db8::170
+
+64 bytes from 2001:db8::170:
+icmp_seq=1 ttl=64 time=0.73 ms
+
+64 bytes from 2001:db8::170:
+icmp_seq=2 ttl=64 time=0.71 ms
+
+64 bytes from 2001:db8::170:
+icmp_seq=3 ttl=64 time=0.72 ms
+
+64 bytes from 2001:db8::170:
+icmp_seq=4 ttl=64 time=0.70 ms
+```
+
+### Evidence Collected
+
+- IPv6 Flow Label
+- RTT values
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- ICMPv6 communication succeeded using the specified Flow Label.
+
+### Unsupported Conclusions
+
+- The Flow Label influenced routing decisions.
+- Network Quality of Service has been validated.
+
+---
+
+## Summary
+
+The packet construction parameters primarily support **advanced network diagnostics** rather than routine reconnaissance. They enable controlled modification of packet contents, transmission characteristics, and routing metadata while preserving the core purpose of `ping`: generating evidence about network communication. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these parameters should only be selected when explicitly justified by the experimental objective and subsequently validated by the Recon Critic. Observations derived from these executions remain limited to communication behaviour and must not be extended into unsupported claims regarding host configuration, security posture, or vulnerabilities.

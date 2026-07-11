@@ -1,0 +1,420 @@
+# 6.2 Failure Examples — Network and Protocol Parameters
+
+This section documents representative failure scenarios for the **network and protocol parameters** (`-4`, `-6`, `-I`, `-t`, `-Q`, `-M`, and `-m`) using the Linux **iputils** implementation of `ping`. These failures demonstrate protocol selection errors, routing problems, interface configuration issues, privilege restrictions, and implementation limitations. The examples are intended to guide evidence-based reasoning within the autonomous reconnaissance framework.
+
+---
+
+# 6.2.1 Parameter: `-4` (Force IPv4)
+
+## Failure Example 1 — IPv6 Address Used with IPv4
+
+### Objective
+
+Reach an IPv6 host.
+
+### Command
+
+```bash
+ping -4 2001:db8::170
+```
+
+### Representative Output
+
+```text
+ping: 2001:db8::170: Address family not supported
+```
+
+### Cause
+
+An IPv6 destination was supplied while forcing IPv4.
+
+### Interpretation
+
+The failure occurred before packet transmission.
+
+No evidence regarding the target was collected.
+
+### Recommended Next Action
+
+Use IPv6:
+
+```bash
+ping -6 2001:db8::170
+```
+
+---
+
+## Failure Example 2 — IPv4 Route Unavailable
+
+### Command
+
+```bash
+ping -4 -c 4 10.10.99.170
+```
+
+### Representative Output
+
+```text
+connect: Network is unreachable
+```
+
+### Cause
+
+No IPv4 route exists.
+
+### Interpretation
+
+This indicates a local routing problem.
+
+It does **not** demonstrate that the destination host is unavailable.
+
+---
+
+# 6.2.2 Parameter: `-6` (Force IPv6)
+
+## Failure Example 1 — IPv4 Address Used with IPv6
+
+### Command
+
+```bash
+ping -6 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: Address family not supported by protocol
+```
+
+### Cause
+
+An IPv4 destination cannot be used with forced IPv6.
+
+### Interpretation
+
+No ICMP packets were transmitted.
+
+---
+
+## Failure Example 2 — IPv6 Not Configured
+
+### Command
+
+```bash
+ping -6 -c 4 2001:db8::170
+```
+
+### Representative Output
+
+```text
+connect: Network is unreachable
+```
+
+### Cause
+
+The local host lacks IPv6 routing.
+
+### Interpretation
+
+This is a local networking issue rather than evidence about the destination.
+
+---
+
+# 6.2.3 Parameter: `-I` (Network Interface)
+
+## Failure Example 1 — Interface Does Not Exist
+
+### Command
+
+```bash
+ping -I eth99 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: SO_BINDTODEVICE eth99: No such device
+```
+
+### Cause
+
+The specified interface does not exist.
+
+### Interpretation
+
+No packets were transmitted.
+
+### Recommended Next Action
+
+Verify available interfaces using:
+
+```bash
+ip addr
+```
+
+---
+
+## Failure Example 2 — Interface Disconnected
+
+### Command
+
+```bash
+ping -I wlan0 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+connect: Network is unreachable
+```
+
+### Cause
+
+The selected interface has no valid route.
+
+### Interpretation
+
+The failure relates to local interface configuration.
+
+---
+
+# 6.2.4 Parameter: `-t` (TTL)
+
+## Failure Example 1 — Invalid TTL
+
+### Command
+
+```bash
+ping -t abc 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'abc'
+```
+
+### Cause
+
+TTL must be numeric.
+
+### Interpretation
+
+The command failed before execution.
+
+---
+
+## Failure Example 2 — TTL Too Small
+
+### Command
+
+```bash
+ping -t 1 10.10.20.15
+```
+
+### Representative Output
+
+```text
+From 10.10.0.1 icmp_seq=1 Time to live exceeded
+```
+
+### Cause
+
+TTL expired before reaching the destination.
+
+### Interpretation
+
+Supported observations:
+
+- The packet expired in transit.
+- At least one router processed the packet.
+
+Unsupported conclusions:
+
+- The destination host is unreachable.
+- Routing is permanently incorrect.
+
+---
+
+# 6.2.5 Parameter: `-Q` (QoS / DSCP)
+
+## Failure Example 1 — Invalid QoS Value
+
+### Command
+
+```bash
+ping -Q hello 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'hello'
+```
+
+### Cause
+
+QoS values must be numeric.
+
+### Interpretation
+
+Execution failed locally.
+
+---
+
+## Failure Example 2 — Unsupported QoS Configuration
+
+### Command
+
+```bash
+ping -Q 255 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid TOS value
+```
+
+*(Implementation dependent.)*
+
+### Cause
+
+The supplied value is outside the accepted range.
+
+### Interpretation
+
+No evidence regarding network behaviour was collected.
+
+---
+
+# 6.2.6 Parameter: `-M` (Path MTU Discovery)
+
+## Failure Example 1 — Invalid Strategy
+
+### Command
+
+```bash
+ping -M invalid 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid PMTU discovery strategy
+```
+
+### Cause
+
+Unsupported PMTU strategy.
+
+### Interpretation
+
+Execution terminated before transmission.
+
+---
+
+## Failure Example 2 — Fragmentation Required
+
+### Command
+
+```bash
+ping -M do -s 2000 10.10.0.170
+```
+
+### Representative Output
+
+```text
+Frag needed and DF set (mtu = 1500)
+```
+
+### Cause
+
+Packet size exceeds the available MTU.
+
+### Interpretation
+
+Supported observations:
+
+- Fragmentation would be required.
+- The configured PMTU policy prevented fragmentation.
+
+Unsupported conclusions:
+
+- The destination is unavailable.
+- The network is misconfigured.
+
+---
+
+# 6.2.7 Parameter: `-m` (Packet Mark)
+
+## Failure Example 1 — Insufficient Privileges
+
+### Command
+
+```bash
+ping -m 100 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: socket: Operation not permitted
+```
+
+### Cause
+
+Applying packet marks requires elevated privileges.
+
+### Interpretation
+
+No packets were transmitted.
+
+### Recommended Next Action
+
+Execute with appropriate privileges:
+
+```bash
+sudo ping -m 100 10.10.0.170
+```
+
+---
+
+## Failure Example 2 — Invalid Packet Mark
+
+### Command
+
+```bash
+ping -m abc 10.10.0.170
+```
+
+### Representative Output
+
+```text
+ping: invalid argument: 'abc'
+```
+
+### Cause
+
+Packet marks must be numeric.
+
+### Interpretation
+
+The failure occurred during argument validation.
+
+No evidence regarding the destination was obtained.
+
+---
+
+# Summary
+
+Failures involving the network and protocol parameters generally fall into four categories:
+
+| Failure Category | Representative Examples | Evidence Value |
+|------------------|-------------------------|----------------|
+| Protocol mismatch | IPv4 forced for IPv6 address; IPv6 forced for IPv4 address | Indicates incorrect protocol selection only |
+| Interface and routing | Invalid interface; network unreachable | Indicates local network configuration or routing problems |
+| Parameter validation | Invalid TTL, QoS, PMTU strategy, packet mark | Indicates local command construction error |
+| Privilege restrictions | Packet marking without sufficient privileges | Indicates operating-system permissions, not target behaviour |
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these failures should be interpreted as **local execution or configuration issues unless corroborating evidence demonstrates otherwise**. The Recon Agent should avoid attributing such failures to the target host, and the Recon Critic should require additional evidence before approving any conclusions regarding host state or network security.

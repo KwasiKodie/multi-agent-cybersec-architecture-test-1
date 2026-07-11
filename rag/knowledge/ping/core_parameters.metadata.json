@@ -1,0 +1,130 @@
+{
+  "document_id": "PING-PARAM-CORE-001",
+  "title": "Core Reconnaissance Parameters",
+  "filename": "core_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Tool Parameter",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Core Reconnaissance Parameters",
+  "section": "Parameters",
+  "covered_parameters": [
+    "-c",
+    "-i",
+    "-W",
+    "-w",
+    "-s",
+    "-D"
+  ],
+  "covered_topics": [
+    "Syntax",
+    "Purpose",
+    "Accepted Argument Types",
+    "Default Behaviour",
+    "Parameter Rationale",
+    "Protocol Behaviour",
+    "Reconnaissance Impact",
+    "Evidence Produced",
+    "Output Interpretation",
+    "Governance Considerations",
+    "Common Mistakes"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-SYNTAX-001",
+    "PING-SUCCESS-CORE-001",
+    "PING-FAILURE-CORE-001",
+    "PING-INTERPRET-CORE-001",
+    "PING-EVIDENCE-CORE-001",
+    "PING-TAXONOMY-CORE-001",
+    "PING-BP-CORE-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "GENERATES",
+    "INTERPRETED_BY",
+    "CLASSIFIED_BY",
+    "GOVERNED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 4443",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "core parameters",
+    "packet count",
+    "interval",
+    "reply timeout",
+    "deadline",
+    "packet size",
+    "timestamp",
+    "reconnaissance",
+    "tool parameters",
+    "evidence",
+    "governance",
+    "autonomous agent",
+    "parameter semantics",
+    "scientific experimentation"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-param-core-001",
+    "chunking_strategy": "semantic_parameter",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "ParameterGroup",
+    "parent_node": "PING-SYNTAX-001",
+    "child_nodes": [
+      "PING-PARAM-C-001",
+      "PING-PARAM-I-001",
+      "PING-PARAM-WTIMEOUT-001",
+      "PING-PARAM-DEADLINE-001",
+      "PING-PARAM-SIZE-001",
+      "PING-PARAM-TIMESTAMP-001"
+    ],
+    "related_tools": [
+      "ping"
+    ]
+  },
+  "provenance": {
+    "source_file": "core_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_command_generation": true,
+    "supports_parameter_validation": true
+  }
+}

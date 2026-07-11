@@ -1,0 +1,399 @@
+# 7.3 Output Interpretation — Packet Construction Parameters
+
+This section describes how the outputs generated when using the **packet construction parameters** (`-p`, `-l`, `-A`, `-B`, `-R`, `-T`, and `-F`) should be interpreted within the Governance-Aware Meta-Cognitive Multi-Agent Framework. These parameters primarily influence **packet contents**, **packet transmission behaviour**, and **optional IP header fields**. Consequently, they provide supporting evidence regarding communication behaviour rather than direct evidence of host compromise or network security posture.
+
+---
+
+# 7.3.1 Parameter: `-p` (Payload Pattern)
+
+## Example Output
+
+```text
+PATTERN: 0xff
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.61 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| PATTERN | Payload pattern transmitted | High | High |
+| Successful reply | Target accepted packet | High | High |
+| RTT | Response latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- ICMP Echo Requests containing the specified payload were transmitted.
+- The destination successfully returned Echo Replies.
+
+### Supported Conclusions
+
+- Communication succeeded using the selected payload pattern.
+
+### Unsupported Conclusions
+
+- The payload bypassed security controls.
+- Payload inspection is disabled.
+- The target is vulnerable to crafted packets.
+
+---
+
+## Recommended Follow-up Actions
+
+- Compare multiple payload patterns.
+- Capture packets using Wireshark to verify payload integrity.
+
+---
+
+# 7.3.2 Parameter: `-l` (Preload)
+
+## Example Output
+
+```text
+10 packets transmitted
+10 received
+0% packet loss
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Preload count | Initial burst transmitted | High | High |
+| Packet statistics | Delivery success | High | High |
+| RTT summary | Burst latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Initial burst transmission completed.
+- Responses were successfully received.
+
+### Supported Conclusions
+
+- The destination accepted the preload burst during testing.
+
+### Unsupported Conclusions
+
+- Network buffering capacity has been measured.
+- Long-term throughput characteristics are known.
+
+---
+
+## Recommended Follow-up Actions
+
+- Compare with standard transmission intervals.
+- Repeat measurements under controlled load.
+
+---
+
+# 7.3.3 Parameter: `-A` (Adaptive Ping)
+
+## Example Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+...
+
+icmp_seq=8 ttl=64 time=0.58 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Adaptive replies | Dynamic transmission intervals | Medium | Medium |
+| RTT | Measured latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Adaptive transmission completed successfully.
+- Replies were continuously received.
+
+### Supported Conclusions
+
+- Adaptive timing functioned correctly.
+
+### Unsupported Conclusions
+
+- Adaptive mode improves measurement accuracy.
+- Congestion avoidance mechanisms have been identified.
+
+---
+
+## Recommended Follow-up Actions
+
+- Compare with fixed interval measurements.
+- Analyse RTT variance across repeated experiments.
+
+---
+
+# 7.3.4 Parameter: `-B` (Preserve Source Address)
+
+## Example Output
+
+```text
+PING 10.10.0.170 from 10.10.0.20
+
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Source address | Address selected for transmission | High | High |
+| RTT | Measured latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Packets originated from the configured source address.
+- Communication succeeded.
+
+### Supported Conclusions
+
+- Source-address preservation functioned during execution.
+
+### Unsupported Conclusions
+
+- Routing policy remained unchanged throughout the network.
+- Remote systems observed the selected source interface.
+
+---
+
+## Recommended Follow-up Actions
+
+- Verify routing using packet capture.
+- Correlate with interface configuration.
+
+---
+
+# 7.3.5 Parameter: `-R` (Record Route)
+
+## Example Output
+
+```text
+RR:
+
+10.10.0.1
+10.10.0.170
+```
+
+or
+
+```text
+RR:
+```
+
+(no entries)
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Recorded routers | Participating routers inserted addresses | Medium | Medium |
+| Empty RR | Record Route not supported or ignored | Low | Medium |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Route information was or was not recorded.
+
+### Supported Conclusions
+
+- Participating routers processed the Record Route option.
+
+### Unsupported Conclusions
+
+- Complete network topology has been discovered.
+- Missing route entries indicate packet filtering.
+
+---
+
+## Recommended Follow-up Actions
+
+- Validate using traceroute.
+- Compare with routing-table evidence.
+
+---
+
+# 7.3.6 Parameter: `-T` (Timestamp Option)
+
+## Example Output
+
+```text
+TS:
+
+1739272601
+1739272602
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Timestamp values | Router timestamps | Medium | Medium |
+| Successful reply | Packet delivery | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- Timestamp information was returned.
+
+### Supported Conclusions
+
+- At least one participating device processed the timestamp option.
+
+### Unsupported Conclusions
+
+- Device clocks are synchronised.
+- Timestamp accuracy has been verified.
+- Network delay equals timestamp differences.
+
+---
+
+## Recommended Follow-up Actions
+
+- Compare timestamps across repeated executions.
+- Correlate with packet captures.
+
+---
+
+# 7.3.7 Parameter: `-F` (IPv6 Flow Label)
+
+## Example Output
+
+```text
+PING 2001:db8::170
+
+64 bytes from 2001:db8::170:
+icmp_seq=1 ttl=64 time=0.72 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Flow Label | IPv6 Flow Label requested | Medium | Medium |
+| Successful reply | Packet delivery | High | High |
+| RTT | IPv6 latency | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+### Supported Observations
+
+- ICMPv6 communication succeeded using the configured Flow Label.
+
+### Supported Conclusions
+
+- The local networking stack transmitted packets with the requested Flow Label.
+
+### Unsupported Conclusions
+
+- Routers used the Flow Label for forwarding decisions.
+- QoS behaviour has been verified.
+- Traffic engineering policies are known.
+
+---
+
+## Recommended Follow-up Actions
+
+- Capture packets to verify Flow Label preservation.
+- Compare behaviour using different Flow Labels.
+
+---
+
+# Interpretation Principles for Autonomous Agents
+
+When interpreting packet construction parameters, the Recon Agent shall adhere to the following principles.
+
+### 1. Separate packet construction from network behaviour.
+
+Successful packet construction demonstrates only that the packet was generated and transmitted according to the specified configuration. It does **not** establish how intermediate devices processed the packet.
+
+---
+
+### 2. Optional protocol features require corroboration.
+
+Options such as Record Route (`-R`) and Timestamp (`-T`) are optional IP features. Modern routers frequently ignore them. Their absence should not be interpreted as evidence of filtering, routing failure, or host malfunction.
+
+---
+
+### 3. Distinguish local configuration from remote observations.
+
+Parameters including `-A`, `-B`, and `-F` primarily influence local transmission behaviour. Successful execution confirms local configuration but does not demonstrate remote processing of these options.
+
+---
+
+### 4. Avoid unsupported protocol inferences.
+
+Packet construction parameters shall **not** be used independently to infer:
+
+- operating-system identity;
+- firewall configuration;
+- intrusion detection systems;
+- network security controls;
+- application behaviour.
+
+Such conclusions require corroborating evidence from additional reconnaissance activities.
+
+---
+
+### 5. Preserve evidence provenance.
+
+Every interpretation shall reference:
+
+- executed command;
+- MCP execution identifier;
+- retrieved RAG knowledge object(s);
+- terminal output;
+- Evidence Repository identifier;
+- associated reasoning trace.
+
+---
+
+# Summary
+
+The packet construction parameters provide **high-confidence evidence regarding packet generation and successful transmission**, but only **moderate or low confidence regarding downstream network processing**. Most configurable packet attributes (payload patterns, Flow Labels, Record Route, Timestamp options, adaptive transmission, and source-address preservation) are subject to operating-system behaviour, router implementation, and network policy. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, these outputs should therefore be interpreted as **supporting diagnostic evidence** and validated through additional measurements before influencing autonomous decision-making or subsequent reconnaissance planning.

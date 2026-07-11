@@ -1,0 +1,160 @@
+{
+  "document_id": "PING-OVERVIEW-001",
+  "title": "Tool Overview",
+  "filename": "ping_overview.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Tool Overview",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "section": "Tool Overview",
+  "covered_topics": [
+    "Purpose",
+    "Primary Capabilities",
+    "Supported Protocols",
+    "Role Within Authorised Reconnaissance",
+    "Supported Platforms",
+    "Typical Inputs",
+    "Typical Outputs",
+    "Limitations",
+    "Relationship to PTES",
+    "Relationship to NIST SP 800-115",
+    "Role Within the Autonomous Reconnaissance Framework",
+    "Authoritative References"
+  ],
+  "supported_protocols": [
+    "IPv4",
+    "IPv6",
+    "ICMP",
+    "ICMPv6"
+  ],
+  "unsupported_protocols": [
+    "TCP",
+    "UDP",
+    "HTTP",
+    "HTTPS",
+    "SSH"
+  ],
+  "supported_platforms": [
+    "Linux",
+    "BSD",
+    "macOS",
+    "Windows"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-GOV-001",
+    "PING-SYNTAX-001",
+    "PING-PARAM-CORE-001",
+    "PING-PARAM-NET-001",
+    "PING-PARAM-PACKET-001",
+    "PING-PARAM-OUTPUT-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "INTRODUCES",
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "REFERENCES",
+    "PRECEDES"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 4443",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "tool overview",
+    "icmp",
+    "icmpv6",
+    "ipv4",
+    "ipv6",
+    "host discovery",
+    "reachability",
+    "latency",
+    "packet loss",
+    "network diagnostics",
+    "reconnaissance",
+    "ptes",
+    "nist sp 800-115",
+    "limitations",
+    "authorised reconnaissance",
+    "governance",
+    "recon agent",
+    "recon critic",
+    "evidence generation",
+    "autonomous penetration testing",
+    "ground truth"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-overview-001",
+    "chunking_strategy": "semantic_section",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "ToolOverview",
+    "parent_node": null,
+    "child_nodes": [
+      "PING-GOV-001",
+      "PING-SYNTAX-001",
+      "PING-PARAM-CORE-001",
+      "PING-PARAM-NET-001",
+      "PING-PARAM-PACKET-001",
+      "PING-PARAM-OUTPUT-001"
+    ],
+    "related_tools": [
+      "ping",
+      "curl",
+      "nmap",
+      "gobuster"
+    ],
+    "knowledge_relationships": [
+      "Capability",
+      "Protocol",
+      "Platform",
+      "Input",
+      "Output",
+      "Limitation",
+      "MethodologyMapping",
+      "EvidenceGeneration"
+    ]
+  },
+  "provenance": {
+    "source_file": "ping_overview.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": false,
+    "contains_normative_guidance": true,
+    "supports_tool_selection": true,
+    "supports_agent_planning": true,
+    "supports_methodology_mapping": true,
+    "supports_evidence_generation": true,
+    "supports_traceability": true
+  }
+}

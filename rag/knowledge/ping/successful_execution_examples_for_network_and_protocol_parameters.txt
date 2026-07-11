@@ -1,0 +1,347 @@
+# 5.2 Successful Execution Examples — Network and Protocol Parameters
+
+This section documents representative successful executions of the **network and protocol parameters** (`-4`, `-6`, `-I`, `-t`, `-Q`, `-M`, and `-m`) using the Linux **iputils** implementation of `ping`. These examples illustrate the intended use of each parameter within a controlled laboratory penetration-testing environment. The emphasis is on evidence collection and interpretation rather than network optimisation.
+
+---
+
+# 5.2.1 Parameter: `-4` (Force IPv4)
+
+## Example 1 — IPv4 Connectivity Verification
+
+### Objective
+
+Verify connectivity using the IPv4 protocol in a dual-stack environment.
+
+### Command
+
+```bash
+ping -4 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170) 56(84) bytes of data.
+64 bytes from 10.10.0.170: icmp_seq=1 ttl=64 time=0.58 ms
+64 bytes from 10.10.0.170: icmp_seq=2 ttl=64 time=0.60 ms
+64 bytes from 10.10.0.170: icmp_seq=3 ttl=64 time=0.57 ms
+64 bytes from 10.10.0.170: icmp_seq=4 ttl=64 time=0.59 ms
+
+--- ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss
+```
+
+### Evidence Collected
+
+- IPv4 destination
+- IPv4 RTT
+- Packet-loss statistics
+- IPv4 communication path
+
+### Supported Conclusions
+
+- IPv4 connectivity exists.
+- The destination responds to IPv4 ICMP Echo Requests.
+
+### Unsupported Conclusions
+
+- IPv6 connectivity exists.
+- Dual-stack configuration is correctly implemented.
+
+---
+
+# 5.2.2 Parameter: `-6` (Force IPv6)
+
+## Example 1 — IPv6 Connectivity Verification
+
+### Objective
+
+Verify communication using IPv6.
+
+### Command
+
+```bash
+ping -6 -c 4 2001:db8::170
+```
+
+### Representative Output
+
+```text
+PING 2001:db8::170(2001:db8::170) 56 data bytes
+64 bytes from 2001:db8::170:
+icmp_seq=1 ttl=64 time=0.71 ms
+
+64 bytes from 2001:db8::170:
+icmp_seq=2 ttl=64 time=0.70 ms
+
+64 bytes from 2001:db8::170:
+icmp_seq=3 ttl=64 time=0.69 ms
+
+64 bytes from 2001:db8::170:
+icmp_seq=4 ttl=64 time=0.72 ms
+```
+
+### Evidence Collected
+
+- IPv6 reachability
+- ICMPv6 RTT
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- IPv6 communication succeeded.
+
+### Unsupported Conclusions
+
+- IPv4 communication is operational.
+- Routing policy is identical to IPv4.
+
+---
+
+# 5.2.3 Parameter: `-I` (Network Interface)
+
+## Example 1 — Interface Selection
+
+### Objective
+
+Verify connectivity through a specific interface.
+
+### Command
+
+```bash
+ping -I eth0 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 from 10.10.0.20 eth0:
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.59 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.61 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.58 ms
+```
+
+### Evidence Collected
+
+- Selected interface
+- Source address
+- RTT measurements
+- Interface-specific connectivity
+
+### Supported Conclusions
+
+- Communication occurred through the specified interface.
+
+### Unsupported Conclusions
+
+- Other interfaces are disconnected.
+- Routing policy is fully understood.
+
+---
+
+# 5.2.4 Parameter: `-t` (TTL)
+
+## Example 1 — Controlled TTL
+
+### Objective
+
+Transmit packets with a specified Time-To-Live.
+
+### Command
+
+```bash
+ping -t 64 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.59 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.61 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.58 ms
+```
+
+### Evidence Collected
+
+- Configured TTL
+- RTT
+- Packet delivery
+
+### Supported Conclusions
+
+- Packets were transmitted using the specified TTL.
+
+### Unsupported Conclusions
+
+- Hop count is known.
+- Operating system fingerprint has been identified.
+
+---
+
+# 5.2.5 Parameter: `-Q` (QoS / DSCP)
+
+## Example 1 — QoS Testing
+
+### Objective
+
+Transmit ICMP packets with a specific DSCP value.
+
+### Command
+
+```bash
+ping -Q 0x10 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.62 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.63 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.61 ms
+```
+
+### Evidence Collected
+
+- DSCP value used
+- RTT measurements
+- Packet-loss statistics
+
+### Supported Conclusions
+
+- Packets were transmitted using the requested QoS marking.
+
+### Unsupported Conclusions
+
+- Network devices honoured the QoS marking.
+- Traffic received priority treatment.
+
+---
+
+# 5.2.6 Parameter: `-M` (Path MTU Discovery)
+
+## Example 1 — Path MTU Discovery
+
+### Objective
+
+Investigate Path MTU behaviour.
+
+### Command
+
+```bash
+ping -M do -s 1472 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170 (10.10.0.170)
+1472 data bytes
+
+1480 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.82 ms
+
+1480 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.80 ms
+
+1480 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.81 ms
+
+1480 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.83 ms
+```
+
+### Evidence Collected
+
+- Packet size
+- PMTU behaviour
+- Successful transmission
+- RTT statistics
+
+### Supported Conclusions
+
+- The selected payload size was transmitted successfully without fragmentation under the observed conditions.
+
+### Unsupported Conclusions
+
+- The end-to-end MTU has been completely characterised.
+- Future transmissions will behave identically.
+
+---
+
+# 5.2.7 Parameter: `-m` (Packet Mark)
+
+## Example 1 — Policy Routing Experiment
+
+### Objective
+
+Transmit packets using a Linux packet mark.
+
+### Command
+
+```bash
+sudo ping -m 100 -c 4 10.10.0.170
+```
+
+### Representative Output
+
+```text
+PING 10.10.0.170
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.59 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=2 ttl=64 time=0.61 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.60 ms
+
+64 bytes from 10.10.0.170:
+icmp_seq=4 ttl=64 time=0.59 ms
+```
+
+### Evidence Collected
+
+- Packet mark
+- RTT
+- Packet delivery
+- Successful execution
+
+### Supported Conclusions
+
+- Packets were transmitted using the specified Linux packet mark.
+
+### Unsupported Conclusions
+
+- Remote hosts observed the packet mark.
+- Firewall rules were matched.
+- Policy routing operated as expected without corroborating evidence.
+
+---
+
+## Summary
+
+These examples demonstrate that the **network and protocol parameters** primarily influence packet routing, protocol selection, or transmission characteristics rather than host discovery itself. Their outputs provide supporting evidence regarding the communication path, protocol behaviour, and network configuration. Within the autonomous framework, the Recon Agent should use these parameters only when justified by the experimental objective, and the Recon Critic should reject any conclusions extending beyond the evidence directly provided by the command output.

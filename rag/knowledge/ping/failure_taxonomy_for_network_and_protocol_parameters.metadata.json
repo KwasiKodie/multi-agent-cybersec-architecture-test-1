@@ -1,0 +1,163 @@
+{
+  "document_id": "PING-TAXONOMY-NET-001",
+  "title": "Failure Taxonomy for Network and Protocol Parameters",
+  "filename": "failure_taxonomy_for_network_and_protocol_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Failure Taxonomy",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Network and Protocol Parameters",
+  "section": "Failure Taxonomy",
+  "covered_parameters": [
+    "-4",
+    "-6",
+    "-I",
+    "-t",
+    "-Q",
+    "-M",
+    "-m"
+  ],
+  "covered_failure_categories": [
+    "Protocol Version Mismatch",
+    "Interface Configuration Failure",
+    "Routing Failure",
+    "TTL Expiration",
+    "Invalid QoS Configuration",
+    "Path MTU Discovery Failure",
+    "Packet Mark Configuration Failure",
+    "Optional IP Feature Unsupported"
+  ],
+  "covered_topics": [
+    "Failure Classification",
+    "Observable Symptoms",
+    "Typical Causes",
+    "Applicable Parameters",
+    "Evidence Produced",
+    "Confidence Assessment",
+    "Recommended Actions",
+    "Failure Classification Matrix",
+    "Failure Interpretation Principles",
+    "Protocol-Level Reasoning",
+    "Evidence-Based Decision Making",
+    "Critic Validation"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-PARAM-NET-001",
+    "PING-FAILURE-NET-001",
+    "PING-INTERPRET-NET-001",
+    "PING-EVIDENCE-NET-001",
+    "PING-BP-NET-001",
+    "PING-GOV-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "CLASSIFIES",
+    "INTERPRETS",
+    "SUPPORTS",
+    "VALIDATES",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 0.99,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 791",
+    "RFC 8200",
+    "RFC 1812",
+    "RFC 2474",
+    "RFC 1191",
+    "RFC 8201",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "failure taxonomy",
+    "protocol version mismatch",
+    "ipv4",
+    "ipv6",
+    "interface configuration",
+    "routing failure",
+    "ttl expiration",
+    "qos",
+    "dscp",
+    "path mtu discovery",
+    "packet marking",
+    "protocol semantics",
+    "confidence assessment",
+    "evidence",
+    "critic reasoning",
+    "adaptive retrieval",
+    "governance",
+    "knowledge graph",
+    "autonomous agent"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-taxonomy-net-001",
+    "chunking_strategy": "semantic_failure_category",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "FailureTaxonomy",
+    "parent_node": "PING-PARAM-NET-001",
+    "child_nodes": [
+      "PING-TAXONOMY-PROTOCOL-001",
+      "PING-TAXONOMY-INTERFACE-001",
+      "PING-TAXONOMY-ROUTING-001",
+      "PING-TAXONOMY-TTL-001",
+      "PING-TAXONOMY-QOS-001",
+      "PING-TAXONOMY-PMTU-001",
+      "PING-TAXONOMY-PACKETMARK-001",
+      "PING-TAXONOMY-OPTIONALFEATURE-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "failure_relationships": [
+      "FailureCategory",
+      "ObservableSymptom",
+      "ApplicableParameter",
+      "ProbableCause",
+      "EvidenceObject",
+      "ConfidenceLevel",
+      "RecommendedAction",
+      "ReasoningTrace",
+      "CriticAssessment"
+    ]
+  },
+  "provenance": {
+    "source_file": "failure_taxonomy_for_network_and_protocol_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_failure_taxonomy": true,
+    "supports_failure_classification": true,
+    "supports_critic_reasoning": true,
+    "supports_adaptive_retrieval": true,
+    "supports_evidence_validation": true,
+    "supports_traceability": true
+  }
+}

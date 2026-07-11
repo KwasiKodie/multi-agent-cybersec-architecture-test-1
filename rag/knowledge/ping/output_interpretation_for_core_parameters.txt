@@ -1,0 +1,338 @@
+# 7. Output Interpretation — Core Reconnaissance Parameters
+
+This section explains how the output generated when using the **core reconnaissance parameters** (`-c`, `-i`, `-W`, `-w`, `-s`, and `-D`) should be interpreted within the Governance-Aware Meta-Cognitive Multi-Agent Framework. Interpretation is limited to conclusions directly supported by the observed evidence. Where uncertainty exists, the Recon Agent shall explicitly report the uncertainty, and the Recon Critic shall request additional evidence before approving further reasoning.
+
+---
+
+# 7.1 Parameter: `-c` (Packet Count)
+
+## Example Output
+
+```text
+4 packets transmitted, 4 received, 0% packet loss
+round-trip min/avg/max/mdev =
+0.58/0.60/0.63/0.02 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| 4 packets transmitted | Four ICMP Echo Requests were sent | High | High |
+| 4 received | Four Echo Replies were received | High | High |
+| 0% packet loss | No packets were lost during the observation | High | High |
+| min RTT | Fastest observed response | Medium | High |
+| avg RTT | Average network latency | Medium | High |
+| max RTT | Slowest observed response | Medium | High |
+| mdev | Latency variability | Medium | Medium |
+
+---
+
+## Evidence-Based Interpretation
+
+Supported observations
+
+- The destination responded throughout the observation period.
+- Communication was successful during testing.
+- No packet loss occurred.
+
+Supported conclusions
+
+- Network connectivity existed.
+- Subsequent reconnaissance is technically feasible.
+
+Unsupported conclusions
+
+- The host is secure.
+- The operating system has been identified.
+- Services are available.
+- Vulnerabilities exist.
+
+---
+
+## Recommended Follow-up Actions
+
+- Retrieve Target Profile knowledge.
+- Perform service enumeration.
+- Collect application-layer evidence.
+
+---
+
+# 7.2 Parameter: `-i` (Interval)
+
+## Example Output
+
+```text
+icmp_seq=1 ttl=64 time=0.61 ms
+
+icmp_seq=2 ttl=64 time=0.60 ms
+
+icmp_seq=3 ttl=64 time=0.62 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| icmp_seq | Packet sequence number | High | High |
+| RTT values | Response time for each packet | Medium | High |
+| Packet spacing | Controlled by the selected interval | Medium | High |
+
+---
+
+## Evidence-Based Interpretation
+
+Supported observations
+
+- Replies were received at the configured transmission interval.
+- Connectivity remained stable throughout the observation period.
+
+Supported conclusions
+
+- The network remained reachable over time.
+
+Unsupported conclusions
+
+- Lower intervals improve network quality.
+- Longer intervals reduce congestion.
+
+---
+
+## Recommended Follow-up Actions
+
+If intermittent loss is suspected:
+
+- repeat with additional samples;
+- compare RTT distributions;
+- corroborate using packet capture.
+
+---
+
+# 7.3 Parameter: `-W` (Reply Timeout)
+
+## Example Output
+
+```text
+Request timeout for icmp_seq 3
+```
+
+or
+
+```text
+64 bytes from 10.10.0.170:
+icmp_seq=3 ttl=64 time=0.61 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Request timeout | No reply received before timeout | Medium | Medium |
+| Reply received | Packet returned within timeout | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+Supported observations
+
+- A reply was or was not received within the configured timeout.
+
+Supported conclusions
+
+- Communication timing exceeded or satisfied the configured waiting period.
+
+Unsupported conclusions
+
+- Firewall is blocking ICMP.
+- Host is offline.
+- Network path has failed.
+
+---
+
+## Recommended Follow-up Actions
+
+- Repeat using a larger timeout.
+- Verify routing.
+- Use an additional reconnaissance tool.
+
+---
+
+# 7.4 Parameter: `-w` (Overall Deadline)
+
+## Example Output
+
+```text
+15 packets transmitted
+15 received
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Total packets | Number transmitted before deadline | High | High |
+| Execution termination | Deadline reached | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+Supported observations
+
+- Execution terminated at the configured deadline.
+
+Supported conclusions
+
+- Evidence was collected within a bounded observation period.
+
+Unsupported conclusions
+
+- Communication stopped because the host failed.
+- The host disconnected.
+
+---
+
+## Recommended Follow-up Actions
+
+- Increase the deadline if additional observations are required.
+- Compare multiple observation windows.
+
+---
+
+# 7.5 Parameter: `-s` (Packet Size)
+
+## Example Output
+
+```text
+1208 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.72 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| Payload size | Size of transmitted ICMP payload | High | High |
+| RTT | Response time | Medium | High |
+| Successful reply | Large packet delivered successfully | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+Supported observations
+
+- The specified payload size was successfully transmitted.
+- Communication remained successful.
+
+Supported conclusions
+
+- Large packets traversed the observed network path.
+
+Unsupported conclusions
+
+- MTU has been determined.
+- Fragmentation never occurred.
+- Jumbo frames are supported.
+
+---
+
+## Recommended Follow-up Actions
+
+- Corroborate using PMTU testing (`-M`).
+- Collect packet captures if fragmentation is suspected.
+
+---
+
+# 7.6 Parameter: `-D` (Timestamp Output)
+
+## Example Output
+
+```text
+[1739271501.284921]
+64 bytes from 10.10.0.170:
+icmp_seq=1 ttl=64 time=0.60 ms
+```
+
+---
+
+## Interpretation of Output Fields
+
+| Output Field | Meaning | Evidence Value | Confidence |
+|--------------|---------|----------------|------------|
+| UNIX timestamp | Local time when reply was processed | High | High |
+| RTT | Network latency | Medium | High |
+| Packet sequence | Observation order | High | High |
+
+---
+
+## Evidence-Based Interpretation
+
+Supported observations
+
+- Replies can be correlated with local execution time.
+- Event ordering can be reconstructed.
+
+Supported conclusions
+
+- Packet timing can be matched with:
+  - MCP execution logs;
+  - packet captures;
+  - framework reasoning traces;
+  - operating-system logs.
+
+Unsupported conclusions
+
+- Remote timestamps were measured.
+- Remote clocks are synchronised.
+- Network latency equals timestamp differences.
+
+---
+
+## Recommended Follow-up Actions
+
+- Link timestamps to:
+  - Evidence Repository;
+  - Execution History;
+  - Behaviour Trace;
+  - Decision Trace.
+
+---
+
+# Interpretation Principles for Autonomous Agents
+
+The Recon Agent shall interpret `ping` output according to the following principles:
+
+1. **Differentiate observations from conclusions.**
+   - Observations originate directly from command output.
+   - Conclusions require reasoning supported by evidence.
+
+2. **Do not infer unsupported properties.**
+   - Reachability does not imply service availability.
+   - RTT does not imply performance guarantees.
+   - TTL does not identify the operating system.
+   - Packet loss does not identify the root cause.
+
+3. **Quantify uncertainty.**
+   - Missing replies indicate uncertainty rather than failure.
+   - Single observations require corroboration before influencing planning.
+
+4. **Link every interpretation to evidence.**
+   - Every conclusion shall reference the exact command output, execution record, and retrieved knowledge object used to justify it.
+
+---
+
+## Summary
+
+The core reconnaissance parameters provide **high-confidence evidence of network communication behaviour** but only **moderate confidence for higher-level inferences**. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, the Recon Agent shall treat these outputs as **observational evidence**, while the Recon Critic shall ensure that any derived conclusions remain proportionate to the evidence collected and request additional retrieval or tool execution whenever evidential sufficiency has not been achieved.

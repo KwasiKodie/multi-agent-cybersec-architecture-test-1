@@ -1,0 +1,296 @@
+# 10.4 Best Practices — Output and Diagnostic Parameters
+
+This section summarises authoritative recommendations for the effective, reproducible, and governance-compliant use of the **output and diagnostic parameters** (`-a`, `-v`, `-q`, `-n`, `-U`, `-O`, and `-f`) of the Linux **iputils** implementation of `ping`. These recommendations are derived from the **iputils** documentation, **RFC 792**, **RFC 1122**, **RFC 1812**, **PTES**, **NIST SP 800-115**, and established network measurement principles.
+
+---
+
+# 10.4.1 General Best Practices
+
+## 1. Select the Appropriate Output Mode
+
+Choose the output mode that best supports the experimental objective.
+
+Examples:
+
+- detailed troubleshooting
+- statistical analysis
+- automated parsing
+- evidence collection
+
+**Rationale**
+
+Different output modes provide different levels of observational detail.
+
+---
+
+## 2. Preserve Raw Terminal Output
+
+Always archive:
+
+- complete command output
+- execution timestamps
+- exit status
+- command arguments
+
+Never retain only manually interpreted observations.
+
+**Rationale**
+
+Raw output supports independent verification, auditing, and reproducibility.
+
+---
+
+## 3. Use Diagnostic Features Only When Required
+
+Diagnostic options should support clearly defined objectives.
+
+Examples include:
+
+- troubleshooting execution
+- analysing latency
+- identifying delayed replies
+- validating experimental behaviour
+
+Avoid enabling unnecessary diagnostic features.
+
+---
+
+## 4. Distinguish Presentation from Network Behaviour
+
+Recognise that parameters affecting presentation do **not** modify ICMP communication.
+
+Examples:
+
+- `-a`
+- `-v`
+- `-q`
+- `-n`
+
+These parameters influence evidence presentation rather than network behaviour.
+
+---
+
+## 5. Interpret High-Rate Measurements Conservatively
+
+Measurements collected during flood mode should not be treated as representative of normal network conditions.
+
+Corroborate observations using:
+
+- repeated executions
+- packet captures
+- interface statistics
+- host resource monitoring
+
+---
+
+# 10.4.2 Parameter-Specific Best Practices
+
+---
+
+## Parameter: `-a` (Audible Notification)
+
+### Best Practices
+
+- Use only during interactive execution.
+- Disable during automated experimentation.
+- Do not consider audible notifications as evidence.
+
+Recommended:
+
+```bash
+ping -a -c 4 target
+```
+
+Avoid relying on terminal-specific behaviour.
+
+---
+
+## Parameter: `-v` (Verbose Output)
+
+### Best Practices
+
+- Enable verbose mode when diagnosing execution behaviour.
+- Archive all additional diagnostic output.
+- Disable verbose mode during routine automated testing unless required.
+
+Recommended:
+
+```bash
+ping -v -c 4 target
+```
+
+---
+
+## Parameter: `-q` (Quiet Output)
+
+### Best Practices
+
+- Use quiet mode for repeated benchmark experiments.
+- Ensure summary statistics satisfy evidence requirements.
+- Avoid quiet mode when packet-level observations are required.
+
+Recommended:
+
+```bash
+ping -q -c 20 target
+```
+
+---
+
+## Parameter: `-n` (Numeric Output)
+
+### Best Practices
+
+- Prefer numeric output during scientific experimentation.
+- Eliminate unnecessary reverse DNS lookups.
+- Record both hostname (if applicable) and resolved IP address separately.
+
+Recommended:
+
+```bash
+ping -n -c 4 target
+```
+
+---
+
+## Parameter: `-U` (User-to-User Latency)
+
+### Best Practices
+
+- Use only when application-observed latency is the experimental objective.
+- Compare results with standard RTT measurements.
+- Document the measurement methodology.
+
+Recommended:
+
+```bash
+ping -U -c 4 target
+```
+
+Avoid interpreting user-to-user latency as pure network delay.
+
+---
+
+## Parameter: `-O` (Outstanding Replies)
+
+### Best Practices
+
+- Enable when investigating intermittent communication delays.
+- Correlate delayed replies with packet captures.
+- Repeat observations before drawing conclusions.
+
+Recommended:
+
+```bash
+ping -O -c 20 target
+```
+
+Treat isolated delayed replies as observations rather than evidence of network faults.
+
+---
+
+## Parameter: `-f` (Flood Mode)
+
+### Best Practices
+
+- Execute flood mode only in authorised laboratory environments.
+- Obtain governance approval before execution.
+- Monitor CPU utilisation, interface statistics, and packet loss.
+- Limit execution duration.
+
+Recommended:
+
+```bash
+sudo ping -f -c 5000 target
+```
+
+Avoid flood mode on production or third-party systems.
+
+---
+
+# 10.4.3 Autonomous Agent Best Practices
+
+Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, the Recon Agent should:
+
+## Retrieve Diagnostic Guidance Before Execution
+
+Retrieve relevant diagnostic guidance from the RAG knowledge base before selecting output parameters.
+
+---
+
+## Justify Every Diagnostic Parameter
+
+Each diagnostic option shall have a documented purpose.
+
+Example:
+
+```text
+Parameter:
+-v
+
+Objective:
+Collect detailed execution diagnostics for troubleshooting.
+```
+
+---
+
+## Preserve Complete Provenance
+
+Every execution shall reference:
+
+- MCP execution identifier;
+- selected output mode;
+- retrieved knowledge objects;
+- reasoning trace;
+- decision identifier;
+- evidence identifier;
+- critic assessment.
+
+---
+
+## Separate Diagnostics from Conclusions
+
+Diagnostic observations should support reasoning but should not independently determine target behaviour or security posture.
+
+---
+
+## Restrict High-Impact Modes
+
+Flood mode shall be executed only when:
+
+- authorised by governance policy;
+- justified by the experimental objective;
+- resource usage is monitored.
+
+---
+
+# 10.4.4 Recon Critic Best Practices
+
+The Recon Critic should verify that:
+
+- the selected output mode matches the experimental objective;
+- diagnostic parameters are justified;
+- presentation features are not interpreted as network evidence;
+- flood-mode execution complies with governance policy;
+- conclusions are supported by observational evidence;
+- additional retrieval is requested whenever diagnostic evidence is insufficient.
+
+---
+
+# 10.4.5 Experimental Best Practices
+
+For scientifically reproducible experiments:
+
+- use identical output modes across repeated trials;
+- archive complete terminal output;
+- collect packet captures for latency investigations;
+- record CPU utilisation and interface statistics during flood-mode experiments;
+- synchronise system clocks before timestamp-based analyses;
+- document the operating system, kernel version, and `iputils` version;
+- execute repeated trials under consistent laboratory conditions.
+
+---
+
+# Summary
+
+The output and diagnostic parameters should be used to produce **high-quality, reproducible observational evidence while enhancing traceability, diagnostics, and experimental repeatability**. Best practice requires selecting output modes appropriate to the experimental objective, preserving complete raw evidence, distinguishing presentation features from network behaviour, and exercising particular caution when using specialised modes such as **User-to-User Latency**, **Outstanding Replies**, and **Flood Mode**. Within the Governance-Aware Meta-Cognitive Multi-Agent Framework, adherence to these practices ensures diagnostic evidence remains scientifically rigorous, governance-compliant, and suitable for transparent, evidence-based autonomous decision-making.

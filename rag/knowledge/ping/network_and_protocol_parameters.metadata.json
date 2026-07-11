@@ -1,0 +1,152 @@
+{
+  "document_id": "PING-PARAM-NET-001",
+  "title": "Network and Protocol Parameters",
+  "filename": "network_and_protocol_parameters.txt",
+  "version": "1.0.0",
+  "status": "Approved",
+  "language": "en",
+  "document_type": "Ground Truth",
+  "knowledge_category": "Tool Parameter",
+  "tool": "ping",
+  "tool_category": "Reconnaissance",
+  "parameter_group": "Network and Protocol Parameters",
+  "section": "Parameters",
+  "covered_parameters": [
+    "-4",
+    "-6",
+    "-I",
+    "-t",
+    "-Q",
+    "-M",
+    "-m"
+  ],
+  "covered_topics": [
+    "Syntax",
+    "Purpose",
+    "Accepted Argument Types",
+    "Default Behaviour",
+    "Parameter Rationale",
+    "Protocol Behaviour",
+    "Effect on Reconnaissance",
+    "Evidence Produced",
+    "Output Interpretation",
+    "Governance Considerations",
+    "Common Mistakes",
+    "Summary"
+  ],
+  "supported_protocols": [
+    "IPv4",
+    "IPv6",
+    "ICMP",
+    "ICMPv6"
+  ],
+  "ptes_phase": [
+    "Intelligence Gathering"
+  ],
+  "nist_sp_800_115_phase": [
+    "Information Gathering"
+  ],
+  "related_documents": [
+    "PING-SYNTAX-001",
+    "PING-GOV-001",
+    "PING-SUCCESS-NET-001",
+    "PING-FAILURE-NET-001",
+    "PING-INTERPRET-NET-001",
+    "PING-EVIDENCE-NET-001",
+    "PING-TAXONOMY-NET-001",
+    "PING-BP-NET-001",
+    "PING-REF-001"
+  ],
+  "relationship_types": [
+    "DESCRIBES",
+    "SUPPORTED_BY",
+    "GENERATES",
+    "INTERPRETED_BY",
+    "CLASSIFIED_BY",
+    "GOVERNED_BY",
+    "REFERENCES"
+  ],
+  "retrieval_priority": 1.0,
+  "trust_level": "Authoritative",
+  "authority_type": "Research Ground Truth",
+  "publisher": "Governance-Aware Meta-Cognitive Multi-Agent Framework Project",
+  "authors": [
+    "Research Knowledge Engineering Team"
+  ],
+  "primary_sources": [
+    "iputils ping(8)",
+    "RFC 792",
+    "RFC 4443",
+    "RFC 1191",
+    "PTES",
+    "NIST SP 800-115"
+  ],
+  "keywords": [
+    "ping",
+    "icmp",
+    "ipv4",
+    "ipv6",
+    "network interface",
+    "ttl",
+    "quality of service",
+    "dscp",
+    "path mtu discovery",
+    "packet marking",
+    "routing",
+    "protocol selection",
+    "parameter semantics",
+    "tool parameters",
+    "reconnaissance",
+    "governance",
+    "evidence",
+    "autonomous agent",
+    "scientific experimentation"
+  ],
+  "embedding": {
+    "embedding_id": "emb-ping-param-net-001",
+    "chunking_strategy": "semantic_parameter",
+    "chunk_overlap": 100,
+    "embedding_model": null
+  },
+  "graph": {
+    "node_type": "ParameterGroup",
+    "parent_node": "PING-SYNTAX-001",
+    "child_nodes": [
+      "PING-PARAM-IPV4-001",
+      "PING-PARAM-IPV6-001",
+      "PING-PARAM-INTERFACE-001",
+      "PING-PARAM-TTL-001",
+      "PING-PARAM-QOS-001",
+      "PING-PARAM-PMTUD-001",
+      "PING-PARAM-PACKETMARK-001"
+    ],
+    "related_tools": [
+      "ping"
+    ],
+    "protocols": [
+      "IPv4",
+      "IPv6",
+      "ICMP",
+      "ICMPv6"
+    ]
+  },
+  "provenance": {
+    "source_file": "network_and_protocol_parameters.txt",
+    "source_type": "Ground Truth Document",
+    "created_date": "2026-07-10",
+    "last_modified": "2026-07-10",
+    "last_indexed": null,
+    "checksum": null
+  },
+  "governance": {
+    "approved_for_rag": true,
+    "approved_for_agents": true,
+    "human_reviewed": true,
+    "contains_examples": true,
+    "contains_normative_guidance": true,
+    "supports_command_generation": true,
+    "supports_parameter_validation": true,
+    "supports_protocol_selection": true,
+    "supports_reconnaissance_planning": true
+  }
+}
